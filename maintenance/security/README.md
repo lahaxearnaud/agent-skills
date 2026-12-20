@@ -41,3 +41,7 @@ La skill installable est [`path-traversal-static-review`](../../skills/security/
 ## Corpus et skill de revue cryptographique
 
 La skill [`cryptography-static-review`](../../skills/security/cryptography-static-review/SKILL.md) est installable et autonome. Son [corpus cryptographie](../../corpus/security/cryptography/README.md) qualifie les usages cryptographiques par propriété, mécanisme et conditions. Le [prompt de maintenance](cryptography-static-review/update-prompt.md) indique comment enrichir les cas et notes hors ligne ; relire les [scénarios](cryptography-static-review/evaluation-scenarios.md) et le [bilan](cryptography-static-review/evaluation.md), conserver les limites et ne pas assimiler un cas publié à une exploitation du code audité.
+
+## Corpus et skill d’épuisement des ressources
+
+La skill [`resource-exhaustion-static-review`](../../skills/security/resource-exhaustion-static-review/SKILL.md) reste source-only et autonome. Le [corpus](../../corpus/security/resource-exhaustion/README.md) contient 49 cas documentés et des pistes à part. Suivre le [prompt de maintenance](resource-exhaustion-static-review/update-prompt.md), conserver les [scénarios](resource-exhaustion-static-review/evaluation-scenarios.md) et le [bilan](resource-exhaustion-static-review/evaluation.md). Ne pas assimiler une absence de limite visible à une saturation observée, ni un problème de performance à une faille sans acteur, dimension contrôlée et amplification défendables.
