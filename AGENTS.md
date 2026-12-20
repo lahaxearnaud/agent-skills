@@ -73,6 +73,7 @@ Do not silently rewrite an accepted ADR. If a decision changes, add a new ADR th
 
 | [0021](docs/adr/0021-personal-code-style-skill.md) | Profil personnel de style de code | Ajoute une skill de préférences conditionnelles anonymisées, avec conventions du projet prioritaires et preuves privées locales. |
 | [0022](docs/adr/0022-static-cryptography-review.md) | Revue statique des usages cryptographiques | Définit l’analyse source-only des propriétés de sécurité, enveloppes, clés, signatures, aléa, KDF et limites des canaux secondaires avec références hors ligne. |
+| [0023](docs/adr/0023-static-resource-exhaustion-review.md) | Revue statique de l’épuisement des ressources | Suit entrées contrôlables, amplification, budgets effectifs et cycles de vie pour le DoS applicatif et les abus de quotas, avec corpus et références hors ligne. |
 
 ## Git and publication
 
