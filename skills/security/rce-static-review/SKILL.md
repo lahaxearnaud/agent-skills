@@ -44,3 +44,7 @@ Then inspect candidate files and follow paths into route/controller handlers, wr
 - A deserializer call without remote input and an executable object/callback path is only a candidate.
 - An upload or arbitrary file write with no reachable later loader/consumer does not establish RCE.
 - A worker with no source-to-producer/consumer reachability link is not a remote RCE path.
+
+## Detection playbook: quick pass, then proof
+
+Start with the [detection playbook](references/detection-playbook.md). It contains targeted read-only searches, illustrative suspicious and controlled examples, and deeper tracing questions per mechanism; choose the families relevant to the stack and scope. Start with high-signal boundaries and inspect their callers, then run the wider searches and trace from sources **and** sinks. Search results are candidates, never verdicts. If a candidate remains, follow cross-file dataflow, configuration, alternate entry points, asynchronous and storage paths, and security-relevant consumers until each required link is established or explicitly missing. Use [case-to-search mapping](references/case-discovery-index.md) selectively to find analogous cases and variants; do not load the entire historical index for each call. Preserve the existing scope, evidence labels and static-only constraints. Prioritize externally reachable and privileged paths; record skipped/unavailable surfaces and unresolved links rather than interpreting search silence as safety.

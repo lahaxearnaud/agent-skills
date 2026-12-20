@@ -80,6 +80,8 @@ Do not silently rewrite an accepted ADR. If a decision changes, add a new ADR th
 
 | [0027](docs/adr/0027-static-supply-chain-review.md) | Revue statique de la chaîne d’approvisionnement logicielle | Suit résolution, identité, exécution, privilèges, CI, provenance et distribution, source-only et hors ligne. |
 
+| [0028](docs/adr/0028-review-detection-playbooks.md) | Guides opérationnels de détection pour les revues de sécurité | Propose une recherche rapide par mécanisme, des exemples contrastés et un index local de cas, suivis d’une qualification approfondie. |
+
 ## Git and publication
 
 Check the diff and stage only files for the requested change. A local commit is appropriate when the user requests a repository deliverable. Do not push, publish, open a PR, or merge branches without explicit authorization. If the user authorizes publication, follow the requested branch and integration method; do not infer a standing authorization from an earlier task.
