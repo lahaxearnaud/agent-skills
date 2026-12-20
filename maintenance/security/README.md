@@ -53,3 +53,7 @@ La skill [`sensitive-data-exposure-static-review`](../../skills/security/sensiti
 ## Prototype pollution JavaScript
 
 La skill [`prototype-pollution-static-review`](../../skills/security/prototype-pollution-static-review/SKILL.md) et son [corpus](../../corpus/security/prototype-pollution/README.md) distinguent mutations partagées, remplacement local, suppression, référence échappée et gadget conditionnel. Suivre le [prompt de maintenance](prototype-pollution-static-review/update-prompt.md), les [scénarios](prototype-pollution-static-review/evaluation-scenarios.md) et le [bilan](prototype-pollution-static-review/evaluation.md). Ne jamais exécuter de payload ni modifier de prototype réel ; ne pas assimiler une primitive à un effet démontré.
+
+## Stockage et persistance mobile
+
+La skill [`mobile-storage-static-review`](../../skills/security/mobile-storage-static-review/SKILL.md) et son [corpus](../../corpus/security/mobile-storage/README.md) suivent la protection et le cycle de vie du stockage Flutter Android, iOS et Web. Suivre le [prompt de maintenance](mobile-storage-static-review/update-prompt.md), les [scénarios](mobile-storage-static-review/evaluation-scenarios.md) et le [bilan](mobile-storage-static-review/evaluation.md). Qualifier la cible, la configuration, les lecteurs et copies réels ; ne pas assimiler un plugin sécurisé à une garantie universelle ni une suppression locale à la révocation serveur.
