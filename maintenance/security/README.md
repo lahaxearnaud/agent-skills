@@ -37,3 +37,7 @@ La skill installable est [`open-redirect-static-review`](../../skills/security/o
 ## Corpus et skill Path Traversal
 
 La skill installable est [`path-traversal-static-review`](../../skills/security/path-traversal-static-review/SKILL.md). Le [corpus Path Traversal](../../corpus/security/path-traversal/README.md) contient 50 fiches de rapports Web/application publiés, des cas adjacents de bibliothèques d’archives et d’outils, et une piste non vérifiée exclue du compte. Suivre le [prompt de mise à jour](path-traversal/update-prompt.md), relier les correctifs incomplets aux avis initiaux et distinguer les opérations read/write/delete, l’archive générée pour un destinataire et les impacts runtime non établis par une revue statique.
+
+## Corpus et skill de revue cryptographique
+
+La skill [`cryptography-static-review`](../../skills/security/cryptography-static-review/SKILL.md) est installable et autonome. Son [corpus cryptographie](../../corpus/security/cryptography/README.md) qualifie les usages cryptographiques par propriété, mécanisme et conditions. Le [prompt de maintenance](cryptography-static-review/update-prompt.md) indique comment enrichir les cas et notes hors ligne ; relire les [scénarios](cryptography-static-review/evaluation-scenarios.md) et le [bilan](cryptography-static-review/evaluation.md), conserver les limites et ne pas assimiler un cas publié à une exploitation du code audité.
