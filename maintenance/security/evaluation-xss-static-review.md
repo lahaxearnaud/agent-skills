@@ -6,3 +6,7 @@
 - Un agent distinct a appliqué la skill aux mêmes familles d'extraits : il a distingué trois candidats, les conditions inconnues et `textContent` avec élément non identifié. L'évaluation a signalé une ambiguïté sur la preuve que le script client est chargé ; le texte a été précisé pour la lever.
 - Une revue indépendante du dossier a identifié deux ambiguïtés : statut des consignes locales applicables et exclusions implicites de `rg`. Le texte a été corrigé sur ces deux points.
 - Aucune mesure de rappel, précision, robustesse sur dépôts réels ou compatibilité effective avec les versions installées de Codex/OpenCode n'a été réalisée. La skill est un premier livrable à évaluer sur des projets et jeux de cas statiques représentatifs avant de lui attribuer une performance.
+
+## Extension documentaire du 20 décembre 2026
+
+[Scénarios de réinterprétation de réponses](xss-response-reinterpretation-scenarios.md) : quatre scénarios synthétiques positifs, négatifs et incomplets pour les réponses live, redirections et modals d'erreur. Il s'agit de critères d'évaluation à appliquer, non d'une nouvelle mesure effectuée sur des agents.

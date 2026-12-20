@@ -20,6 +20,8 @@ The references below illustrate mechanisms confirmed by their authors. They do n
 | Trust state after mutation | [Rails — GHSA-89vf-4333-qx8v](https://github.com/rails/rails/security/advisories/GHSA-89vf-4333-qx8v) | Does a transformation incorrectly preserve a safety marker? |
 | Infrastructure data in an admin table | [Froxlor — GHSA-43gm-9rr3-cx7g](https://github.com/advisories/GHSA-43gm-9rr3-cx7g) | Does business-format validation incorrectly allow raw HTML into a privileged screen? |
 | Self-XSS with limited reach | [Nextcloud Deck — GHSA-mg7w-x9fm-9wwc](https://github.com/nextcloud/security-advisories/security/advisories/GHSA-mg7w-x9fm-9wwc) | Can another account actually receive the value, or is the reach unknown/limited? |
+| Redirect response consumed as script-mediated navigation | [Symfony UX Live Component — CVE-2026-152733](https://symfony.com/blog/cve-2026-152733-xss-in-symfony-ux-live-component-via-redirects-of-live-actions-to-javascript-urls) | Does a client-side handler read a response destination and navigate with a different scheme policy than a native HTTP redirect? |
+| Error response rendered in an active document | [Symfony UX Live Component — CVE-2026-152734](https://symfony.com/blog/cve-2026-152734-xss-in-symfony-ux-live-component-via-text-and-json-responses-that-the-error-modal-parses-as-html) | Does a client modal or fallback parse text, JSON, or attachments as HTML; can a different user receive that response? |
 
 ## Find variants around a finding
 

@@ -38,6 +38,10 @@ Recherche effectuée le 3 novembre 2026. Livrable de recherche préliminaire :
 - [20 cas et pistes de détection](cas-web-impactants.md) : identité, administration, documents actifs, frameworks et transports, dont un rapport HackerOne partiellement accessible.
 - [95 références GHSA supplémentaires à qualifier](cas-web-elargis-index.md), également en [CSV](cas-web-elargis-index.csv). Il s’agit de résultats de recherche dédupliqués par identifiant, pas de 95 analyses complètes.
 
+## Mise à jour du 20 décembre 2026
+
+- [Deux avis Symfony UX et réinterprétation des réponses côté client](client-response-reinterpretation-2026-12.md) : deux avis distincts et leurs correctifs 3.x consultés, classés hors des index historiques de novembre.
+
 Les fichiers `recherche-*.json` contiennent les résultats bruts et les requêtes pour traçabilité ; leur contenu provient de l'index de recherche et peut être tronqué ou périmé. L'index est construit à partir de résultats de recherche d'avis GitHub et de listes d'avis de dépôts, en filtrant les titres explicitement XSS/cross-site scripting puis en dédupliquant par GHSA et en excluant les intitulés « Duplicate Advisory » connus. Deux GHSA différents peuvent néanmoins représenter le même incident, et une liste peut décrire une hypothèse ou un rapport incomplet. Les résultats de recherche ne prouvent ni exploitabilité actuelle ni statut de correction.
 
 **Mode d'emploi :** commencer par `analyse.md` et `scenarios.md`, puis sélectionner dans `cas-publies.csv` les avis pertinents ; lire l'avis complet et, si possible, le correctif avant de créer une règle. Les extraits de l'index ne permettent pas à eux seuls de conclure. Ne pas confondre une source de données avec une preuve de contrôle par un attaquant. Pour chaque cas retenu, relever version, rôle, prérequis, source, transformations, puits, contexte, CSP, correctif et preuve ; marquer explicitement « inconnu » quand la source ne précise pas.

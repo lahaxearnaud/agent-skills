@@ -32,6 +32,13 @@ Never treat `JSON.parse`, `json_encode`, format validation, database storage, or
 
 `textContent` on an ordinary display element creates text, not HTML. On a `script` element, the value can be code: verify the element type and lifecycle. Fixed non-executable attributes, constant values, and structured DOM construction can be safe; do not confuse a symbol with evidence.
 
+## Client-side response reinterpretation
+
+- Inventory framework-managed requests (e.g. Symfony UX `LiveAction`, `LiveListener`, writable or URL-bound `LiveProp`) and custom fetch/XHR adapters. Trace user-controlled values through responses to the JavaScript that consumes them, including callbacks, lazy loads, polling, error modals and fallback rendering.
+- If a client reads `Location` or an equivalent redirect field and assigns a browser location, analyze that as a JavaScript navigation sink. A real HTTP redirect and a script-mediated navigation do not necessarily accept the same schemes. Confirm the final consumer and URL protocol policy; distinguish external HTTP(S) navigation from script-scheme execution.
+- When an error viewer, preview or component wrapper reads response text and writes an HTML document (including an iframe), inspect whether the client reinterprets JSON, text, attachments or cross-origin responses as HTML. Check the effective origin, document isolation, sandbox, parent access and CSP; a server-side media type or disposition is not proof of safe client rendering. Verify whether another user can receive the data and what causes the request.
+- Search the installed framework's client code and deployed bundle when material; a patched package lock is not by itself evidence that a prebuilt asset has been replaced. An unknown consumer or deployed asset is an evidence gap, not proof of execution.
+
 ## Directed search
 
 Start with source, template, and configuration directories actually present. Search indirect calls and libraries that generate HTML; adjust `vendor`, `node_modules`, and bundle exclusions when a dependency or artifact matters. Use existing SAST tools only if they can analyze local files statically; document limits in language, file, and interprocedural coverage. Do not install or run a tool that executes the application.
