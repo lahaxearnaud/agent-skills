@@ -1,0 +1,121 @@
+[
+  {
+    "id": "A01",
+    "component": "Docker Compose",
+    "identifier": "GHSA-gv8h-7v7w-r22q / CVE-2025-62725",
+    "url": "https://github.com/docker/compose/security/advisories/GHSA-gv8h-7v7w-r22q",
+    "range": "< 2.40.2; fixed 2.40.2",
+    "summary": "Remote OCI Compose artifact annotation can cause writes outside resolver cache when resolved, including config. Needs resolution of malicious artifact; local YAML only is not proof.",
+    "recipes": [
+      "remote-compose",
+      "compose-model",
+      "runtime-patch"
+    ],
+    "reviewed": "2026-12-20",
+    "evidence": "maintainer advisory; not reproduced"
+  },
+  {
+    "id": "A02",
+    "component": "runc",
+    "identifier": "GHSA-xr7r-f8xq-vfvv / CVE-2024-21626",
+    "url": "https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv",
+    "range": ">= 1.0.0-rc93, <= 1.1.11; fixed 1.1.12",
+    "summary": "Internal file descriptor leak can permit container-to-host traversal/write in specific cwd or exec conditions. Need runtime version and actor path; nonroot image does not substitute for runtime patch.",
+    "recipes": [
+      "runtime-patch",
+      "runtime-user",
+      "namespaces"
+    ],
+    "reviewed": "2026-12-20",
+    "evidence": "maintainer advisory; not reproduced"
+  },
+  {
+    "id": "A03",
+    "component": "BuildKit",
+    "identifier": "GHSA-9524-c648-7r6j",
+    "url": "https://github.com/moby/buildkit/security/advisories/GHSA-9524-c648-7r6j",
+    "range": "<= 0.35.1; fixed 0.35.2",
+    "summary": "Malicious Git server can misrepresent tag commit identity cached across repositories, affecting identity/checksum verification. Needs same builder with prior malicious build.",
+    "recipes": [
+      "cache-trust",
+      "downloads",
+      "runtime-patch"
+    ],
+    "reviewed": "2026-12-20",
+    "evidence": "maintainer advisory; not reproduced"
+  },
+  {
+    "id": "A04",
+    "component": "BuildKit",
+    "identifier": "GHSA-f2v9-hprr-32q3",
+    "url": "https://github.com/moby/buildkit/security/advisories/GHSA-f2v9-hprr-32q3",
+    "range": "<= 0.33.0; fixed 0.33.1",
+    "summary": "Malicious image can advertise other layer DiffIDs, causing unvalidated cache contents to affect later builds on same builder. Need shared/persistent cache and affected version; no target compromise inferred.",
+    "recipes": [
+      "base-tag",
+      "cache-trust",
+      "runtime-patch"
+    ],
+    "reviewed": "2026-12-20",
+    "evidence": "maintainer advisory; not reproduced"
+  },
+  {
+    "id": "A05",
+    "component": "BuildKit",
+    "identifier": "GHSA-8xhm-pfx2-vgm2",
+    "url": "https://github.com/moby/buildkit/security/advisories/GHSA-8xhm-pfx2-vgm2",
+    "range": "<= 0.35.1; fixed 0.35.2",
+    "summary": "Malformed build step trace data via mounted tracing socket can panic builder; shared job disruption depends on affected interface and producer.",
+    "recipes": [
+      "build-entitlements",
+      "resources",
+      "runtime-patch"
+    ],
+    "reviewed": "2026-12-20",
+    "evidence": "maintainer advisory; not reproduced"
+  },
+  {
+    "id": "A06",
+    "component": "BuildKit",
+    "identifier": "GHSA-629v-58qm-3gw6",
+    "url": "https://github.com/moby/buildkit/security/advisories/GHSA-629v-58qm-3gw6",
+    "range": "<= 0.35.1; fixed 0.35.2",
+    "summary": "Malicious external frontend LLB mount can panic builder; ordinary Dockerfile unaffected per advisory. Need external frontend path.",
+    "recipes": [
+      "build-entitlements",
+      "remote-compose",
+      "runtime-patch"
+    ],
+    "reviewed": "2026-12-20",
+    "evidence": "maintainer advisory; not reproduced"
+  },
+  {
+    "id": "A07",
+    "component": "BuildKit",
+    "identifier": "GHSA-m3r6-h7wv-7xxv / CVE-2024-23651",
+    "url": "https://github.com/moby/buildkit/security/advisories/GHSA-m3r6-h7wv-7xxv",
+    "range": "<= 0.12.4; fixed 0.12.5",
+    "summary": "Parallel malicious build steps sharing cache mount subpath can race and access builder host files. Need vulnerable builder and malicious build input.",
+    "recipes": [
+      "cache-trust",
+      "build-entitlements",
+      "runtime-patch"
+    ],
+    "reviewed": "2026-12-20",
+    "evidence": "maintainer advisory; not reproduced"
+  },
+  {
+    "id": "A08",
+    "component": "Moby",
+    "identifier": "GHSA-x744-4wpc-v9h2 / CVE-2026-34040",
+    "url": "https://github.com/moby/moby/security/advisories/GHSA-x744-4wpc-v9h2",
+    "range": "< 29.3.1; fixed 29.3.1",
+    "summary": "Incomplete earlier AuthZ plugin fix allows oversized request body to be omitted before authorization. Applies to body-sensitive AuthZ deployments; limit API access and patch.",
+    "recipes": [
+      "socket",
+      "runtime-patch"
+    ],
+    "reviewed": "2026-12-20",
+    "evidence": "maintainer advisory; not reproduced"
+  }
+]
