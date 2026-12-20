@@ -78,6 +78,8 @@ Do not silently rewrite an accepted ADR. If a decision changes, add a new ADR th
 | [0025](docs/adr/0025-static-prototype-pollution-review.md) | Revue statique de la prototype pollution JavaScript | Suit clés, transformations, opérations, portée du prototype et consommateurs, avec verdicts indépendants et références hors ligne. |
 | [0026](docs/adr/0026-static-mobile-storage-review.md) | Revue statique du stockage et de la persistance mobile | Suit données, backend réel Android/iOS/Web, accès, clés, backup, copies, migrations et nettoyage, avec références hors ligne. |
 
+| [0027](docs/adr/0027-static-supply-chain-review.md) | Revue statique de la chaîne d’approvisionnement logicielle | Suit résolution, identité, exécution, privilèges, CI, provenance et distribution, source-only et hors ligne. |
+
 ## Git and publication
 
 Check the diff and stage only files for the requested change. A local commit is appropriate when the user requests a repository deliverable. Do not push, publish, open a PR, or merge branches without explicit authorization. If the user authorizes publication, follow the requested branch and integration method; do not infer a standing authorization from an earlier task.

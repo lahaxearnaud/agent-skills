@@ -57,3 +57,7 @@ La skill [`prototype-pollution-static-review`](../../skills/security/prototype-p
 ## Stockage et persistance mobile
 
 La skill [`mobile-storage-static-review`](../../skills/security/mobile-storage-static-review/SKILL.md) et son [corpus](../../corpus/security/mobile-storage/README.md) suivent la protection et le cycle de vie du stockage Flutter Android, iOS et Web. Suivre le [prompt de maintenance](mobile-storage-static-review/update-prompt.md), les [scénarios](mobile-storage-static-review/evaluation-scenarios.md) et le [bilan](mobile-storage-static-review/evaluation.md). Qualifier la cible, la configuration, les lecteurs et copies réels ; ne pas assimiler un plugin sécurisé à une garantie universelle ni une suppression locale à la révocation serveur.
+
+## Supply chain logicielle
+
+La skill [supply-chain-static-review](../../skills/security/supply-chain-static-review/SKILL.md) et son [corpus](../../corpus/security/supply-chain/README.md) couvrent origine et résolution, exécution et privilèges, cache/artefacts et publication. Suivre le [prompt](supply-chain-static-review/update-prompt.md), les [scénarios](supply-chain-static-review/evaluation-scenarios.md) et le [bilan](supply-chain-static-review/evaluation.md). Ne jamais télécharger ou exécuter des paquets suspects ni assimiler SBOM/CVE à une preuve d'exécution ou de compromission.

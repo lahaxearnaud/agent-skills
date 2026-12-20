@@ -59,6 +59,7 @@ npx skills add lahaxearnaud/agent-skills --skill resource-exhaustion-static-revi
 npx skills add lahaxearnaud/agent-skills --skill sensitive-data-exposure-static-review --agent codex opencode --yes
 npx skills add lahaxearnaud/agent-skills --skill prototype-pollution-static-review --agent codex opencode --yes
 npx skills add lahaxearnaud/agent-skills --skill mobile-storage-static-review --agent codex opencode --yes
+npx skills add lahaxearnaud/agent-skills --skill supply-chain-static-review --agent codex opencode --yes
 
 # Installer pour son utilisateur plutôt que pour le projet courant
 npx skills add lahaxearnaud/agent-skills --skill xss-static-review --global
@@ -90,6 +91,7 @@ Les références documentaires utiles à l'analyse sont synthétisées dans chaq
 | Security | [sensitive-data-exposure-static-review](skills/security/sensitive-data-exposure-static-review/SKILL.md) | Revue statique des divulgations accidentelles (secrets, PII, DTO, logs, SDK/traces, URLs, artefacts, caches, exports et notifications) : PHP/Symfony, JS/Vue, Flutter/Dart natif et Web. |
 | Security | [prototype-pollution-static-review](skills/security/prototype-pollution-static-review/SKILL.md) | Revue statique des écritures de prototype, fusions, parseurs, chemins dynamiques et consommateurs hérités : JS/TS, Node, navigateur, Vue, interop Flutter Web. |
 | Security | [mobile-storage-static-review](skills/security/mobile-storage-static-review/SKILL.md) | Revue statique du stockage sensible et de la persistance : Flutter/Dart Android, iOS, Flutter Web, clés, fichiers/DB, backup, caches, migration et logout. |
+| Security | [supply-chain-static-review](skills/security/supply-chain-static-review/SKILL.md) | Revue statique de la confiance des dépendances, builds, CI, caches, artefacts et publication (PHP/Symfony, JS/Vue, Flutter natif/Web). |
 | Security | [isolated-vulnerability-reproduction](skills/security/isolated-vulnerability-reproduction/SKILL.md) | Reproduction jetable minimale dans Docker local; liste d'images par défaut ou remplaçable par l'utilisateur, tag optionnellement filtré par motif et digest obligatoire. |
 | Development | [code-like-me](skills/development/code-like-me/SKILL.md) | Profil personnel anonymisé de rédaction du code, adaptable aux conventions du projet. |
 | Development | [semantic-commits](skills/development/semantic-commits/SKILL.md) | Rédige des commits conventionnels adaptés au parseur et aux règles semantic-release du projet. |
@@ -132,6 +134,8 @@ Exemple : « Utilise `xss-static-review` pour examiner les sources de ce dépôt
 - [Skill test-pyramid](skills/testing/test-pyramid/SKILL.md) : méthode de rédaction des tests selon la pyramide, avec exemples PHP/Symfony, JavaScript, Vue et navigateur. Voir le [guide de sélection](skills/testing/test-pyramid/references/layer-selection.md), les [résumés de sources hors ligne](skills/testing/test-pyramid/references/offline-sources.md), les [scénarios d'évaluation](maintenance/testing/evaluation-scenarios.md) et le [bilan initial](maintenance/testing/evaluation.md).
 
 Les références externes et résultats de recherche ont des niveaux de preuve différents ; un index GHSA dédupliqué ne garantit pas un ensemble d'incidents distincts ou entièrement analysés. Le corpus conserve des exemples de charges à des fins de recherche et d'analyse, mais la skill n'exécute aucune sonde.
+
+- [Corpus supply chain](corpus/security/supply-chain/README.md) : 54 cas documentés et regroupés, résolution, scripts, CI, caches et distribution. Voir [prompt de maintenance](maintenance/security/supply-chain-static-review/update-prompt.md), [scénarios](maintenance/security/supply-chain-static-review/evaluation-scenarios.md) et [bilan](maintenance/security/supply-chain-static-review/evaluation.md). Complément SCA/SBOM, sans exécuter le projet.
 
 ## Licence et attribution
 
