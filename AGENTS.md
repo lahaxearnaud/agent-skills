@@ -35,6 +35,10 @@ External documentation cited in an installable skill must also have an attribute
 5. Update the human-facing README when the catalog, installation instructions or top-level layout changes. Keep skill references portable, check Markdown links, and use `npx skills add . --list` when changes affect skill discovery. For packaging changes, verify a temporary local installation with the CLI when available.
 6. Make changes narrowly and explain evidence, limitations and checks actually performed. Do not claim that a corpus is exhaustive, that a static flow was exploited, or that an unreviewed lead is confirmed.
 
+### Review skill search requirements
+
+For every new or updated `*-review` skill, follow [ADR-0029](docs/adr/0029-prefer-executable-search-commands.md): provide at least one concrete, executable search command for each simple case or readily discoverable mechanism whenever possible. Prefer `rg` (ripgrep), but use another suitable read-only search command or available static search tool when it is a better fit. For complex cases, supply as many useful targeted searches as practical, then describe the complementary semantic, cross-file or manual analysis required. A shared recipe is acceptable if the case explicitly maps to it and its signals are covered; explain any exception and how to locate the path instead. Include scope, expected signals, limits and counterexamples; validate commands on synthetic examples where feasible. Matches are candidates, not findings; negative searches do not establish safety. Respect the skill's execution constraints and avoid revealing secrets.
+
 ## Architecture decision records
 
 **Every architectural decision about this repository must have an ADR in [`docs/adr/`](docs/adr/).** An architectural decision is a durable choice about repository structure, skill packaging, corpus evidence and provenance, analysis scope, authoring language, or the contribution and publication workflow. Before or alongside implementing a new decision, create an ADR from [`docs/adr/0000-template.md`](docs/adr/0000-template.md). Give it the next unused four-digit number and a short kebab-case filename.
@@ -79,6 +83,10 @@ Do not silently rewrite an accepted ADR. If a decision changes, add a new ADR th
 | [0026](docs/adr/0026-static-mobile-storage-review.md) | Revue statique du stockage et de la persistance mobile | Suit données, backend réel Android/iOS/Web, accès, clés, backup, copies, migrations et nettoyage, avec références hors ligne. |
 
 | [0027](docs/adr/0027-static-supply-chain-review.md) | Revue statique de la chaîne d’approvisionnement logicielle | Suit résolution, identité, exécution, privilèges, CI, provenance et distribution, source-only et hors ligne. |
+
+| [0028](docs/adr/0028-review-detection-playbooks.md) | Guides opérationnels de détection pour les revues de sécurité | Propose une recherche rapide par mécanisme, des exemples contrastés et un index local de cas, suivis d’une qualification approfondie. |
+
+| [0029](docs/adr/0029-prefer-executable-search-commands.md) | Privilégier les commandes de recherche exécutables dans les skills de revue | Demande des recherches exécutables pour les cas simples et des recherches ciblées complétées par une analyse adaptée pour les cas complexes ; privilégie ripgrep sans imposer l'outil. |
 
 ## Git and publication
 

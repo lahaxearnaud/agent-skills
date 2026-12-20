@@ -1,5 +1,13 @@
 # Maintenance des skills de sécurité
 
+## Guides de détection des revues statiques
+
+Chaque skill `*-review` propose un guide `references/detection-playbook.md` (recherches par mécanisme, fragments synthétiques contrastés, conditions, faux positifs, traçage approfondi) et un index `references/case-discovery-index.md` (rattachement des notes de cas aux recettes). Les lire à la demande ; éviter de charger systématiquement tout l'index. Voir [audit transversal](review-discovery-audit.md) et [scénarios](review-discovery-scenarios.md).
+
+Lors d'une mise à jour, vérifier conjointement le cas source, son groupe, les mots-clés ou API utiles, les prérequis, la protection effective et les limites. Un nouveau cas non qualifié reste une piste ; préserver les notes historiques et les attributions. Vérifier les commandes de recherche sur des fragments synthétiques, y compris les détections non pertinentes, ainsi que les liens et la découverte locale si disponible. Ne jamais présenter une correspondance comme une preuve de vulnérabilité ni exécuter le code cible.
+
+Conformément à [ADR-0029](../../docs/adr/0029-prefer-executable-search-commands.md), fournir pour chaque cas simple, dans la mesure du possible, une commande de recherche exécutable (ripgrep de préférence, autre commande ou outil statique si plus pertinent). Pour les cas complexes, proposer autant de recherches ciblées utiles que possible, puis préciser la démarche complémentaire de traçage ou d'analyse sémantique. Un cas peut pointer vers une recette partagée si les signaux spécifiques sont couverts ; justifier les exceptions. Ne pas privilégier le nombre de commandes au détriment de leur pertinence.
+
 ## Maintenance du corpus XSS
 
 La source de travail est le [corpus versionné](../../corpus/security/xss/README.md) ; la skill installable est dans [`skills/security/xss-static-review`](../../skills/security/xss-static-review/SKILL.md). La skill distribuée reste autonome : ses références se trouvent sous son propre dossier et ne dépendent ni du corpus ni d'un chemin absolu.
