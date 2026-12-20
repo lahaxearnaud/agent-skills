@@ -49,3 +49,7 @@ La skill [`resource-exhaustion-static-review`](../../skills/security/resource-ex
 ## Divulgations involontaires de données sensibles
 
 La skill [`sensitive-data-exposure-static-review`](../../skills/security/sensitive-data-exposure-static-review/SKILL.md) est autonome. Son [corpus](../../corpus/security/sensitive-data-exposure/README.md) qualifie 53 cas publics et sépare les pistes/cas adjacents. Suivre le [prompt de maintenance](sensitive-data-exposure-static-review/update-prompt.md), les [scénarios](sensitive-data-exposure-static-review/evaluation-scenarios.md) et le [bilan](sensitive-data-exposure-static-review/evaluation.md). Exiger la représentation sensible, le flux, le destinataire effectif et le contrôle ; ne jamais afficher ou tester de secret réel. Envoyer les défauts de politique d'accès et de stockage local vers leurs périmètres propres.
+
+## Prototype pollution JavaScript
+
+La skill [`prototype-pollution-static-review`](../../skills/security/prototype-pollution-static-review/SKILL.md) et son [corpus](../../corpus/security/prototype-pollution/README.md) distinguent mutations partagées, remplacement local, suppression, référence échappée et gadget conditionnel. Suivre le [prompt de maintenance](prototype-pollution-static-review/update-prompt.md), les [scénarios](prototype-pollution-static-review/evaluation-scenarios.md) et le [bilan](prototype-pollution-static-review/evaluation.md). Ne jamais exécuter de payload ni modifier de prototype réel ; ne pas assimiler une primitive à un effet démontré.

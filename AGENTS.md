@@ -75,6 +75,7 @@ Do not silently rewrite an accepted ADR. If a decision changes, add a new ADR th
 | [0022](docs/adr/0022-static-cryptography-review.md) | Revue statique des usages cryptographiques | Définit l’analyse source-only des propriétés de sécurité, enveloppes, clés, signatures, aléa, KDF et limites des canaux secondaires avec références hors ligne. |
 | [0023](docs/adr/0023-static-resource-exhaustion-review.md) | Revue statique de l’épuisement des ressources | Suit entrées contrôlables, amplification, budgets effectifs et cycles de vie pour le DoS applicatif et les abus de quotas, avec corpus et références hors ligne. |
 | [0024](docs/adr/0024-static-sensitive-data-exposure-review.md) | Revue statique des divulgations involontaires de données sensibles | Suit classification, flux et destinataire effectif, avec preuves source-only, références hors ligne et séparation des périmètres autorisation/stockage/crypto. |
+| [0025](docs/adr/0025-static-prototype-pollution-review.md) | Revue statique de la prototype pollution JavaScript | Suit clés, transformations, opérations, portée du prototype et consommateurs, avec verdicts indépendants et références hors ligne. |
 
 ## Git and publication
 
