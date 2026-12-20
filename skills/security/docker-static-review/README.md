@@ -1,0 +1,3 @@
+# Docker static review
+
+Source-only review of Dockerfiles, Compose and image build/deployment pipelines, including security and engineering quality. Start with [SKILL.md](SKILL.md) and the [detection playbook](references/detection-playbook.md); no daemon or network required. References contain synthetic contrast examples and attributed local summaries. No containers, package managers or target commands are executed.

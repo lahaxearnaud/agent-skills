@@ -1,0 +1,3 @@
+# Maintain docker-static-review
+
+Inspect latest official Docker/Compose/BuildKit/Moby/runc advisories, docs and relevant tool changes. Compare existing case/source IDs; preserve historical ranges and source provenance; distinguish new advisories from document-derived rules. Prioritize material source-detectable conditions, update local summaries, case mapping, executable rg or read-only search and synthetic contrast. Recheck effective Compose merging, build target, runtime identity and ecosystem conditions. Do not resolve remote files, pull/build/run, or execute target inputs. Verify links, search commands and representative scenarios; label incomplete evidence and tool availability. Keep new changes on a separate branch, submit for review. No automatic main commit.

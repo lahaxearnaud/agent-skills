@@ -69,3 +69,7 @@ La skill [`mobile-storage-static-review`](../../skills/security/mobile-storage-s
 ## Supply chain logicielle
 
 La skill [supply-chain-static-review](../../skills/security/supply-chain-static-review/SKILL.md) et son [corpus](../../corpus/security/supply-chain/README.md) couvrent origine et résolution, exécution et privilèges, cache/artefacts et publication. Suivre le [prompt](supply-chain-static-review/update-prompt.md), les [scénarios](supply-chain-static-review/evaluation-scenarios.md) et le [bilan](supply-chain-static-review/evaluation.md). Ne jamais télécharger ou exécuter des paquets suspects ni assimiler SBOM/CVE à une preuve d'exécution ou de compromission.
+
+## Docker et Compose
+
+La skill [docker-static-review](../../skills/security/docker-static-review/SKILL.md) et son [corpus](../../corpus/security/docker/README.md) couvrent build, images, Compose, CI, isolation et exploitation. Suivre le [prompt](docker-static-review/update-prompt.md), les [scénarios](docker-static-review/evaluation-scenarios.md) et le [bilan](docker-static-review/evaluation.md). Vérifier la configuration effective, séparer recommandations de qualité et failles, ne jamais résoudre de références distantes ni exécuter de build.

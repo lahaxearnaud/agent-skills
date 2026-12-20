@@ -1,0 +1,3 @@
+# Docker review research corpus
+
+Reviewed 2026-12-20. [Cases](cases.json): 8 maintainer advisories (not an exhaustive incident catalog, no reproduction). [Sources](sources.json): 36 documentation/tool sections or search excerpts consulted; original local operational summaries are in [offline sources](../../../skills/security/docker-static-review/references/offline-sources.md). [Case index](../../../skills/security/docker-static-review/references/case-discovery-index.md) maps cases to executable searches and conditions. Synthetic examples are explicitly identified; no CVE inferred from source tag. No raw third-party pages, malicious samples or secrets copied. Scope: Dockerfiles, Compose, images, BuildKit, runtime boundary and CI; no live daemon, Kubernetes or host audit.

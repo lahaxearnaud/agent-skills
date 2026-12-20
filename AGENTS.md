@@ -87,6 +87,7 @@ Do not silently rewrite an accepted ADR. If a decision changes, add a new ADR th
 | [0028](docs/adr/0028-review-detection-playbooks.md) | Guides opérationnels de détection pour les revues de sécurité | Propose une recherche rapide par mécanisme, des exemples contrastés et un index local de cas, suivis d’une qualification approfondie. |
 
 | [0029](docs/adr/0029-prefer-executable-search-commands.md) | Privilégier les commandes de recherche exécutables dans les skills de revue | Demande des recherches exécutables pour les cas simples et des recherches ciblées complétées par une analyse adaptée pour les cas complexes ; privilégie ripgrep sans imposer l'outil. |
+| [0030](docs/adr/0030-static-docker-review-scope.md) | Revue statique Docker et Compose | Analyse cible de build, configuration effective, isolation et qualité ; pas d'exécution ni de résolution distante. |
 
 ## Git and publication
 
