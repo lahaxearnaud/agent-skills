@@ -27,3 +27,7 @@ The fixed suite is in [evaluation-scenarios.md](evaluation-scenarios.md). This i
 ## Future run protocol
 
 Use two separate fresh contexts with identical scenario prompts. Baseline receives only the scenario suite and the repository-under-review boundary. With-skill receives only `skills/security/rce-static-review/` plus the same scenarios. Do not provide corpus files to either evaluator. Preserve exact answers, model/tool/version, date, prompt, scenario-by-scenario classification and citations. Score the distinctions in the table, unsupported impact claims, false positives and missing preconditions. Report disagreements; do not infer statistical significance from this small qualitative suite.
+
+## December 2026 follow-up
+
+[Static follow-up scenarios](../2026-12-21-shell-and-redirect-review-scenarios.md) cover four PHP shell/charset cases. The follow-up compares two independent agents; both match all nine combined classifications. It is not part of the original evaluation results.

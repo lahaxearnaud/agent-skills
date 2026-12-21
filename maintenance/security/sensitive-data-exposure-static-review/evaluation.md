@@ -54,3 +54,7 @@ Both identify all 12 established paths, reject all 12 negative paths and preserv
 - Parsed case records and verified unique IDs, advisory identifiers and source links; relative Markdown paths checked against the exact base tree and proposed files; metadata and ADR index checked.
 - CLI attempt in staged local package root: `npm_config_offline=true npx --yes skills add . --list` returned npm ENOTCACHED because the skills package was not cached and registry network access is restricted. No CLI discovery or temporary installation verified. Structural checks are not equivalent to a CLI install.
 - No target execution, live test or reproduction. No general application runtime exists in this documentation repo. Local Git checkout was unavailable; repository operations use GitHub Git data on a separate branch.
+
+## December 2026 follow-up
+
+[Static follow-up scenarios](../2026-12-21-shell-and-redirect-review-scenarios.md) cover five credential reconstruction and representation cases. The follow-up compares two independent agents; both match all nine combined classifications, with no measured improvement. It does not alter the original 32-case comparative results.

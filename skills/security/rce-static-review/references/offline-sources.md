@@ -1,6 +1,6 @@
 # Offline source notes
 
-This file contains attributed paraphrases for ordinary offline use of the installed skill; it is not a mirror of upstream documentation. Read these notes first. If online, consult an exact primary source only when a material version, runtime, configuration, or impact detail is missing here and in the reviewed repository. This is optional. If unavailable, state the uncertainty. Never send private code externally. Sources were consulted **2026-11-03**; versions are identified as stated by the source and must be matched to the reviewed project.
+This file contains attributed paraphrases for ordinary offline use of the installed skill; it is not a mirror of upstream documentation. Read these notes first. If online, consult an exact primary source only when a material version, runtime, configuration, or impact detail is missing here and in the reviewed repository. This is optional. If unavailable, state the uncertainty. Never send private code externally. Initial sources were consulted **2026-11-03**; subsequent notes carry their own dates; versions are identified as stated by the source and must be matched to the reviewed project.
 
 ## Injection and weakness taxonomies
 
@@ -199,6 +199,13 @@ This file contains attributed paraphrases for ordinary offline use of the instal
 - **Guidance:** Defines taint concepts and distinguishes intraprocedural from cross-file analysis capabilities.
 - **Conditions/limits:** Tool edition and language support vary. Static rules model only the paths they describe and can miss application-specific storage or worker flow.
 
+<a id="os-28"></a>
+### OS-28 — PHP shell escaping (CVE-2026-128988 / GHSA-8w5p-3fr7-83xp)
+
+- **Source/version:** PHP maintainers, 2026-12-17, consulted 2026-12-21; [advisory](https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp). Reported affected: <8.2.37; >=8.3.0,<8.3.38; >=8.4.0,<8.4.29; >=8.5.0,<8.5.14; >=8.6.0,<8.6.1; fixed 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1. Historical introduction is attributed to PHP 5.2.6; unsupported branches are not assumed patched.
+- **Guidance:** In relevant legacy multibyte environments or mismatched PHP/shell encodings, escape routines could preserve or change the interpretation of shell syntax. A shell-backed `mail()` fifth argument and command strings built with `escapeshellcmd()` are reported remote entry points; `escapeshellarg()` also has a charset-dependent argument-boundary concern. Inspect PHP's actual locale and the child environment separately, including Windows conversion where relevant, not simply the declared request charset.
+- **Conditions/limits:** Request-controlled data must reach a shell-executed path under the affected conditions. A fixed `mail.force_extra_parameters` can remove the additional-argument input path. C/UTF-8 on both sides excludes the reported trigger. The maintainer documents residual limits for some POSIX libc/charset mismatches even after upgrades; review exact environment, adjacent command construction and use structured non-shell APIs where possible. Reported command execution is under the service identity; not reproduced here. No payloads are required for source review.
+
 ## Corpus advisory sources
 
-The research corpus files include a direct, source-specific citation and source-status label on each case. Their original sources are not duplicated here because the installable skill uses the limited representative paraphrases in its [case-pattern reference](case-patterns.md), not the full 55-case corpus. If a package reference is expanded to rely on another external source, add a locally attributed note here before citing it in operational guidance.
+The research corpus files include a direct, source-specific citation and source-status label on each case. Their original sources are not duplicated here because the installable skill uses the limited representative paraphrases in its [case-pattern reference](case-patterns.md), not the full corpus. If a package reference is expanded to rely on another external source, add a locally attributed note here before citing it in operational guidance.

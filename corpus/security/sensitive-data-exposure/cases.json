@@ -1,6 +1,7 @@
 {
   "consulted": "2026-12-20",
-  "case_count": 53,
+  "last_updated": "2026-12-21",
+  "case_count": 55,
   "cases": [
     {
       "id": "SDE-001",
@@ -1222,6 +1223,58 @@
       "source_owner": "vercel/next.js",
       "verification_status": "advisory text checked; paraphrase; no reproduction",
       "evidence_sections": "Affected/Patched versions and Description, Impact/Patches where present"
+    },
+    {
+      "id": "SDE-054",
+      "family": "transport",
+      "component": "Symfony BrowserKit HttpBrowser / HttpClient GuzzleHttpHandler",
+      "identifier": "CVE-2026-151723",
+      "source": "https://symfony.com/blog/cve-2026-151723-httpbrowser-sends-the-default-credentials-of-its-client-to-other-origins-on-redirects",
+      "related_sources": [
+        "https://symfony.com/blog/cve-2026-151740-guzzlehttphandler-sends-the-default-credentials-of-its-client-to-other-origins-on-long-redirect-chains",
+        "https://github.com/symfony/symfony/commit/d1dc15f1937b5e4a53a58212b75918dcc94a81fa",
+        "https://github.com/symfony/symfony/commit/5ee1020a8e61826cf7ecadeef6874a9594e2d986"
+      ],
+      "published": "Dec 16, 2026",
+      "consulted": "2026-12-21",
+      "evidence": "maintainer advisory",
+      "affected": "BrowserKit >=4.3,<5.4.59; >=6,<6.4.53; >=7,<7.4.27; >=8,<8.1.15; >=8.2,<8.2.2. Related CVE-2026-151740: HttpClient >=8.1,<8.1.15; >=8.2,<8.2.2.",
+      "fixed": "BrowserKit 5.4.59; 6.4.53; 7.4.27; 8.1.15; 8.2.2, with HttpClient able to honor skipped-default-credential option (5.4.57; 6.4.51; 7.4.24; 8.1.12 or corresponding newer branch). Guzzle handler: 8.1.15; 8.2.2.",
+      "data": "Default client credentials and authentication options",
+      "flow": "A wrapper constructs a new request after a redirect; credentials removed at an earlier hop are reintroduced by client defaults. BrowserKit owns redirects (including enabled meta refresh); Guzzle/Symfony can hand off from inner redirect handling to outer middleware.",
+      "conditions": "Affected adapter/version, configured credential defaults, reachable redirect to unauthorized origin and no effective scope restriction. BrowserKit advisory excludes correctly scoped forBaseUri clients.",
+      "impact": "Credentials reach an unintended origin; further impact depends on credential privileges and lifetime.",
+      "remediation": "Upgrade cooperating components; bind credentials to intended origin through the final per-hop request and do not reapply defaults outside that scope.",
+      "limitations": "Two separately published advisories grouped as a shared default-credential remerge mechanism, not two independent root classes. No runtime test. Confirm exact adapter, versions, scope and destination in consumer. CVE-2026-151740 is cited as related.",
+      "source_title": "Symfony BrowserKit default credentials on redirects; related GuzzleHttpHandler long redirect-chain advisory",
+      "source_owner": "Symfony (Fabien Potencier)",
+      "verification_status": "both maintainer advisory texts checked; paraphrase; no reproduction",
+      "evidence_sections": "Affected versions, Description, Resolution; linked patches identified"
+    },
+    {
+      "id": "SDE-055",
+      "family": "transport",
+      "component": "Symfony CachingHttpClient / HttpClientKernel",
+      "identifier": "CVE-2026-149631",
+      "source": "https://symfony.com/blog/cve-2026-149631-cachinghttpclient-sends-the-credentials-of-urls-to-other-origins-on-redirects",
+      "related_sources": [
+        "https://github.com/symfony/symfony/commit/a071f4e3d3d0d6e9242afea1d61ce9fc21d9a18f"
+      ],
+      "published": "Dec 16, 2026",
+      "consulted": "2026-12-21",
+      "evidence": "maintainer advisory",
+      "affected": "As listed: <5.4.59; >=6,<6.4.51; >=7,<7.4.24; >=8,<8.1.12. Advisory prose states the HttpCache-backed route no longer exists from 8.0; exact 8.x implementation exposure requires checking.",
+      "fixed": "5.4.59; 6.4.51; 7.4.24; 8.1.12 (listed fixes).",
+      "data": "Credentials in URL userinfo / base_uri",
+      "flow": "HttpCache-backed request conversion maps URI userinfo into server-auth metadata, then copies it into outgoing nonstandard headers. Conventional redirect header stripping does not cover that representation.",
+      "conditions": "Manually constructed cache client with store and credential-bearing URL/base URI, bodyless GET/HEAD/OPTIONS, affected conversion path and redirect to another origin. Standard FrameworkBundle wiring is excluded by advisory.",
+      "impact": "User/password representation delivered to redirected server; exact further access depends on credential scope.",
+      "remediation": "Upgrade; use origin-scoped authentication rather than userinfo; constrain output headers across adapter and redirect boundary.",
+      "limitations": "Advisory affected range includes 8.x while description says the HttpCache-backed implementation changed from 8.0; preserve that inconsistency rather than infer the described path there. No independent reproduction.",
+      "source_title": "Symfony CachingHttpClient sends credentials of URLs to other origins on redirects",
+      "source_owner": "Symfony (Fabien Potencier)",
+      "verification_status": "maintainer advisory text checked; paraphrase; no reproduction",
+      "evidence_sections": "Affected versions, Description, Resolution; linked patch identified"
     }
   ]
 }

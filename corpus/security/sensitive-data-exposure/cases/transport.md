@@ -1,6 +1,6 @@
-# transport (14 cases)
+# transport (16 cases)
 
-Consulted 2026-12-20. Original summaries of public advisories; no reproduction. Versions are source-reported ranges, not independently tested. See [index](../README.md).
+Initial records consulted 2026-12-20; the December follow-ups include their own dates. Original summaries of public advisories; no reproduction. Versions are source-reported ranges, not independently tested. See [index](../README.md).
 
 ## SDE-017 — canto-saas-api PHP
 
@@ -155,3 +155,25 @@ Consulted 2026-12-20. Original summaries of public advisories; no reproduction. 
 - Reported impact: Potential theft/cache abuse within platform credential scope.
 - Correction: Upgrade; bind internal headers to intended destination.
 - Limit: Source advisory only; no independent reproduction or target observation. Deployment and credential validity must be established separately.
+
+## SDE-054 — Symfony BrowserKit HttpBrowser / HttpClient GuzzleHttpHandler
+
+- Source: [CVE-2026-151723](https://symfony.com/blog/cve-2026-151723-httpbrowser-sends-the-default-credentials-of-its-client-to-other-origins-on-redirects), published Dec 16, 2026; maintainer advisory, consulted 2026-12-21. Related: [CVE-2026-151740](https://symfony.com/blog/cve-2026-151740-guzzlehttphandler-sends-the-default-credentials-of-its-client-to-other-origins-on-long-redirect-chains).
+- Affected: BrowserKit >=4.3,<5.4.59; >=6,<6.4.53; >=7,<7.4.27; >=8,<8.1.15; >=8.2,<8.2.2. Related CVE-2026-151740: HttpClient >=8.1,<8.1.15; >=8.2,<8.2.2. Fixed: BrowserKit 5.4.59; 6.4.53; 7.4.27; 8.1.15; 8.2.2, with HttpClient able to honor skipped-default-credential option (5.4.57; 6.4.51; 7.4.24; 8.1.12 or corresponding newer branch). Guzzle handler: 8.1.15; 8.2.2.
+- Sensitive material: Default client credentials and authentication options.
+- Flow and control defect: A wrapper constructs a new request after a redirect; credentials removed at an earlier hop are reintroduced by client defaults. BrowserKit owns redirects (including enabled meta refresh); Guzzle/Symfony can hand off from inner redirect handling to outer middleware.
+- Actors/conditions: Affected adapter/version, configured credential defaults, reachable redirect to unauthorized origin and no effective scope restriction. BrowserKit advisory excludes correctly scoped forBaseUri clients.
+- Reported impact: Credentials reach an unintended origin; further impact depends on credential privileges and lifetime.
+- Correction: Upgrade cooperating components; bind credentials to intended origin through the final per-hop request and do not reapply defaults outside that scope.
+- Limit: Two separately published advisories grouped as a shared default-credential remerge mechanism, not two independent root classes. No runtime test. Confirm exact adapter, versions, scope and destination in consumer. CVE-2026-151740 is cited as related.
+
+## SDE-055 — Symfony CachingHttpClient / HttpClientKernel
+
+- Source: [CVE-2026-149631](https://symfony.com/blog/cve-2026-149631-cachinghttpclient-sends-the-credentials-of-urls-to-other-origins-on-redirects), published Dec 16, 2026; maintainer advisory, consulted 2026-12-21.
+- Affected: As listed: <5.4.59; >=6,<6.4.51; >=7,<7.4.24; >=8,<8.1.12. Advisory prose states the HttpCache-backed route no longer exists from 8.0; exact 8.x implementation exposure requires checking. Fixed: 5.4.59; 6.4.51; 7.4.24; 8.1.12 (listed fixes).
+- Sensitive material: Credentials in URL userinfo / base_uri.
+- Flow and control defect: HttpCache-backed request conversion maps URI userinfo into server-auth metadata, then copies it into outgoing nonstandard headers. Conventional redirect header stripping does not cover that representation.
+- Actors/conditions: Manually constructed cache client with store and credential-bearing URL/base URI, bodyless GET/HEAD/OPTIONS, affected conversion path and redirect to another origin. Standard FrameworkBundle wiring is excluded by advisory.
+- Reported impact: User/password representation delivered to redirected server; exact further access depends on credential scope.
+- Correction: Upgrade; use origin-scoped authentication rather than userinfo; constrain output headers across adapter and redirect boundary.
+- Limit: Advisory affected range includes 8.x while description says the HttpCache-backed implementation changed from 8.0; preserve that inconsistency rather than infer the described path there. No independent reproduction.

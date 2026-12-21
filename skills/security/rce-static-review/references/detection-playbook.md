@@ -49,6 +49,29 @@ $process = new Process([$fixedBinary, '--', $validatedName]); // only if binary 
 
 See [technical detail](command-and-process.md).
 
+### php-shell-escaping
+
+**PHP shell escaping, hidden mail transport and charset boundaries**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'escapeshell(arg|cmd)\s*\(|\bmail\s*\(|sendmail_path|mail\.force_extra_parameters|setlocale\s*\(|LC_CTYPE|LC_ALL|\bLANG\b|default_charset|internal_encoding' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+mail($to, $subject, $body, $headers, $requestDerivedOptions);
+```
+
+**Contrast / control to verify:**
+```text
+mail($to, $subject, $body, $headers); // no application-supplied additional parameters
+```
+
+**Deep trace and decision:** Inspect calls/wrappers and argument position; the fifth PHP mail argument can reach a shell-based mail transport even when no explicit process API is present. Establish remote control, effective transport, administrator-fixed override, PHP patch level and the charset/locale on both sides of escaping (FPM/worker configuration, environment, container, OS and receiving shell). Search actual execution consumers of escaped values using the process recipe. Verify that no subsequent conversion or concatenation invalidates the guard; a C/UTF-8 pair rules out the documented legacy-charset trigger, not other shell/argument injection. A fixed fifth argument, proven no-shell transport or unrelated subject/body does not by itself establish the specific path. Missing locale, version or runtime wiring is an incomplete candidate.
+
+See [technical detail](command-and-process.md) and [PHP maintainer case](offline-sources.md#os-28).
+
 ### eval
 
 **Dynamic code, callbacks and expressions**

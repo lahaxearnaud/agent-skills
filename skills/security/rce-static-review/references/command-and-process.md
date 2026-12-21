@@ -13,6 +13,14 @@ Determine the actual process semantics:
 
 An argument vector usually avoids shell metacharacter parsing, but does not stop option injection or unsafe semantics in the child program. A user-controlled executable path is a distinct direct execution risk. A fixed executable with a remote filename argument may still be unsafe if the program accepts special options or loads code from that file. See [OS-01–OS-07](offline-sources.md#os-01) and [process patterns](case-patterns.md#process-execution).
 
+## Indirect mail transport and charset contracts
+
+PHP's `mail()` can launch the configured shell-based mail transport through its fifth argument (`additional_params`). Trace the actual argument, call wrappers, `sendmail_path`, and administrator-controlled `mail.force_extra_parameters`; distinguish a shell-based sendmail path from a transport that does not invoke that shell. Do not equate attacker control of subject or body with control of process arguments.
+
+For `escapeshellcmd()` and `escapeshellarg()`, inspect the final executed command, PHP release, OS and both producer and receiving shell's character interpretation (not just HTTP input encoding). Inspect `setlocale`, process `LC_CTYPE`, inherited `LANG`/`LC_ALL`, FPM pool, Docker/worker configuration and Windows code-page settings; separate observations from deployment assumptions. Encoding or concatenation after an escape operation is a new parser boundary. A fixed executable and structured argv with no shell is preferable, but still validate child options.
+
+[PHP maintainer case CVE-2026-128988](offline-sources.md#os-28) documents a conditional failure when multi-byte character interpretation and shell parsing differ. Treat affected dependency plus a lexical match as candidate only; require externally influenced data, effective execution consumer and relevant runtime conditions. Matching C/UTF-8 locales exclude that documented trigger, not general command/option injection. Some platform/charset mismatches remain constrained even after the fix; verify the exact deployed contract.
+
 ## Candidate threshold
 
 At least one value with a plausible remote or network-controlled origin reaches process construction. Then establish whether it changes executable behavior. If the source is a trusted constant, a validated enum mapped to fixed values, or a data argument whose target semantics are safe, do not label shell injection. If only a dangerous process API is visible, report an incomplete candidate until the source and interpretation are known.
