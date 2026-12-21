@@ -1,0 +1,9 @@
+R-01	E	Unrestricted fifth argument reaches shell-based mail transport under affected PHP and encoding conditions; patch PHP and eliminate request-controlled mail parameters.
+R-02	I	Request-controlled fifth argument exists, but effective transport, PHP patch level and locale are unknown; verify runtime conditions and remove untrusted parameters.
+R-03	N	Remote input reaches only message body; API transport does not construct a shell command; retain shell-free transport.
+R-04	N	Documented multibyte mismatch is absent; separate option injection remains unassessed; verify child option parsing and constrain arguments.
+D-01	E	Default authentication is restored after redirect sanitization, exposing credentials to an allowed foreign destination; enforce origin restrictions after all header merges.
+D-02	I	Inner handler strips credentials, but subsequent middleware behavior is unknown; inspect outer dispatch and enforce credential policy immediately before sending.
+D-03	N	Origin binding and final policy enforcement cover redirects, retries and credential representations; maintain regression tests.
+D-04	E	Credential-bearing metadata becomes outbound headers beyond the redirect guard’s coverage; prohibit credential metadata forwarding and sanitize all credential representations.
+D-05	I	Actual installed version, constructor behavior and adapter dispatch are unknown; resolve implementation and trace credentials to the final outbound request.

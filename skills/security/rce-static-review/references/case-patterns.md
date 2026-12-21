@@ -8,6 +8,8 @@ These are concise, source-attributed pattern summaries from the separate researc
 - **pgAdmin CVE-2025-12762:** remote inputs to a server-side command path make authorization and server deployment conditions material. Do not transfer impact to clients or installations without the vulnerable configuration.
 - **Kopia CVE-2026-45695:** a remotely reachable API path to a process operation illustrates that a server-side API's authorization and argument assembly must be traced together.
 
+- **PHP CVE-2026-128988:** escaping is a contract between the producer and final shell parser, not a universal sanitizer. Look for indirect process APIs such as the fifth `mail()` argument and locale/environment mismatches. [Conditions and source](offline-sources.md#os-28).
+
 ## Dynamic evaluation
 
 - **n8n CVE-2025-68613:** expressions in workflow data cross an evaluation boundary; inspect which workflow author can set them and where execution occurs.

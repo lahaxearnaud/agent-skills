@@ -56,7 +56,7 @@ La skill [`resource-exhaustion-static-review`](../../skills/security/resource-ex
 
 ## Divulgations involontaires de données sensibles
 
-La skill [`sensitive-data-exposure-static-review`](../../skills/security/sensitive-data-exposure-static-review/SKILL.md) est autonome. Son [corpus](../../corpus/security/sensitive-data-exposure/README.md) qualifie 53 cas publics et sépare les pistes/cas adjacents. Suivre le [prompt de maintenance](sensitive-data-exposure-static-review/update-prompt.md), les [scénarios](sensitive-data-exposure-static-review/evaluation-scenarios.md) et le [bilan](sensitive-data-exposure-static-review/evaluation.md). Exiger la représentation sensible, le flux, le destinataire effectif et le contrôle ; ne jamais afficher ou tester de secret réel. Envoyer les défauts de politique d'accès et de stockage local vers leurs périmètres propres.
+La skill [`sensitive-data-exposure-static-review`](../../skills/security/sensitive-data-exposure-static-review/SKILL.md) est autonome. Son [corpus](../../corpus/security/sensitive-data-exposure/README.md) qualifie 55 cas publics et sépare les pistes/cas adjacents. Suivre le [prompt de maintenance](sensitive-data-exposure-static-review/update-prompt.md), les [scénarios](sensitive-data-exposure-static-review/evaluation-scenarios.md) et le [bilan](sensitive-data-exposure-static-review/evaluation.md). Exiger la représentation sensible, le flux, le destinataire effectif et le contrôle ; ne jamais afficher ou tester de secret réel. Envoyer les défauts de politique d'accès et de stockage local vers leurs périmètres propres.
 
 ## Prototype pollution JavaScript
 

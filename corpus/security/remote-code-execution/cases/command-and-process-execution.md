@@ -140,3 +140,17 @@
 **Fix:** Upgrade to 9.10 or later; treat imported dump content as untrusted and avoid shell interpolation in restore commands.
 **Evidence limits:** The advisory gives the mode and file-format conditions but limited code-path detail; verify the installed release and restore permission model.
 
+
+### CVE-2026-128988 — PHP shell escaping in legacy character encodings
+
+**Family:** OS command injection / parser disagreement
+**Product / versions:** PHP ext-standard <8.2.37; >=8.3.0,<8.3.38; >=8.4.0,<8.4.29; >=8.5.0,<8.5.14; >=8.6.0,<8.6.1; fixed 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1
+**Source status:** Maintainer advisory on GitHub (GHSA-8w5p-3fr7-83xp)
+**Source:** [PHP maintainer advisory](https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp)
+**Published:** 2026-12-17
+**Consulted:** 2026-12-21 (affected/patched versions, description, preconditions, mitigation)
+**Remote input / path to execution:** Request-controlled data in a shell-backed mail transport's additional parameters or shell command assembly is escaped with incompatible character interpretation between PHP and the shell. A shell may then interpret data as syntax despite an escape call.
+**Preconditions:** Actual shell invocation and affected input/charset/runtime conditions; examine locales in PHP and its child process, platform-specific conversion and exact branch. A fixed administrator override of mail extra parameters can remove that particular path.
+**Impact reported:** Arbitrary command execution under PHP/service privileges; no independent observation.
+**Fix:** Upgrade; align supported encodings, avoid untrusted shell strings and use non-shell structured process APIs where feasible. Refer to maintainer for residual platform/legacy charset limitations.
+**Evidence limits:** The advisory ties the mechanism to heterogeneous or legacy encodings rather than all PHP deployments; a matching C/UTF-8 environment excludes the documented trigger, not unrelated argument injection. No payload copied or executed. Historical CVE-2008-2051 is cited by the advisory as the origin of the affected implementation, not a separate new case counted here.

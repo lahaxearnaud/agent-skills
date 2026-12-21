@@ -4,18 +4,18 @@ This is a curated, source-checked snapshot of public vulnerabilities that demons
 
 ## Qualified case count
 
-The case files contain **55 distinct public vulnerability records** as of 2026-11-03.
+The case files contain **56 distinct public vulnerability records** as of 2026-12-21 (55 in the 2026-11-03 snapshot and one PHP maintainer follow-up).
 
 | Execution family | Total | GitHub Reviewed | Maintainer GitHub | Vendor |
 | --- | ---: | ---: | ---: | ---: |
-| Command and process execution | 10 | 9 | 1 | 0 |
+| Command and process execution | 11 | 9 | 2 | 0 |
 | Dynamic code and interpreter evaluation | 9 | 8 | 0 | 1 |
 | Template and expression injection | 14 | 7 | 7 | 0 |
 | Unsafe deserialization | 14 | 13 | 1 | 0 |
 | Dynamic loading and execution chains | 8 | 6 | 0 | 2 |
-| **Total** | **55** | **43** | **9** | **3** |
+| **Total** | **56** | **43** | **10** | **3** |
 
-Source status within the case files: **43 GitHub Reviewed advisories, 9 maintainer-published GitHub advisories without an explicit GitHub Reviewed label in the consulted page, and 3 vendor advisories**. This is transcribed from the consulted source, not inferred from severity or CVE assignment. The family matrix shows the source-status breakdown so the total is auditable.
+Source status within the case files: **43 GitHub Reviewed advisories, 10 maintainer-published GitHub advisories without an explicit GitHub Reviewed label in the consulted page, and 3 vendor advisories**. This is transcribed from the consulted source, not inferred from severity or CVE assignment. The family matrix shows the source-status breakdown so the total is auditable.
 
 The count includes distinct identifiers whose source was opened and whose record documents a remote input path and an RCE consequence. Cases with conditional execution chains remain included when the source explicitly reports RCE, but their conditions are called out in Evidence limits. Exclusions and leads below do not count toward 55. This is not an exhaustive catalogue of all RCE vulnerabilities.
 
