@@ -141,3 +141,25 @@ rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/
 **Deep trace and decision:** Inspect SQL functions/procedures, generated code and driver version/connection settings; follow actual statement, not just outer bound call. Distinguish dialect, privileges, read/write semantics and error/response observation. Unknown procedure body is incomplete.
 
 See [technical detail](report-and-scenarios.md).
+
+### session-formatting
+
+**Driver-side text substitution and SQL session mode**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'mysql2|NO_BACKSLASH_ESCAPES|noBackslashEscapes|sql[_-]mode|SqlString|\.query\(|\.execute\(|\.format\(|\.escape\(' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// mysql2 3.24.6; executing session enables NO_BACKSLASH_ESCAPES
+return connection.query('SELECT id FROM users WHERE name = ?', [request.name]);
+```
+
+**Contrast / control to verify:**
+```text
+return connection.execute('SELECT id FROM users WHERE name = ?', [request.name]);
+```
+
+**Deep trace and decision:** First locate package/mode configuration and dependency resolution; narrow generic method searches to the actual SQL adapters and wrappers. Distinguish true bound values from text substitution. Trace session initialization, reset and reuse, and all sessionless pool/module formatter outputs to the recipient session. A patched connection-aware formatter or true binding can remove this defect for the value; mismatched mode in sessionless formatting is a separate path. Unknown mode or connection identity remains a candidate, not an established finding. Do not execute SQL. See [technical detail](frameworks-and-controls.md#client-side-formatting-and-session-state).

@@ -168,3 +168,28 @@ return Column(children: rows.map(buildRow).toList());
 **Deep trace and decision:** Trace remote actor/producer, response bounds, native decoding and UI/isolate allocation. Lazy rendering may not bound earlier JSON materialization; cancel work on unmount/dispose and bound subscriptions. Self-only local stress is not automatically a security finding.
 
 See [technical detail](frameworks.md).
+
+### upload-representations
+
+**Size, count and admission limits across alternate request representations**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'UploadHandler|StreamReceiver|multipart/form-data|application/octet-stream|spring\.servlet\.multipart|maxPostSize|client_max_body_size|setMax(File|Request)Size|setMaxFiles|getInputStream\(|readAllBytes\(' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// synthetic handler; both formats accepted, multipart parser has limits
+if (isMultipart(request)) return parseMultipartWithLimits(request);
+return store(request.getInputStream()); // no cumulative byte cap
+```
+
+**Contrast / control to verify:**
+```text
+// synthetic: common server-side body guard and terminal failure before retention
+if (!isMultipart(request)) return rejectUnsupportedMediaType();
+return parseMultipartWithLimits(request);
+```
+
+**Deep trace and decision:** Locate alternate accepted formats, server parser dispatch, raw stream consumption and resource owner. Verify route reachability and whether each path actually enforces bytes before/during reading, plus file/count, concurrency and cleanup where applicable. Client defaults and a multipart-only configuration do not constrain an independently accepted raw request. Check common ingress caps on the exact upload URL and whether direct/backend paths bypass them. Unknown effective deployment bounds remain a candidate; do not infer actual outage. See [framework detail](frameworks.md#http-upload-branches-including-java--vaadin).

@@ -21,3 +21,7 @@ Source-consulted examples, not exploit reports from reviewed projects. Consulted
 | [Budibase CVE-2026-25043](https://github.com/Budibase/budibase/security/advisories/GHSA-277c-prw2-rqgh), fixed 3.23.25: no effective abuse prevention on public reset email action. | Prove provider invocation and actor ability to repeat; actual provider spend depends on contract. |
 
 Dart/Flutter-specific confirmed public cases are underrepresented in the research; local [framework notes](frameworks.md) and [offline source notes](offline-sources.md) support runtime-specific review without presenting synthetic examples as CVEs.
+
+### 2026-12-22 follow-up
+
+- Vaadin Flow [CVE-2026-149638](https://github.com/vaadin/flow/security/advisories/GHSA-g2p2-75pc-2pm6): compare limits on multipart versus raw-body handlers and confirm effective caps for every admitted representation. See [local evidence and versions](offline-sources.md#vaadin-flow-upload-bounds-limited-to-multipart-parsing-cve-2026-149638). Not a claim that every Vaadin upload is exposed.

@@ -6,6 +6,13 @@ Use the database library's parameter binding for each untrusted value, matching 
 
 Numeric parsing can prevent injection in a specific numeric position if the conversion is effective, dominates all paths and outputs only an integer; range, overflow and application semantics still require review. Escaping and blacklist filters depend on dialect, encoding and context; avoid treating a generic escaping function or WAF as universal SQL protection. A bound LIKE pattern preserves wildcard behavior; escape pattern characters separately if literal matching is required. Parameter binding does not itself enforce authorization or tenant isolation.
 
+## Client-side formatting and session state
+
+- Distinguish the caller-facing placeholder API from protocol-level binding: a driver can replace placeholders with quoted literals before sending SQL. Trace exact imported package, resolved version, wrapper overload, query/format/escape path and executing session, not just `?` syntax or a parameter array.
+- For mysql2, pivot on `mysql2`, `query`, `execute`, `format`, `escape`, `SqlString`, `sql_mode` and `NO_BACKSLASH_ESCAPES`. Read lockfiles, DSN/driver settings, DB startup or migration SQL, pool connection hooks, global/session overrides, reset/reconnect paths and actual recipient of preformatted statements. Global state is not necessarily a current session's state.
+- With affected mysql2 versions and proven incompatible session mode, an untrusted string reaching text-query formatting is a static unsafe flow even with a constant template and value array. Unknown mode/version/wrapper/consumer is a candidate; do not assume the non-default mode is enabled. A true prepared value passed to `execute` is a contrast for this specific mechanism; inspect structure separately.
+- On patched mysql2 versions verify session tracking on connection-level formatting; sessionless pool/module format and escape helpers need mode consistency with the eventual executing connection. A safe producer session does not establish safety if the string is executed in another session. Prefer actual prepared binding; do not replace binding with manual escaping. See [attributed local source](offline-sources.md#mysql2-placeholder-formatting-and-session-sql-mode-cve-2026-139877).
+
 ## PHP and Doctrine
 
 - Inspect `PDO::prepare` plus `execute`/`bindValue`; a placeholder in the text does not protect another concatenated fragment. Check emulation, driver and configuration before making version-specific assertions. Doctrine DBAL `executeQuery`/`executeStatement` accept parameters; confirm the exact installed version and types.

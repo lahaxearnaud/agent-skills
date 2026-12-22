@@ -1,0 +1,11 @@
+# Published SQL injection follow-up cases
+
+Source-consulted paraphrases, not reproductions. Preserve historical catalogue counts.
+
+## D01 — mysql2 CVE-2026-139877 / GHSA-f763-mv98-7rv9
+
+Consulted 2026-12-22: [maintainer advisory GHSA-f763-mv98-7rv9](https://github.com/sidorares/node-mysql2/security/advisories/GHSA-f763-mv98-7rv9), published 2026-11-30; [GitHub reviewed record](https://github.com/advisories/GHSA-f763-mv98-7rv9), updated 2026-12-21; [fix commit](https://github.com/sidorares/node-mysql2/commit/ef0dfa494a4fd30d82fa8ce5af3d2e46049d85ea). Affected npm mysql2 through 3.24.6; patched 3.25.0. Maintainer attributes the SQL grammar change to a mismatch between client-side backslash escaping and server string-literal interpretation when the actual MySQL session enables `NO_BACKSLASH_ESCAPES` (not the MySQL default). A caller with control of a value can reach the text-protocol formatter even via a constant SQL string with a placeholder array. The advisory identifies connection `query`, `format` and `escape`; `execute` uses server-side prepared statements and is outside this defect. The fix tracks session status; the commit also addresses mode transitions for queued queries. Inspect version, configuration, per-session initialization and the connection that consumes the formatted string. Untrusted value reachability and database privileges remain application-specific.
+
+**Important boundary after upgrade:** pool/module-level `escape` and `format` have no live connection session to consult; even on 3.25.0 the maintainer says these require the matching `noBackslashEscapes: true` pool option or explicit mode argument when the receiving session disables backslash escaping. Verify the formatter's mode matches the actual consumer session in either direction; a patched version alone is not proof of safe manual formatting. Prefer actual prepared value binding rather than moving preformatted SQL between sessions. No payload, runtime test or reproduction was performed.
+
+**Review inference:** reject the automatic safe verdict for parameter-looking calls until their wire/formatting semantics are established; trace configured mode across formatter and consumer. Related to A19 and A24 (dialect escaping); distinct driver and input-to-formatting path. The CVE and GHSA count as one record.
