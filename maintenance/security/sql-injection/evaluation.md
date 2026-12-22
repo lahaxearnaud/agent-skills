@@ -26,3 +26,7 @@ The baseline already handled all five well, and the skill-guided agent identifie
 ## Corpus expansion note
 
 The later corpus expansion added 54 sourced advisory summaries, 20 triage leads and 10 synthetic scenarios; the original five-scenario comparison above predates those additions. The operational skill workflow was not changed, but its source/sink reference now calls out the newly documented key-name, workflow, pagination-token, generated-code and driver-parser patterns. This update did not rerun the five-agent scenarios or establish any accuracy change.
+
+## 2026-12-22 follow-up
+
+See the [shared daily review scenario check](../daily-review-2026-12-22-evaluation.md) for the frozen reference-sufficiency scenarios, independent task outputs, checks and limitations. The historical evaluation above is unchanged.

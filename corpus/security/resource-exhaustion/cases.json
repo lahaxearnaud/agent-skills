@@ -1,6 +1,6 @@
 {
-  "consulted": "2026-12-20",
-  "case_count": 49,
+  "consulted": "2026-12-22",
+  "case_count": 50,
   "cases": [
     {
       "id": "CVE-2026-45304",
@@ -984,6 +984,26 @@
       "impact_attributed": "Vendor reports email flooding or DoS.",
       "control": "Apply vendor fix; actor, recipient and aggregate quotas.",
       "limits": "Vendor does not expose detailed handler or limiter implementation; financial loss not established."
+    },
+    {
+      "id": "CVE-2026-149638",
+      "ghsa": "GHSA-g2p2-75pc-2pm6",
+      "title": "Upload limits enforced only by multipart parser",
+      "family": "expansion-and-allocation",
+      "technology": "Vaadin Flow / Java",
+      "source_url": "https://github.com/vaadin/flow/security/advisories/GHSA-g2p2-75pc-2pm6",
+      "source_title": "Upload size limits are not enforced for non-multipart uploads in Vaadin Flow",
+      "source_class": "Maintainer security advisory",
+      "published": "Dec 11, 2026",
+      "consulted": "2026-12-22",
+      "evidence": "Maintainer advisory and vendor notice consulted; reviewed GHSA updated Dec 22; no local reproduction",
+      "affected": "Vaadin 10.0.22–10.0.26; 14.9.7 onward on affected 14 lines; 22.1/22.2; 23.3.8 onward on affected 23 lines; 24/25 before branch fixes; 25.4 prereleases through rc4. Only apps with configured upload limits; see source for exact artifact ranges.",
+      "fixed": "Vaadin 14.14.12, 23.6.22, 24.4.31, 24.7.22, 24.9.28, 24.10.16, 25.3.10, 25.4.0-rc5; flow-server 2.13.11, 23.6.19, 24.4.24, 24.7.23, 24.9.34, 24.10.20, 25.3.11, 25.4.0-rc5.",
+      "actor_input": "Actor allowed to reach upload view; raw request body; anonymous only if view allows anonymous access.",
+      "mechanism": "Raw-body dispatch misses multipart parser's request/file/count guards before stream reaches UploadHandler or StreamReceiver.",
+      "impact_attributed": "Maintainer reports heap or disk exhaustion according to handler, and shared availability risk under concurrent requests.",
+      "control": "Upgrade supported branch; enforce actual body ceiling for every accepted representation before/during consumption or reject alternatives server-side. Verify common ingress routes and cumulative/aggregate budgets.",
+      "limits": "UI multipart setting or Spring multipart/form limits alone do not reject raw requests. No-limits applications are outside this specific advisory, not proven safe. CVE and GHSA count once; no runtime evidence. See https://vaadin.com/security/cve-2026-149638."
     }
   ]
 }

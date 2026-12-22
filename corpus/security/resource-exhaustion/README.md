@@ -1,16 +1,16 @@
 # Application resource exhaustion corpus
 
-Research snapshot: 2026-12-20. **49 distinct source-consulted public vulnerability reports**. Scope: application-level CPU, memory, disk, connection, worker, query, queue, shared-state and service-cost abuse. Priority PHP/Symfony, Node/JS/Vue, Flutter native/Web where evidence exists. Research by family via public maintainer notices, GitHub Reviewed advisory pages and vendor notices; read version, description, impact and correction (not titles alone). No target requests, code execution, stress tests, copied payloads or local exploit reproduction. 
+Research snapshot: 2026-12-20, updated 2026-12-22. **50 distinct source-consulted public vulnerability reports**. Scope: application-level CPU, memory, disk, connection, worker, query, queue, shared-state and service-cost abuse. Priority PHP/Symfony, Node/JS/Vue, Flutter native/Web where evidence exists. Research by family via public maintainer notices, GitHub Reviewed advisory pages and vendor notices; read version, description, impact and correction (not titles alone). No target requests, code execution, stress tests, copied payloads or local exploit reproduction.
 
 | Family | Cases | Notes |
 |---|---:|---|
-| expansion and allocation | 11 | [Case notes](cases/expansion-and-allocation.md) |
+| expansion and allocation | 12 | [Case notes](cases/expansion-and-allocation.md) |
 | complexity and progress | 18 | [Case notes](cases/complexity-and-progress.md) |
 | query and batch | 8 | [Case notes](cases/query-and-batch.md) |
 | shared resources and lifecycle | 9 | [Case notes](cases/shared-resources-and-lifecycle.md) |
 | quotas and paid effects | 3 | [Case notes](cases/quotas-and-paid-effects.md) |
 
-**Evidence classes:** 34 GitHub Reviewed advisory; 12 Maintainer security advisory; 3 Vendor security notice. See [structured index](cases.json) for exact source URLs, dates, affected/fixed ranges, actor/controlled dimension, flow/sink, mechanism, attributed impact, controls and limits. Source date is the advisory publication date where shown, not necessarily CVE assignment. Fix versions are per inspected advisory, not a current upgrade floor across all defects. Use newest supported patched line in a reviewed application; verify local dependency/API/configuration and actual path.
+**Evidence classes:** 34 GitHub Reviewed advisory; 13 Maintainer security advisory; 3 Vendor security notice. See [structured index](cases.json) for exact source URLs, dates, affected/fixed ranges, actor/controlled dimension, flow/sink, mechanism, attributed impact, controls and limits. Source date is the advisory publication date where shown, not necessarily CVE assignment. Fix versions are per inspected advisory, not a current upgrade floor across all defects. Use newest supported patched line in a reviewed application; verify local dependency/API/configuration and actual path.
 
 ## Synthesis (reviewer inference)
 

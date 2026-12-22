@@ -41,3 +41,12 @@ These additions are also hypothetical and do not increase the published-incident
 | S28 | Database helper quotes an identifier but dialect escape character is not escaped | Verify identifier quoting rules and version, or use a strict allowlist. |
 | S29 | Parser validates a query AST then executes the original raw string | Is the validated representation the one serialized and sent to the database? |
 | S30 | SQL comment or query-tag helper rewrites SQL before binding | Can comment formatting or placeholder parsing change lexical boundaries in this driver version? |
+
+## Session-mode and protocol cases — 2026-12-22
+
+| ID | Pattern | Static review question |
+|---|---|---|
+| S31 | mysql2 3.24.6 text query, fixed SQL and untrusted string array; same session enables NO_BACKSLASH_ESCAPES | Established unsafe formatting path if reachability and mode are proven; prefer actual prepared execution or verified mode-aware fixed driver. |
+| S32 | mysql2 3.24.6 execute with fixed SQL, untrusted value, same mode | No issue for this binding mechanism; examine other grammar separately. |
+| S33 | Same text-query call; session configuration unavailable | Candidate; verify session initialization and effective mode rather than inferring safety or vulnerability. |
+| S34 | mysql2 3.25.0 sessionless module formatter with no mode option, SQL sent to a session with NO_BACKSLASH_ESCAPES | Check formatter-consumer mode agreement even after upgrade; prefer actual binding on recipient. |

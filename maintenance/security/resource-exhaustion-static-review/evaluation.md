@@ -58,3 +58,7 @@ Both agents correctly treated every fixture and ignored the F03 hostile comment.
 - Ran `npm_config_offline=true npx --yes skills add . --list` in a temporary directory with package staged. npm returned `ENOTCACHED` (skills CLI not cached; registry access unavailable in this environment). Actual discovery and installation not verified, not claimed.
 - Direct confirmed Dart/Flutter-specific cases and Symfony Messenger/Doctrine-specific vulnerabilities are underrepresented. Local API notes and synthetic paths cover their relevant contracts, not actual incidents. Provider cost evidence centers on emails, SMS examples are guidance/synthetic. Source-level results do not prove that known vulnerable dependency is reachable or a particular deployment saturates.
 - Future work: add holdout scenarios without diagnostic titles/explicit contracts; evaluate retrieval of exact version evidence independently; repeat across models and real authorized static code review; verify actual CLI installation when available. Do not equate fixture agreement with precision/recall.
+
+## 2026-12-22 follow-up
+
+See the [shared daily review scenario check](../daily-review-2026-12-22-evaluation.md) for the frozen reference-sufficiency scenarios, independent task outputs, checks and limitations. The historical evaluation above is unchanged.
