@@ -64,6 +64,9 @@ npx skills add lahaxearnaud/agent-skills --skill supply-chain-static-review --ag
 # Revue Dockerfile, Compose, images et BuildKit
 npx skills add lahaxearnaud/agent-skills --skill docker-static-review --agent codex opencode --yes
 
+# Installer la revue statique des frontières de messages HTTP
+npx skills add lahaxearnaud/agent-skills --skill http-request-smuggling-static-review --agent codex opencode --yes
+
 # Installer pour son utilisateur plutôt que pour le projet courant
 npx skills add lahaxearnaud/agent-skills --skill xss-static-review --global
 
@@ -96,6 +99,7 @@ Les références documentaires utiles à l'analyse sont synthétisées dans chaq
 | Security | [mobile-storage-static-review](skills/security/mobile-storage-static-review/SKILL.md) | Revue statique du stockage sensible et de la persistance : Flutter/Dart Android, iOS, Flutter Web, clés, fichiers/DB, backup, caches, migration et logout. |
 | Security | [supply-chain-static-review](skills/security/supply-chain-static-review/SKILL.md) | Revue statique de la confiance des dépendances, builds, CI, caches, artefacts et publication (PHP/Symfony, JS/Vue, Flutter natif/Web). |
 | Security | [docker-static-review](skills/security/docker-static-review/SKILL.md) | Revue statique Dockerfile, Compose, images, BuildKit et CI : sécurité, reproductibilité, performance et exploitation (PHP/Symfony, Vue/JS, Flutter). |
+| Security | [http-request-smuggling-static-review](skills/security/http-request-smuggling-static-review/SKILL.md) | Revue statique du HTTP request smuggling : framing, parseurs et proxies, traduction de protocoles, connexions persistantes et réponses anticipées. |
 | Security | [isolated-vulnerability-reproduction](skills/security/isolated-vulnerability-reproduction/SKILL.md) | Reproduction jetable minimale dans Docker local; liste d'images par défaut ou remplaçable par l'utilisateur, tag optionnellement filtré par motif et digest obligatoire. |
 | Development | [code-like-me](skills/development/code-like-me/SKILL.md) | Profil personnel anonymisé de rédaction du code, adaptable aux conventions du projet. |
 | Development | [semantic-commits](skills/development/semantic-commits/SKILL.md) | Rédige des commits conventionnels adaptés au parseur et aux règles semantic-release du projet. |
@@ -142,6 +146,8 @@ Les références externes et résultats de recherche ont des niveaux de preuve d
 - [Corpus supply chain](corpus/security/supply-chain/README.md) : 54 cas documentés et regroupés, résolution, scripts, CI, caches et distribution. Voir [prompt de maintenance](maintenance/security/supply-chain-static-review/update-prompt.md), [scénarios](maintenance/security/supply-chain-static-review/evaluation-scenarios.md) et [bilan](maintenance/security/supply-chain-static-review/evaluation.md). Complément SCA/SBOM, sans exécuter le projet.
 
 - [Corpus Docker](corpus/security/docker/README.md) : 36 références documentaires et 8 avis mainteneurs ; 40 recettes de recherche, configuration effective, sécurité et qualité. Voir [maintenance](maintenance/security/docker-static-review/update-prompt.md) et [évaluation](maintenance/security/docker-static-review/evaluation.md).
+
+- [Corpus HTTP request smuggling](corpus/security/http-request-smuggling/README.md) : 10 avis source-consultés, flux et préconditions, 8 recettes de recherche, références hors ligne et limites ; voir le [prompt de maintenance](maintenance/security/http-request-smuggling-static-review/update-prompt.md), les [scénarios](maintenance/security/http-request-smuggling-static-review/evaluation-scenarios.md) et l’[évaluation](maintenance/security/http-request-smuggling-static-review/evaluation.md). Revue exclusivement statique, sans trafic ni reproduction.
 
 ## Licence et attribution
 

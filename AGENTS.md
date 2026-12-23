@@ -88,6 +88,7 @@ Do not silently rewrite an accepted ADR. If a decision changes, add a new ADR th
 
 | [0029](docs/adr/0029-prefer-executable-search-commands.md) | Privilégier les commandes de recherche exécutables dans les skills de revue | Demande des recherches exécutables pour les cas simples et des recherches ciblées complétées par une analyse adaptée pour les cas complexes ; privilégie ripgrep sans imposer l'outil. |
 | [0030](docs/adr/0030-static-docker-review-scope.md) | Revue statique Docker et Compose | Analyse cible de build, configuration effective, isolation et qualité ; pas d'exécution ni de résolution distante. |
+| [0031](docs/adr/0031-static-http-request-smuggling-review.md) | Revue statique des frontières de messages HTTP | Suit le framing, les conversions de protocoles, l'état des parseurs et des connexions ; source-only et hors ligne. |
 
 ## Git and publication
 
