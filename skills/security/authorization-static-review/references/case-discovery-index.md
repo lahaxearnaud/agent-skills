@@ -2,7 +2,7 @@
 
 Read [detection playbook](detection-playbook.md) first. This index selects a primary mechanism search recipe for each retained case record and carries the case-specific cue from the existing repository corpus or bundled case notes. Use the recipe's regex and then search the named operation, field, helper, API or configuration in the reviewed code (and analogous project-specific names); resolve symbols/callers and inspect the deeper proof criteria and counterexample. Where a cue names no exact API, search the mechanism in the recipe rather than assuming a product-specific symbol exists.
 
-These are **historical or source-described records**, not 75 independent flaws, verified exploits or new research. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's existing notes, which may be excerpt-level or incomplete. Versions are historical as recorded, not independently revalidated in this change. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
+These are **historical or source-described records**, not 77 independent flaws or verified exploits. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's retained notes, which may be excerpt-level or incomplete. Versions are as recorded; the December 24 additions have explicitly attributed newly consulted sources. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
 
 The initial 15 discovery entries include both verified and unverified records; the 60 description-excerpt entries are mapped independently. Incomplete/duplicate entries are leads only, irrespective of matching keywords. The additional provisional leads file is not promoted.
 
@@ -110,3 +110,15 @@ Use [batch recipe](detection-playbook.md#batch) (2 records).
 
 - **GHSA-r4xr-m393-778m — Moodle IDOR when accessing list of course badges**. List course badges only after checking access to the selected course. Affected as recorded: >= 4.4.0-beta, < 4.4.3. Fixed as recorded: 4.4.3. Limits: Excerpt may omit prerequisites and full scope; consult advisory for complete details. No exploitation verified. Evidence: advisory summary and description consulted; no reproduction. [Source](https://github.com/advisories/GHSA-r4xr-m393-778m).
 - **GHSA-2w93-qwpp-vgvj — trytond does not enforce access rights for data export**. Check export route and per-record access; exact export path needs local evidence. Affected as recorded: >= 7.5.0, < 7.6.11; >= 7.1.0, < 7.4.21; >= 7.0.0, < 7.0.40; >= 6.0.0, < 6.0.70. Fixed as recorded: 7.6.11; 7.4.21; 7.0.40; 6.0.70. Limits: Excerpt may omit prerequisites and full scope; consult advisory for complete details. No exploitation verified. Evidence: advisory summary and description consulted; no reproduction. [Source](https://github.com/advisories/GHSA-2w93-qwpp-vgvj).
+
+## Invitation grant and credential disclosure
+
+Use [invitation-authority recipe](detection-playbook.md#invitation-authority) (1 record).
+
+- **CVE-2026-158336 — Twenty**. When verification is optional, follow unverified address to pending invitation capability projection or direct password-login membership creation. Compare with verified address and mailbox-delivered token paths. Affected before 2.74.0; fixed in 2.74.0 as recorded. Evidence: maintainer fix explanation and diff plus record consulted; no reproduction. [Source](https://github.com/twentyhq/twenty/pull/33682).
+
+## Credential subscope
+
+Use [credential-subscope recipe](detection-playbook.md#credential-subscope) (1 record).
+
+- **GHSA-f37j-mqhm-fvh9 — Novu**. Compare environment ID override with trusted key scope, not just organization lookup or generic permission; inspect missed workflow read/diff checks. Product affected through 3.17.0; vendor lists 3.18.0 patched; npm package metadata differs. Same-organization workflow configuration read, not decrypted provider secrets. Evidence: maintainer advisory and reviewed database metadata consulted; no reproduction. [Source](https://github.com/novuhq/novu/security/advisories/GHSA-f37j-mqhm-fvh9).

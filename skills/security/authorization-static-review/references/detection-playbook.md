@@ -169,3 +169,62 @@ foreach ($ids as $id) { $auth->requireDelete($actor, $repo->find($id)); }
 **Deep trace and decision:** Trace each ID and nested reference; compare list, count, export, reorder and mutations. For queued work identify producer actor, persisted IDs and worker policy/revalidation. Verify no partial effect before rejecting invalid members; inspect UI-only gates as discovery, not enforcement.
 
 See [technical detail](report-and-scenarios.md).
+
+### invitation-authority
+
+**Invitation grant and credential disclosure through unverified identity**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'personalInviteToken|invite(_|-)?token|invitation(_|-)?token|pendingInvit|email(_|-)?verified|isEmailVerified|verifyEmail|email(_|-)?verification(_|-)?required|joinWorkspace|acceptInvit|availableWorkspaces' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+if (!config.requireEmailVerification || account.emailVerified) {
+    invitation = pendingInvitations.byEmail(account.email);
+    return invitation.personalInviteToken; // account email may be self-asserted
+}
+// separately inspect password login -> joinWorkspace(invitation.role)
+```
+
+**Contrast / control to verify:**
+```text
+if (account.emailVerified) return authorizedInvitations(account);
+invite = validateMailboxDeliveredInviteToken(suppliedToken, targetWorkspace);
+require invite.recipient == canonical(account.email);
+grantMembershipOnce(invite, account); // policy accepts possession of this token
+```
+
+**Deep trace and decision:** Establish invitation policy, actor's ability to assert an address, provenance of the current identity and verification flag for that exact address, and effective registration/login configuration. Trace two independent paths: pending-invitation lookup → response projection of a redeemable capability → redemption → role/membership; and email-match lookup → automatic grant on login without capability. Inspect sign-up/sign-in/current-user resolvers, workspace picker, password/SSO branches, invitation acceptance, token purpose/recipient/target/expiry/reuse, and membership persistence. A setting that permits ordinary unverified accounts does not authorize invitation grants. A mailbox-delivered, unexposed, valid target-bound capability may be sufficient if policy accepts it; an unverified flag alone is not a finding. Do not equate any opaque identifier with a redeemable token; if producer, verifier or grant is missing, mark that path candidate. Distinguish exposure of an actual protected credential from downstream membership impact.
+
+See [technical detail](frameworks-and-controls.md#invitation-and-credential-scope) and [offline source notes](offline-sources.md#twenty-invitation-authority).
+
+### credential-subscope
+
+**Credential-specific scope inside a broader authorized organization**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'environment(_|-)?id|project(_|-)?id|api(_|-)?key|credential(_|-)?scope|auth(_|-)?scheme|findByIdAndOrganization|resolveEnvironmentId|assertEnvironmentScopedAccess|ALL_PERMISSIONS' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+requirePermission(principal, "read");
+env = environments.findByIdAndOrganization(request.environmentId, principal.organizationId);
+return workflows.find(env.id, request.workflowId); // verified key may be scoped more narrowly
+```
+
+**Contrast / control to verify:**
+```text
+env = environments.findByIdAndOrganization(request.environmentId, principal.organizationId);
+require env;
+if (principal.scheme == API_KEY) require env.id == principal.environmentId;
+else require userCanRead(principal, env);
+return workflows.find(env.id, request.workflowId);
+```
+
+**Deep trace and decision:** Recover the effective credential contract from key issuance/authenticator, trusted claims and credential kind. Compare the selected child environment/project/resource-server against the authenticated key's allowed scope, not merely common organization membership or an action permission. Follow defaults and explicit overrides through resolvers, query paths, cache and response; compare already-guarded siblings and list/detail/diff/export/mutation paths. Verify that scope enforcement denies before the protected operation and that the checked child ID is the one consumed. A user session authorized across child scopes or a route rejecting narrower credentials is a control, not a bypass; do not assume all keys are environment-specific or infer cross-organization access, writes or secrets from an in-organization read. If resolver, credential binding or reachable credential kinds are unknown, retain a candidate and name the missing evidence.
+
+See [technical detail](frameworks-and-controls.md#invitation-and-credential-scope) and [offline source notes](offline-sources.md#novu-credential-subscope).
