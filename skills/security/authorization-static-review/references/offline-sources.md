@@ -1,6 +1,6 @@
 # Offline source notes
 
-These attributed summaries support source review without Internet access. They are guidance, not evidence that the reviewed application is vulnerable. Consulted 2026-11-05; online lookup is optional and should only address a material unresolved detail without disclosing private code.
+These attributed summaries support source review without Internet access. They are guidance, not evidence that the reviewed application is vulnerable. Initially consulted 2026-11-05; updated 2026-12-24; online lookup is optional and should only address a material unresolved detail without disclosing private code.
 
 ## OWASP authorization and object-level authorization
 
@@ -17,3 +17,15 @@ These attributed summaries support source review without Internet access. They a
 ## Boundaries and limitations
 
 Vue guards and conditional rendering operate in the client; identify the server endpoint and its policy before concluding an authorization bypass. These notes summarize general guidance; the reviewed project's code, installed framework version, and deployment configuration determine the actual path. Missing configuration or external policy remains an explicit uncertainty.
+
+## Twenty invitation authority
+
+Sources consulted 2026-12-24: [Twenty maintainer fix #33682](https://github.com/twentyhq/twenty/pull/33682) (merged 2026-12-17, 6963cc1; explanation and changed files), [CVE-2026-158336 / NVD record](https://nvd.nist.gov/vuln/detail/CVE-2026-158336) (published 2026-12-23; affected before 2.74.0).
+
+The fix describes two distinct authorization failures when global email confirmation is disabled: accounts without proof of mailbox control could receive pending invitation credentials in workspace lists produced during registration, login or session-profile retrieval, and the password login flow could create membership based on matching addresses alone. The patch excludes pending invitations from unverified accounts regardless of the global flag and gates email-derived membership on verification. The existing email-link route instead validates the invitation capability and establishes verification. The vendor tests exercise both branches, including the permitted invitation-link path; these tests were read, not run. Role/membership impact depends on a pending invitation and its assigned role. The transferable review criterion is the proof required for the grant, not the mere availability of password login or a false verification flag.
+
+## Novu credential subscope
+
+Sources consulted 2026-12-24: [Novu maintainer advisory GHSA-f37j-mqhm-fvh9](https://github.com/novuhq/novu/security/advisories/GHSA-f37j-mqhm-fvh9) (published 2026-07-08; GitHub Database review/update 2026-12-23), [reviewed database record](https://github.com/advisories/GHSA-f37j-mqhm-fvh9).
+
+The maintainer reports Novu product versions through 3.17.0 affected, 3.18.0 patched. An environment-restricted key can select an alternate environment during workflow retrieval: the lookup validates organization membership but omits the credential-specific environment check. A broad action permission does not narrow that key's authority; integrations already implement a relevant environment guard. The advisory also identifies a missed environment-diff validation path. For the reported read, the affected confidentiality boundary is workflow configuration in sibling environments of the same organization; decrypted provider credentials are separately protected. The database package entry reports `@novu/application-generic` through 0.24.2 with no patched package release listed; do not conflate package and product versions. The reported fix is attributed to the vendor, not independently reproduced. Generalize to nested resource scopes and compare read, write and diff sibling handlers without assuming the same impact or credential contract.

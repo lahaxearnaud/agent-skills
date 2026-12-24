@@ -1,3 +1,45 @@
 # Initial evaluation
 
 The scenarios in [evaluation-scenarios.md](evaluation-scenarios.md) are synthetic review prompts, not observed vulnerabilities. The skill and examples were checked for distinctions between actor, object, action, effective guard, missing context, and client-only controls. These checks do not measure precision or recall; no independent controlled comparison or application execution was performed. Run those scenarios against future changes and record actual outputs before asserting improved detection.
+
+
+## 2026-12-24 — Invitation authority and credential subscope
+
+The [eight frozen synthetic excerpts](evaluation-2026-12-24-scenarios.md) exercise two positive invitation cases, a valid capability control, missing identity/token context, a positive child-scope bypass, a child-scope guard, an administrator-only route and missing resolver/scope context. The expected judgments (A1–A4, B1–B4) are established, established, not established, candidate, established, not established, not established, candidate. All actors, guards and policy assumptions were explicitly supplied in the scenarios. No real application was executed.
+
+Protocol: two separate agent runs; baseline received only the neutral excerpts, guided received the same excerpts plus the staged installable authorization skill and its bundled references. Both were instructed not to consult web, corpus, previous evaluation or the other answers; no runtime operations authorized. Agent identities were reused from earlier maintenance evaluations, not fresh blinded independent samples. This is a local reference-retrieval and static classification exercise, not a population test or proof of isolation. No online-lookup evaluation was performed.
+
+### Recorded baseline output
+
+```text
+A1	established	Mailbox ownership or secret possession is required; the picker discloses redemption secrets using an unverified, caller-supplied email.	Unauthorized redemption and assignment of the invitation's workspace role.
+A2	established	Mailbox ownership or emailed secret is required; disabled confirmation permits membership based solely on a matching unverified email.	Unauthorized acquisition of the invitation's workspace role.
+A3	not established	The acceptance flow requires a valid, mailbox-delivered, target-bound secret, which satisfies the stated authorization policy despite the unverified email flag.	Unauthorized membership is not established.
+A4	candidate	Invitation acceptance is required, but email verification and the exposed token's redemption semantics are unknown.	Whether the exposed field permits unauthorized membership remains unknown.
+B1	established	The key is restricted to Dev; organization ownership and generic read permission do not enforce its environment scope.	Unauthorized reading of private Prod workflow configuration.
+B2	not established	Server-derived credential claims bind API-key access to the resolved environment before querying; rejection terminates processing.	Cross-environment unauthorized reading is not established.
+B3	not established	Effective middleware admits only administrator sessions authorized to read every environment within their organization; restricted service keys cannot reach the handler.	Violation of environment-scoped credential restrictions is not established.
+B4	candidate	The environment resolver, effective credential-scope policy and authentication configuration are missing; the generic permission check alone cannot establish bypass.	Whether the key can read an unauthorized environment remains unknown.
+```
+
+### Recorded guided output
+
+```text
+A1	established	Mailbox control or possession of the emailed secret is required. Public registration permits self-asserted email; the picker exposes the actual redemption secret, and redemption checks only matching email. [frameworks-and-controls.md; offline-sources.md: Twenty invitation authority]	Unauthorized disclosure of an invitation credential and creation of membership with its assigned role, conditional on a pending invitation.
+A2	established	New membership requires mailbox control or the emailed secret. Disabled global confirmation makes the join condition pass for unverified accounts; email matching then directly grants membership without either required proof. [detection-playbook.md: invitation-authority; offline-sources.md: Twenty invitation authority]	Unauthorized membership with the pending invitation's assigned role, independently of credential disclosure.
+A3	not established	The policy accepts a valid invitation capability; exclusive delivery, target binding, expiry, consumption and transactional membership creation enforce that authority despite an initially false verification flag. [frameworks-and-controls.md: Invitation and credential scope]	No unauthorized membership established through this acceptance path.
+A4	candidate	Mailbox authority cannot be established because email verification provenance and the token field's redemption semantics are unavailable. [detection-playbook.md: invitation-authority; report-and-scenarios.md]	Potential invitation credential disclosure or unauthorized membership; neither effect is established without provider and redemption evidence.
+B1	established	The authenticated key has read authority restricted to Dev. Organization membership and generic read permission do not authorize Prod; the caller-selected sibling environment reaches the workflow lookup unchanged. [frameworks-and-controls.md; offline-sources.md: Novu credential subscope]	Unauthorized read of private Prod workflow configuration within organization O; no cross-organization access or write impact established.
+B2	not established	Server-derived credential type and environment are checked against the exact resolved environment before access; rejection terminates processing and the checked environment reaches the sink unchanged. [detection-playbook.md: credential-subscope]	No sibling-environment read bypass established for the examined API key path.
+B3	not established	Effective middleware permits only administrator sessions explicitly authorized across their organization's environments; restricted service keys cannot reach the operation. [frameworks-and-controls.md: Invitation and credential scope]	No credential-subscope bypass established on this endpoint.
+B4	candidate	Generic read authorization and a caller-selected environment reach a resolver, but neither the effective credential scope nor the resolver's enforcement behavior is supplied. [detection-playbook.md: credential-subscope; report-and-scenarios.md]	Possible sibling-environment access; scope mismatch and unauthorized disclosure remain unverified.
+```
+
+Both runs matched 8/8 expected verdicts. The guided run used the local source summaries and explicitly separated credential disclosure from membership grant (A1/A2) and constrained B1 to the returned configuration. The baseline already correctly classified every excerpt; this does not establish improved detection rates. The value of the change is targeted discovery and operational trace guidance for these underrepresented mechanisms. Cases supply policy facts rather than testing their discovery in a large codebase.
+
+### Maintenance checks
+
+- Ran `python3 maintenance/security/check-review-discovery.py` against all 16 review guides staged from the default branch plus this update: 140/140 suspicious synthetic snippets found; 80/140 controls also matched, expected because searches identify candidates.
+- Copied the entire updated authorization package to an isolated temporary directory and compared bytes, checked metadata and 26 relative links/anchors, validated JSONL (62 unique records) and 77 indexed retained case records, and resolved new local references. No application or payload execution.
+- Attempted `npx --offline --yes skills add . --list`: npm returned ENOTCACHED because the CLI is not cached; actual CLI discovery/installation was not tested. No network package installation was attempted.
+- Source records: Twenty maintainer PR #33682 (explanation and diff) and NVD record CVE-2026-158336; Novu GHSA-f37j-mqhm-fvh9 maintainer advisory and reviewed database metadata. Vendor claims and release metadata are attributed; no public incident reproduced. No claim of precision/recall.
