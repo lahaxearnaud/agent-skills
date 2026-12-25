@@ -2,9 +2,9 @@
 
 Read [detection playbook](detection-playbook.md) first. This index selects a primary mechanism search recipe for each retained case record and carries the case-specific cue from the existing repository corpus or bundled case notes. Use the recipe's regex and then search the named operation, field, helper, API or configuration in the reviewed code (and analogous project-specific names); resolve symbols/callers and inspect the deeper proof criteria and counterexample. Where a cue names no exact API, search the mechanism in the recipe rather than assuming a product-specific symbol exists.
 
-These are **historical or source-described records**, not 77 independent flaws or verified exploits. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's retained notes, which may be excerpt-level or incomplete. Versions are as recorded; the December 24 additions have explicitly attributed newly consulted sources. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
+These are **historical or source-described records**, not 79 independent flaws or verified exploits. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's retained notes, which may be excerpt-level or incomplete. Versions are as recorded; the December 24 and 25 additions have explicitly attributed newly consulted sources. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
 
-The initial 15 discovery entries include both verified and unverified records; the 60 description-excerpt entries are mapped independently. Incomplete/duplicate entries are leads only, irrespective of matching keywords. The additional provisional leads file is not promoted.
+The initial 15 discovery entries include both verified and unverified records; the 64 source-checked records (including later paraphrased additions) are mapped independently. Incomplete/duplicate entries are leads only, irrespective of matching keywords. The additional provisional leads file is not promoted.
 
 ## Entry points and alternate methods
 
@@ -122,3 +122,15 @@ Use [invitation-authority recipe](detection-playbook.md#invitation-authority) (1
 Use [credential-subscope recipe](detection-playbook.md#credential-subscope) (1 record).
 
 - **GHSA-f37j-mqhm-fvh9 — Novu**. Compare environment ID override with trusted key scope, not just organization lookup or generic permission; inspect missed workflow read/diff checks. Product affected through 3.17.0; vendor lists 3.18.0 patched; npm package metadata differs. Same-organization workflow configuration read, not decrypted provider secrets. Evidence: maintainer advisory and reviewed database metadata consulted; no reproduction. [Source](https://github.com/novuhq/novu/security/advisories/GHSA-f37j-mqhm-fvh9).
+
+## Proxy identity aliases
+
+Use [proxy-identity-alias recipe](detection-playbook.md#proxy-identity-alias) (1 record).
+
+- **GHSA-mwj6-mfrc-8vvq — Caddy**. Compare exact copied-header deletion, accepted field names, CGI export and PHP import equivalence; inspect both expected-header allowlists and actual duplicate handling. Affected through 2.11.4, patched 2.11.5 as reported. Related underscore variant GHSA-f59h-q822-g45g; not a new independent root-cause count for each spelling. Evidence: maintainer advisory consulted, no reproduction. [Source](https://github.com/caddyserver/caddy/security/advisories/GHSA-mwj6-mfrc-8vvq).
+
+## Trusted parameter precedence
+
+Use [trusted-parameter-precedence recipe](detection-playbook.md#trusted-parameter-precedence) (1 record).
+
+- **GHSA-q34h-28rj-5hjm — Caddy**. Follow `buildEnv`, configured env keys and later header projection into FastCGI parameters; compare final consumer and independent server-only variables. Affected 2.0.0 through 2.11.8, patched 2.11.9 as reported. Separate precedence mechanism from header alias normalization. Evidence: maintainer advisory consulted, no reproduction. [Source](https://github.com/caddyserver/caddy/security/advisories/GHSA-q34h-28rj-5hjm).
