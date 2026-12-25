@@ -228,3 +228,63 @@ return workflows.find(env.id, request.workflowId);
 **Deep trace and decision:** Recover the effective credential contract from key issuance/authenticator, trusted claims and credential kind. Compare the selected child environment/project/resource-server against the authenticated key's allowed scope, not merely common organization membership or an action permission. Follow defaults and explicit overrides through resolvers, query paths, cache and response; compare already-guarded siblings and list/detail/diff/export/mutation paths. Verify that scope enforcement denies before the protected operation and that the checked child ID is the one consumed. A user session authorized across child scopes or a route rejecting narrower credentials is a control, not a bypass; do not assume all keys are environment-specific or infer cross-organization access, writes or secrets from an in-organization read. If resolver, credential binding or reachable credential kinds are unknown, retain a candidate and name the missing evidence.
 
 See [technical detail](frameworks-and-controls.md#invitation-and-credential-scope) and [offline source notes](offline-sources.md#novu-credential-subscope).
+
+### proxy-identity-alias
+
+**Proxy-authenticated identity across header and server-variable namespaces**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'forward_auth|copy_headers|header_up|proxy_set_header|fastcgi_param|php_fastcgi|frankenphp|expected_(underscore|dot)_headers|HTTP_(REMOTE_USER|REMOTE_GROUPS|X_REMOTE_USER|X_AUTH_USER|X_FORWARDED_USER)|REMOTE_USER|remote_user|headerNameReplacer|php_register_variable' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// synthetic gateway configuration plus backend pseudocode
+forward_auth identity-service { copy_headers Identity-Key }
+php_fastcgi application-runtime
+// ingress checks only one separator; later adapter folds several spellings
+principal = readServerVariable(identityKey)
+return privateRecords.forPrincipal(principal)
+```
+
+**Contrast / control to verify:**
+```text
+// reject all untrusted names mapping to reserved final keys before trusted insertion
+// authenticate and bind verified subject; backend is reachable only through this boundary
+return privateRecords.forAuthorizedPrincipal(verifiedPrincipal)
+```
+
+**Deep trace and decision:** Start from the principal/group/role consumed by an authenticator or policy (including server variables, trusted headers and Symfony remote-user/pre-auth wiring). Trace back through the active gateway, identity provider, route, header deletion/copy, filtering/allowlists and direct backend reachability. Compare field-name equivalence at every hop, including case, hyphen/underscore folding in CGI export and additional dot normalization by the actual PHP importer. Check duplicate merge/overwrite/reject behavior and ordering at the final consumer; two names mapping to one key is a collision lead, not proof that the untrusted value wins. Test the scope of any allowlist, including mixed shapes and prefix globs, from source only. Require a reachable untrusted contribution that changes the accepted actor or policy and reaches a protected effect; missing effective configuration, parser/duplicate behavior or actor linkage leaves a candidate. If the boundary rejects all colliding client inputs before establishing trusted values, or the app independently authenticates and authorizes without using this key, do not report an identity bypass for that path. Do not equate this with request smuggling or assume arbitrary privileges.
+
+See [technical detail](frameworks-and-controls.md#proxy-identity-boundaries) and [offline source notes](offline-sources.md#caddy-header-aliases).
+
+### trusted-parameter-precedence
+
+**Trusted parameter overwritten during request-to-backend adaptation**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'buildEnv|EnvVars|transport\s+fastcgi|php_fastcgi|fastcgi_param|env\s+HTTP_[A-Z0-9_]+|HTTP_(REMOTE_USER|REMOTE_GROUPS|X_REMOTE_USER|X_AUTH_USER|X_FORWARDED_USER)|http\.auth\.user|header_up' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// synthetic operator configuration: env HTTP_PRINCIPAL <verified subject>
+params = standardCGI()
+params.merge(operatorEnvVars) // trusted identity intended to be pinned
+params.merge(projectHTTPHeaders(incomingHeaders)) // later assignments may overwrite it
+return params
+```
+
+**Contrast / control to verify:**
+```text
+params = canonicalizeAllowedClientFields(incomingHeaders)
+params.assignReservedIdentity(verifiedActor) // reject aliases before trusted assignment
+// verify no subsequent import can change the reserved key
+return params
+```
+
+**Deep trace and decision:** Recover the exact configured key, its expanded source, client-to-parameter projection, merge order and actual backend consumer. Distinguish an operator intention (pinning an authenticated value) from precedence in the serialized environment and the imported variables. A client-header projection into HTTP_* does not imply overwrite of separate server-only variables; inspect namespace collisions and any later normalization. A last trusted assignment at one intermediate map is not sufficient if another adapter folds names or lets untrusted input override later. Check alternative ingress paths and whether the app trusts the final value for authorization or merely logs/displays it. Establish the exact conflicting key and supported protected operation; if the mapping, ordering, or security consumer is missing, retain a candidate. Where a trusted key is provably disjoint from client-derived names and all effective paths preserve it, the specific overwrite is not established.
+
+See [technical detail](frameworks-and-controls.md#proxy-identity-boundaries) and [offline source notes](offline-sources.md#caddy-fastcgi-parameter-precedence).

@@ -43,3 +43,45 @@ Both runs matched 8/8 expected verdicts. The guided run used the local source su
 - Copied the entire updated authorization package to an isolated temporary directory and compared bytes, checked metadata and 26 relative links/anchors, validated JSONL (62 unique records) and 77 indexed retained case records, and resolved new local references. No application or payload execution.
 - Attempted `npx --offline --yes skills add . --list`: npm returned ENOTCACHED because the CLI is not cached; actual CLI discovery/installation was not tested. No network package installation was attempted.
 - Source records: Twenty maintainer PR #33682 (explanation and diff) and NVD record CVE-2026-158336; Novu GHSA-f37j-mqhm-fvh9 maintainer advisory and reviewed database metadata. Vendor claims and release metadata are attributed; no public incident reproduced. No claim of precision/recall.
+
+
+## 2026-12-25 — Proxy identity provenance
+
+The [eight frozen synthetic excerpts](evaluation-2026-12-25-scenarios.md) exercise a final-key alias collision, full equivalence-class ingress rejection, missing adapter/duplicate behavior, an irrelevant diagnostic consumer, trusted parameter overwrite, a disjoint server-only key, later import ambiguity and missing principal mapping. Expected judgments (H1–H4, P1–P4): established, not established, candidate, not established, established, not established, candidate, candidate. All conclusions apply to the stated excerpts, not an actual deployment.
+
+Protocol: separate baseline (neutral scenarios only) and guided (same scenarios plus staged installable skill and local references) agent evaluations; no web, corpus, previous evaluation or other answers authorized, no target execution. Agent identities reused from prior maintenance runs; not fresh, blinded independent samples or a proof of isolation. No separate online lookup scenario. The illustrative discovery snippet was sharpened to include a synthetic config anchor; decision rules and frozen excerpts were unchanged.
+
+### Recorded baseline output
+
+```text
+H1	established	Verified gateway identity is the required authority, but an accepted client alias normalizes to the same server key and overwrites it before authentication.	Unauthorized identity impersonation and retrieval of another identity's private document.
+H2	not established	Ingress removes every client-controlled alias of protected server keys before inserting verified identity values; isolated routing and document authorization preserve the authority.	Identity-header spoofing and unauthorized document access are not established.
+H3	candidate	The application trusts identity derived from server variables, but adapter normalization, duplicate handling and effective deployment configuration are unknown.	Whether client-controlled aliases can replace verified identity and authorize another account's resource remains unknown.
+H4	not established	Verified session identity and exact resource authorization govern the operation; the diagnostic header has no authorization or resource-selection consumer.	Unauthorized resource access through the diagnostic header is not established.
+P1	established	Infrastructure-assigned identity is required, but client-last map construction overwrites its protected key and the backend trusts the replacement as its sole actor identity.	Unauthorized impersonation and reading another account's private documents.
+P2	not established	The trusted SERVICE_ACTOR key cannot be reached through the client HTTP_ projection or backend aliasing; isolated backend and permission verification preserve the authority.	Identity replacement through client headers is not established.
+P3	candidate	The trusted assignment occurs last in the intermediate map, but downstream normalization may merge accepted aliases; final collision precedence is unknown.	Whether the protected lookup consumes client-controlled identity remains unknown.
+P4	candidate	Client-last precedence is established for HTTP_* entries, but the authoritative identity variable and principal mapping are unspecified; object checks alone do not resolve actor integrity.	Whether client input can replace the principal and obtain unauthorized object access remains unknown.
+```
+
+### Recorded guided output
+
+```text
+H1	established	Authorization requires the gateway-verified principal. Exact-name replacement and underscore filtering fail to cover dot aliases that converge on the final identity key; the later client value demonstrably overwrites the trusted value. [frameworks-and-controls.md: Proxy identity boundaries; detection-playbook.md: proxy-identity-alias]	Identity substitution and unauthorized access to another principal's private document are established statically.
+H2	not established	Authorization requires the gateway-verified principal and its document permission. Ingress discards every client header projecting to a reserved final key before inserting verified values; backend isolation and subsequent import preserve that authority. [frameworks-and-controls.md: Proxy identity boundaries]	The stated identity-alias bypass is prevented.
+H3	candidate	Authorization depends on a gateway-derived identity; permitted aliases create a plausible path, but adapter normalization, duplicate resolution and effective deployment configuration are unknown. [detection-playbook.md: proxy-identity-alias]	Potential identity substitution and account-specific resource disclosure remain unverified.
+H4	not established	Authorization uses an independently verified session and exact resource permission, while arbitrary diagnostic metadata affects only a local counter. [frameworks-and-controls.md: Proxy identity boundaries; report-and-scenarios.md]	No authorization bypass or protected-resource disclosure through the reviewed header consumer.
+P1	established	Authorization requires the infrastructure-assigned authenticated principal. Client-derived HTTP-key assignment occurs after the trusted assignment, overwrites the same key, and survives backend import into the sole actor identity. [offline-sources.md: Caddy FastCGI parameter precedence; detection-playbook.md: trusted-parameter-precedence]	Unauthorized access to private account documents through substituted identity is established statically.
+P2	not established	Authorization uses infrastructure-controlled SERVICE_ACTOR; client projection remains within a disjoint HTTP_ namespace throughout import, and the backend checks the selected actor's document permission. [frameworks-and-controls.md: Proxy identity boundaries]	The stated client-last overwrite cannot affect the protected principal.
+P3	candidate	Authorization requires the operator-authenticated identifier. Trusted-last intermediate assignment is insufficient because a later adapter collapses names; final collision resolution is unavailable. [detection-playbook.md: trusted-parameter-precedence]	Potential protected-lookup identity substitution; the winning value and resulting unauthorized access remain unknown.
+P4	candidate	Authorization requires the principal derived from the verified credential. The client-last transport primitive is established, but the consumed identity key and plugin mapping are unknown; object checks may operate on either an authentic or substituted principal. [frameworks-and-controls.md: Proxy identity boundaries; offline-sources.md: Caddy FastCGI parameter precedence]	Application-level authorization bypass remains unverified despite demonstrated transport precedence.
+```
+
+Both runs matched 8/8 expected verdicts. The guided run grounded the decisions in local references and separated a transport primitive from a full application-level finding (P4), as the baseline also did. No measured improvement in verdict accuracy: the baseline already succeeded. The added value is executable discovery and explicit proof criteria for a reviewer searching a repository; the excerpts supply key policy and flow facts, so this test does not measure large-repository discovery rates or precision/recall.
+
+### Maintenance checks
+
+- Ran `python3 maintenance/security/check-review-discovery.py` against all 16 review guides staged from the default branch plus this update; reran after sharpening the synthetic config anchors: 142/142 suspicious snippets found, 80/142 controls also matched (expected discovery leads).
+- Isolated package copy and byte comparison, metadata, 33 relative links/anchors, 64 unique JSONL identifiers, 79 retained index records and new links checked. No application, scanner or payload execution.
+- Attempted `npx --offline --yes skills add . --list`: npm returned ENOTCACHED because the CLI is not cached; installation/discovery via the actual CLI was not verified. No package download attempted.
+- Two December 24 maintainer advisories (GHSA-mwj6-mfrc-8vvq, GHSA-q34h-28rj-5hjm), plus related prior GHSA-f59h-q822-g45g, were read. FrankenPHP's linked separate advisory was not accessible; no additional claims for that product. Vendor findings and fix behavior attributed, not independently reproduced.
