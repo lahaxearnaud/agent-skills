@@ -34,3 +34,6 @@ State the scope and files actually reviewed, technology, available configuration
 - A marker reflected in encoded text: not evidence of execution.
 - A value inside a nonce-bearing script or a page with unknown CSP: do not conclude that CSP blocks or allows a vector without the effective policy.
 - A value editable only by its owner: classify as self or unknown reach only after looking for sharing, privileged readers, imports, and third-party writes; do not assume a CSRF chain.
+
+- A sanitized SVG string converted to bytes: distinguish lossless byte representation from lossy narrowing; trace the reconstructed data to the actual image or active document, origin and policy. Missing consumer or decoding details leave a candidate.
+- Sanitized rich text contains a widget selector and an escaped title: inspect the decoded attribute, activation scope, loaded widget and effective HTML/text mode including subsequent sanitization. If the widget is text-only or only trusted controls can activate it with fixed messages, rule out this path with the supporting evidence.
