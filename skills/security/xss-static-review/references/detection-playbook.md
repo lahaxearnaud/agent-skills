@@ -118,6 +118,60 @@ output.textContent = element.dataset.name;
 
 See [technical detail](cas-et-variantes.md).
 
+### byte-reencoding
+
+**Lossy text-to-byte conversion and active document URLs**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'Uint8Array\.from|charCodeAt\(|TextEncoder|TextDecoder|createObjectURL|new\s+Blob|image/svg|encodeURIComponent|atob\(' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// SVG text after sanitization:
+const bytes = Uint8Array.from(cleanText, c => c.charCodeAt(0));
+const url = URL.createObjectURL(new Blob([bytes], {type: 'image/svg+xml'}));
+// trace all preview, open and download consumers of url
+```
+
+**Contrast / control to verify:**
+```text
+// decode bytes strictly, sanitize the actual Unicode text, then encode faithfully;
+const bytes = new TextEncoder().encode(cleanText);
+// verify inert or isolated document consumers independently
+```
+
+**Deep trace and decision:** Determine whether the input consists of actual bytes (for example a bounded binary string returned by atob) or arbitrary Unicode code units. Check whether narrowing, transcoding, normalization or concatenation changes the sanitized grammar. Trace MIME, origin and every consumer of the reconstructed bytes and object URL; image embedding is not equivalent to navigation. Check the actual policy at the final document; do not infer script execution from conversion or URL creation alone.
+
+See [technical detail](contextes-et-protections.md#final-rendering-after-sanitization).
+
+### widget-reparse
+
+**HTML-enabled UI widgets and attacker-created activation targets**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'popover\(|tooltip\(|data-(toggle|bs-toggle|content|html|original-title|bs-title|bs-content)|html\s*:\s*true|allowHTML\s*:\s*true|innerHTML|insertAdjacentHTML' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// sanitized user content can supply the matched class and title
+initializeHelpWidgets('.help', {html: true});
+// widget reads the DOM attribute as its HTML content
+```
+
+**Contrast / control to verify:**
+```text
+initializeHelpWidgets('.help', {html: false});
+// verify actual text-only consumer, or bind to trusted controls and fixed messages
+```
+
+**Deep trace and decision:** Trace sanitizer allowlist (elements, attributes and classes), decoded DOM values, widget dependency and options including per-element overrides, activation selectors/delegation, and final insertion. Confirm the selected node can be authored by an attacker and is initialized in the victim page. A class name alone is not a trusted boundary; verify actual HTML rendering, no effective second-stage sanitizer, delivery and required interaction. Text-only insertion or demonstrably trusted widget instances can rule out this particular path.
+
+See [technical detail](contextes-et-protections.md#final-rendering-after-sanitization).
+
 ### response
 
 **API responses, framework client and error fallback**
