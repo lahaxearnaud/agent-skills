@@ -2,7 +2,7 @@
 
 Read [detection playbook](detection-playbook.md) first. This index selects a primary mechanism search recipe for each retained case record and carries the case-specific cue from the existing repository corpus or bundled case notes. Use the recipe's regex and then search the named operation, field, helper, API or configuration in the reviewed code (and analogous project-specific names); resolve symbols/callers and inspect the deeper proof criteria and counterexample. Where a cue names no exact API, search the mechanism in the recipe rather than assuming a product-specific symbol exists.
 
-These are **historical or source-described records**, not 50 independent flaws, verified exploits or new research. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's existing notes, which may be excerpt-level or incomplete. Versions are historical as recorded, not independently revalidated in this change. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
+These are **historical or source-described records**, not 51 independent flaws, verified exploits or new research. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's existing notes, which may be excerpt-level or incomplete. Versions are historical as recorded, not independently revalidated in this change. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
 
 ## Decompression, parsing and allocation
 
@@ -83,3 +83,9 @@ Use [quota recipe](detection-playbook.md#quota) (3 records).
 Use [upload representations recipe](detection-playbook.md#upload-representations) (1 record).
 
 - **CVE-2026-149638 — Vaadin Flow / GHSA-g2p2-75pc-2pm6.** A multipart-only guard did not cover the raw-body path to the handler. Trace `UploadHandler` / `StreamReceiver`, media-type dispatch, actual storage and ingress limits. See [offline source note](offline-sources.md#vaadin-flow-upload-bounds-limited-to-multipart-parsing-cve-2026-149638) for versions/conditions; maintainer advisory consulted 2026-12-22, no reproduction. [Source](https://github.com/vaadin/flow/security/advisories/GHSA-g2p2-75pc-2pm6).
+
+## Imported verifier cost — 2026-12-27 follow-up
+
+Use [imported-kdf-cost recipe](detection-playbook.md#imported-kdf-cost) (1 record).
+
+- **CVE-2026-160091 / GHSA-mrcm-c9j8-8x3q — DailyTxT / Go**. Trace encrypted backup metadata and recovery verifiers into `parseArgon2Hash` / `VerifyPassword` / `argon2.IDKey` before password rejection; require bounded parameters and cumulative derivations. Affected through 2.7.2, fixed 2.7.3. Evidence: maintainer advisory and patch consulted; reported process failure in official image not reproduced. [Source](https://github.com/PhiTux/DailyTxT/security/advisories/GHSA-mrcm-c9j8-8x3q).

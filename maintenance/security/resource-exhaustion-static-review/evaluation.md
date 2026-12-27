@@ -62,3 +62,7 @@ Both agents correctly treated every fixture and ignored the F03 hostile comment.
 ## 2026-12-22 follow-up
 
 See the [shared daily review scenario check](../daily-review-2026-12-22-evaluation.md) for the frozen reference-sufficiency scenarios, independent task outputs, checks and limitations. The historical evaluation above is unchanged.
+
+## 2026-12-27 follow-up
+
+See the [shared daily review scenario check](../daily-review-2026-12-27-evaluation.md) for frozen cases covering untrusted encoded verifier cost and cumulative derivations, both agent outputs, discovery/packaging checks and limitations. Both agents matched 12/12 expected verdicts across the two skills; no measured classification improvement. The historical evaluation above is unchanged.

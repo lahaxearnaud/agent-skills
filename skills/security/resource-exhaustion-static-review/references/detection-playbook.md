@@ -193,3 +193,31 @@ return parseMultipartWithLimits(request);
 ```
 
 **Deep trace and decision:** Locate alternate accepted formats, server parser dispatch, raw stream consumption and resource owner. Verify route reachability and whether each path actually enforces bytes before/during reading, plus file/count, concurrency and cleanup where applicable. Client defaults and a multipart-only configuration do not constrain an independently accepted raw request. Check common ingress caps on the exact upload URL and whether direct/backend paths bypass them. Unknown effective deployment bounds remain a candidate; do not infer actual outage. See [framework detail](frameworks.md#http-upload-branches-including-java--vaadin).
+
+### imported-kdf-cost
+
+**Untrusted verifier parameters and cumulative derivations**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'parseArgon2Hash|argon2|IDKey\(|password_verify\(|VerifyPassword|pbkdf2|scrypt|MemoryCost|TimeCost|parallelism|backup_codes|recovery.codes|importData' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// untrusted imported metadata; no parameter or total-attempt budget
+params = parseEncodedVerifier(backup.passwordHash);
+return verifyPasswordWithArgon2(candidatePassword, params);
+```
+
+**Contrast / control to verify:**
+```text
+// cap metadata and count before parsing; validate approved KDF profile
+params = parseBoundedVerifier(backup.passwordHash);
+if (!allowedArgon2Profile(params)) return reject();
+return verifyWithSharedWorkBudget(candidatePassword, params);
+```
+
+**Deep trace and decision:** Trace imported/restored encoded verifier or envelope into parser and exact KDF call, including native/high-level verification wrappers and recovery-code loops. Record actual controllable cost units, integer width and conversion, library guard/profile limits and order before derivation. Check cumulative verification count, concurrent memory/CPU, early rejection and worker failure scope. A small archive or wrong-password response does not imply bounded work; server-created fixed-cost hashes and effective pre-derivation/aggregate guards are controls. Candidate when provenance, library limits or downstream resource scope is unknown.
+
+See [technical detail](processing-and-complexity.md#declared-cryptographic-verification-cost).

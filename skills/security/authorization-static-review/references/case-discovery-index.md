@@ -2,9 +2,9 @@
 
 Read [detection playbook](detection-playbook.md) first. This index selects a primary mechanism search recipe for each retained case record and carries the case-specific cue from the existing repository corpus or bundled case notes. Use the recipe's regex and then search the named operation, field, helper, API or configuration in the reviewed code (and analogous project-specific names); resolve symbols/callers and inspect the deeper proof criteria and counterexample. Where a cue names no exact API, search the mechanism in the recipe rather than assuming a product-specific symbol exists.
 
-These are **historical or source-described records**, not 79 independent flaws or verified exploits. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's retained notes, which may be excerpt-level or incomplete. Versions are as recorded; the December 24 and 25 additions have explicitly attributed newly consulted sources. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
+These are **historical or source-described records**, not 82 independent flaws or verified exploits. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's retained notes, which may be excerpt-level or incomplete. Versions are as recorded; the December 24, 25 and 27 additions have explicitly attributed newly consulted sources. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
 
-The initial 15 discovery entries include both verified and unverified records; the 64 source-checked records (including later paraphrased additions) are mapped independently. Incomplete/duplicate entries are leads only, irrespective of matching keywords. The additional provisional leads file is not promoted.
+The initial 15 discovery entries include both verified and unverified records; the 67 source-checked records (including later paraphrased additions) are mapped independently. Incomplete/duplicate entries are leads only, irrespective of matching keywords. The additional provisional leads file is not promoted.
 
 ## Entry points and alternate methods
 
@@ -134,3 +134,16 @@ Use [proxy-identity-alias recipe](detection-playbook.md#proxy-identity-alias) (1
 Use [trusted-parameter-precedence recipe](detection-playbook.md#trusted-parameter-precedence) (1 record).
 
 - **GHSA-q34h-28rj-5hjm — Caddy**. Follow `buildEnv`, configured env keys and later header projection into FastCGI parameters; compare final consumer and independent server-only variables. Affected 2.0.0 through 2.11.8, patched 2.11.9 as reported. Separate precedence mechanism from header alias normalization. Evidence: maintainer advisory consulted, no reproduction. [Source](https://github.com/caddyserver/caddy/security/advisories/GHSA-q34h-28rj-5hjm).
+
+## Hierarchical permission resolution
+
+Use [hierarchical-permission-resolution recipe](detection-playbook.md#hierarchical-permission-resolution) (2 records).
+
+- **CVE-2026-160097 / GHSA-r7p4-xhvr-w5rw — FastSchema**. Inspect wildcard removal, segment boundary and protected sibling resource; affected 0.3.0–0.15.1, fixed 0.15.2. Evidence: maintainer advisory and affected source consulted; patch not independently read. [Source](https://github.com/fastschema/fastschema/security/advisories/GHSA-r7p4-xhvr-w5rw).
+- **CVE-2026-160098 / GHSA-x363-22x4-99h8 — FastSchema**. Trace early return in permission selection, collection order and most-specific policy for one role; separate cross-role aggregation. Affected through 0.15.1, fixed 0.15.2. Evidence: maintainer advisory and affected source consulted; patch not independently read. [Source](https://github.com/fastschema/fastschema/security/advisories/GHSA-x363-22x4-99h8).
+
+## Federated principal binding
+
+Use [federated-principal-binding recipe](detection-playbook.md#federated-principal-binding) (1 record).
+
+- **CVE-2026-160087 / GHSA-6v2c-352p-ghmw — authentik**. Trace verified source JWT through mapping, username-only account upsert, type changes and token permissions. Requires configured federation and influence over matching username; fixed 2026.5.9/2026.8.7. Evidence: maintainer advisory and affected v2026.8.6 source consulted; exact patch unverified. [Source](https://github.com/goauthentik/authentik/security/advisories/GHSA-6v2c-352p-ghmw).

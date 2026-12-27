@@ -288,3 +288,59 @@ return params
 **Deep trace and decision:** Recover the exact configured key, its expanded source, client-to-parameter projection, merge order and actual backend consumer. Distinguish an operator intention (pinning an authenticated value) from precedence in the serialized environment and the imported variables. A client-header projection into HTTP_* does not imply overwrite of separate server-only variables; inspect namespace collisions and any later normalization. A last trusted assignment at one intermediate map is not sufficient if another adapter folds names or lets untrusted input override later. Check alternative ingress paths and whether the app trusts the final value for authorization or merely logs/displays it. Establish the exact conflicting key and supported protected operation; if the mapping, ordering, or security consumer is missing, retain a candidate. Where a trusted key is provably disjoint from client-derived names and all effective paths preserve it, the specific overwrite is not established.
 
 See [technical detail](frameworks-and-controls.md#proxy-identity-boundaries) and [offline source notes](offline-sources.md#caddy-fastcgi-parameter-precedence).
+
+### hierarchical-permission-resolution
+
+**Wildcard matching and conflicting role permissions**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'GetPermission|HasPrefix\(|startsWith\(|str_starts_with\(|strncmp\(|PermissionMatcher|matchPermission|resourcePattern|access_control|denyOverride|mostSpecific|permission\.resource|permission\.Resource' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// policy: descendants of the namespace only; narrower rule wins
+for (rule of role.permissions) {
+  if (resource.startsWith(stripWildcardAndSeparator(rule.resource))) return rule;
+}
+```
+
+**Contrast / control to verify:**
+```text
+// match canonical resource segments using the documented grammar;
+// resolve all matching rules by the specified precedence, including ties
+return resolveByPolicy(matchesBySegment(role.permissions, resource));
+```
+
+**Deep trace and decision:** Trace canonical resource construction, matcher grammar and wildcard boundaries, then all matching rules and actual order. Inspect DB query ordering, cached role construction, sorting, early returns, per-role and cross-role composition, exact/wildcard ties and independently enforced sink guard. Verify an actor's actual policy contract and a conflicting protected operation before classifying a bypass; first-match can be intentional (e.g. Symfony), and string-prefix APIs can be safely constrained by segment delimiters. Missing contract or effective rule set/order remains a candidate.
+
+See [technical detail](frameworks-and-controls.md#hierarchical-permission-resolution).
+
+### federated-principal-binding
+
+**Federated claims, local account lookup and provisioning**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'jwt.federation|FederatedParty|federated|SourceMapper|preferred_username|update_or_create|get_or_create|findByEmail|findByUsername|findOneBy|service.account|subjectIdentifier|issuer' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// assertion was verified for the configured source
+principal = users.update_or_create(username = mappedClaim.username,
+                                   defaults = serviceAccountSettings)
+return issueTokenFor(principal)
+```
+
+**Contrast / control to verify:**
+```text
+// use verified source and stable subject; require independent proof for linking
+principal = identities.findByVerifiedSourceAndSubject(source, verifiedSubject);
+return issueTokenFor(authorizedPrincipal(principal));
+```
+
+**Deep trace and decision:** Separate token verification from account mapping. Trace the exact source's claims, claim mutability, property mappings, canonicalization, uniqueness, local account lookup and any fallback linking or provisioning. Follow upsert defaults, type/role mutations and final token/session permissions. A signature, unique username or trusted IdP alone does not establish identity binding. A demonstrably isolated namespace or unique source-subject mapping with independent linking proof can rule out this mechanism; missing source/mapping/control or protected consequence leaves a candidate.
+
+See [technical detail](frameworks-and-controls.md#federated-principal-binding).
