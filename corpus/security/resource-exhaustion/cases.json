@@ -1,6 +1,6 @@
 {
-  "consulted": "2026-12-22",
-  "case_count": 50,
+  "consulted": "2026-12-27",
+  "case_count": 51,
   "cases": [
     {
       "id": "CVE-2026-45304",
@@ -1004,6 +1004,30 @@
       "impact_attributed": "Maintainer reports heap or disk exhaustion according to handler, and shared availability risk under concurrent requests.",
       "control": "Upgrade supported branch; enforce actual body ceiling for every accepted representation before/during consumption or reject alternatives server-side. Verify common ingress routes and cumulative/aggregate budgets.",
       "limits": "UI multipart setting or Spring multipart/form limits alone do not reject raw requests. No-limits applications are outside this specific advisory, not proven safe. CVE and GHSA count once; no runtime evidence. See https://vaadin.com/security/cve-2026-149638."
+    },
+    {
+      "id": "CVE-2026-160091",
+      "ghsa": "GHSA-mrcm-c9j8-8x3q",
+      "title": "Imported password verifier controls KDF cost",
+      "family": "expansion-and-allocation",
+      "technology": "DailyTxT / Go / Argon2",
+      "source_url": "https://github.com/PhiTux/DailyTxT/security/advisories/GHSA-mrcm-c9j8-8x3q",
+      "source_title": "Any logged-in user can crash the DailyTxT backend with Argon2 parameters in an encrypted backup import",
+      "source_class": "Maintainer security advisory",
+      "published": "Dec 15, 2026",
+      "consulted": "2026-12-27",
+      "evidence": "Maintainer advisory and patch consulted; CVE entry published Dec 26; no local reproduction",
+      "affected": "<=2.7.2 per maintainer; reporter tested 2.7.2",
+      "fixed": "2.7.3",
+      "actor_input": "Authenticated ordinary user; encrypted backup metadata containing attacker-controlled password and recovery verifiers.",
+      "mechanism": "Parsed Argon2 cost parameters flow into memory-hard verification before password rejection; recovery verifier list expands total derivations.",
+      "impact_attributed": "Reporter observes shared backend process abort and API failure while nginx PID 1 keeps container running; deployment-dependent.",
+      "control": "Validate algorithm/version, checked numeric bounds and units, salt/output length and aggregate verification count before costly work; check concurrency and process isolation separately.",
+      "limits": "No stress or runtime test. Patch is product-specific, not generic KDF parameter recommendation; reporter's tested version is narrower than advisory range.",
+      "related_sources": [
+        "https://github.com/PhiTux/DailyTxT/commit/f7562514d68381ad6a5c5484ce6ef5b069a3e42b",
+        "https://github.com/advisories/GHSA-x669-f34v-8vxm"
+      ]
     }
   ]
 }

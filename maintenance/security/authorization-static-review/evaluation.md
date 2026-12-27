@@ -85,3 +85,7 @@ Both runs matched 8/8 expected verdicts. The guided run grounded the decisions i
 - Isolated package copy and byte comparison, metadata, 33 relative links/anchors, 64 unique JSONL identifiers, 79 retained index records and new links checked. No application, scanner or payload execution.
 - Attempted `npx --offline --yes skills add . --list`: npm returned ENOTCACHED because the CLI is not cached; installation/discovery via the actual CLI was not verified. No package download attempted.
 - Two December 24 maintainer advisories (GHSA-mwj6-mfrc-8vvq, GHSA-q34h-28rj-5hjm), plus related prior GHSA-f59h-q822-g45g, were read. FrankenPHP's linked separate advisory was not accessible; no additional claims for that product. Vendor findings and fix behavior attributed, not independently reproduced.
+
+## 2026-12-27 follow-up
+
+See the [shared daily review scenario check](../daily-review-2026-12-27-evaluation.md) for frozen cases covering wildcard segments, rule precedence and federated principal binding, both agent outputs, discovery/packaging checks and limitations. Both agents matched 12/12 expected verdicts across the two skills; no measured classification improvement. The historical evaluation above is unchanged.
