@@ -2,9 +2,9 @@
 
 Read [detection playbook](detection-playbook.md) first. This index selects a primary mechanism search recipe for each retained case record and carries the case-specific cue from the existing repository corpus or bundled case notes. Use the recipe's regex and then search the named operation, field, helper, API or configuration in the reviewed code (and analogous project-specific names); resolve symbols/callers and inspect the deeper proof criteria and counterexample. Where a cue names no exact API, search the mechanism in the recipe rather than assuming a product-specific symbol exists.
 
-These are **historical or source-described records**, not 82 independent flaws or verified exploits. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's retained notes, which may be excerpt-level or incomplete. Versions are as recorded; the December 24, 25 and 27 additions have explicitly attributed newly consulted sources. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
+These are **historical or source-described records**, not 83 independent flaws or verified exploits. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's retained notes, which may be excerpt-level or incomplete. Versions are as recorded; the December 24, 25, 27 and 28 additions have explicitly attributed newly consulted sources. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
 
-The initial 15 discovery entries include both verified and unverified records; the 67 source-checked records (including later paraphrased additions) are mapped independently. Incomplete/duplicate entries are leads only, irrespective of matching keywords. The additional provisional leads file is not promoted.
+The initial 15 discovery entries include both verified and unverified records; the 68 source-checked records (including later paraphrased additions) are mapped independently. Incomplete/duplicate entries are leads only, irrespective of matching keywords. The additional provisional leads file is not promoted.
 
 ## Entry points and alternate methods
 
@@ -147,3 +147,9 @@ Use [hierarchical-permission-resolution recipe](detection-playbook.md#hierarchic
 Use [federated-principal-binding recipe](detection-playbook.md#federated-principal-binding) (1 record).
 
 - **CVE-2026-160087 / GHSA-6v2c-352p-ghmw — authentik**. Trace verified source JWT through mapping, username-only account upsert, type changes and token permissions. Requires configured federation and influence over matching username; fixed 2026.5.9/2026.8.7. Evidence: maintainer advisory and affected v2026.8.6 source consulted; exact patch unverified. [Source](https://github.com/goauthentik/authentik/security/advisories/GHSA-6v2c-352p-ghmw).
+
+## Delegated API resource resolution
+
+Use [delegated-api-resource-resolution recipe](detection-playbook.md#delegated-api-resource-resolution) (1 record).
+
+- **CVE-2026-160399 / GHSA-mv4f-4h5g-62q7 — KnpLabs php-github-api**. Trace path parameter encoding/decoding, client URI normalization, final API resource and credential scope versus actor authorization; affected <=3.16.1, fixed 3.17.0. Evidence: maintainer advisory and CVE record; exact patch not independently read. [Source](https://github.com/KnpLabs/php-github-api/security/advisories/GHSA-mv4f-4h5g-62q7).

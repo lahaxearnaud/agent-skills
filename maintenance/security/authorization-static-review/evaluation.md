@@ -89,3 +89,7 @@ Both runs matched 8/8 expected verdicts. The guided run grounded the decisions i
 ## 2026-12-27 follow-up
 
 See the [shared daily review scenario check](../daily-review-2026-12-27-evaluation.md) for frozen cases covering wildcard segments, rule precedence and federated principal binding, both agent outputs, discovery/packaging checks and limitations. Both agents matched 12/12 expected verdicts across the two skills; no measured classification improvement. The historical evaluation above is unchanged.
+
+## 2026-12-28 follow-up
+
+See the [shared daily review evaluation](../daily-review-2026-12-28-evaluation.md) for frozen cases, baseline/guided outputs and checks. Both agents matched all 12 effect/path verdicts; guided also preserved the established mutation in P2, where the blocked consumer must not erase the primitive. This small synthetic comparison does not establish general detection improvement.

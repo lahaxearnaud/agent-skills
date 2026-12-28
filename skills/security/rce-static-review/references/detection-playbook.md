@@ -163,3 +163,30 @@ include $approvedModulePaths[$moduleId];
 **Deep trace and decision:** Trace writable locations, path resolution, loader search order, plugin metadata, generated templates, job/config and later execution. For upload chains establish the write and independent interpreter/handler path, ownership and trigger. A filesystem write or dependency alert alone is not RCE.
 
 See [technical detail](loading-and-execution-chains.md).
+
+### configuration-selected-executable
+
+**Connection configuration selecting a process-backed transport**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'createTransport|sendmail|sendMail|URLSearchParams|parseConnectionUrl|transportFactory|child_process|execFile\(|spawn\(' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// connection string is caller-controlled
+transport = createTransport(connectionUrl);
+transport.sendMail(message);
+```
+
+**Contrast / control to verify:**
+```text
+// copy validated SMTP fields, not the original URL or query options
+transport = createTransport({host: checkedHost, port: checkedPort, auth: checkedAuth});
+// ensure fixed process-free strategy and trusted policy
+```
+
+**Deep trace and decision:** Trace the actual version's URL/option parsing and merge, strategy precedence and capabilities, executable/path/arguments and send/job trigger. A caller-controlled transport selector that reaches a process-backed strategy is different from shell syntax injection; shell:false is not a guard on executable selection. Prove remote actor influence and actual process invocation under the service identity. Typed narrow connection fields with fixed trusted dispatch can exclude this path; missing parser/dispatch/version/trigger remains a candidate. Do not infer this from a mail library import or a URL field alone.
+
+See [technical detail](command-and-process.md#configuration-selected-executable).

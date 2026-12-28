@@ -31,3 +31,7 @@ Use two separate fresh contexts with identical scenario prompts. Baseline receiv
 ## December 2026 follow-up
 
 [Static follow-up scenarios](../2026-12-21-shell-and-redirect-review-scenarios.md) cover four PHP shell/charset cases. The follow-up compares two independent agents; both match all nine combined classifications. It is not part of the original evaluation results.
+
+## 2026-12-28 follow-up
+
+See the [shared daily review evaluation](../daily-review-2026-12-28-evaluation.md) for frozen cases, baseline/guided outputs and checks. Both agents matched all 12 effect/path verdicts; guided also preserved the established mutation in P2, where the blocked consumer must not erase the primitive. This small synthetic comparison does not establish general detection improvement.

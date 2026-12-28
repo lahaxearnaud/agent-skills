@@ -167,3 +167,30 @@ if (Object.hasOwn(options, 'isAdmin') && options.isAdmin === true) { /* enforce 
 **Deep trace and decision:** First establish primitive then independently trace exact property/read and defaults to affected action; confirm scope, lifetime, own shadowing and required value type. Owning a key does not make it authorized. Distinguish hypothetical gadget from demonstrated consequence; inspect Node options, Vue render, JS interop in Flutter Web.
 
 See [technical detail](consumers.md).
+
+### restriction-materialization
+
+**Inherited membership in policy option construction**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'parseConnectionUrl|disableFileAccess|disableUrlAccess|requireTLS|maxRecipients|MailMessage|\bin\s+(options|config|defaults|obj)\b|Object\.hasOwn|hasOwnProperty' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+if (key in options) message[key] = options[key];
+if (!(key in options)) restoreTrustedRestriction(message, key);
+// or parser skips trusted field when key is inherited
+```
+
+**Contrast / control to verify:**
+```text
+// permit only schema fields; distinguish own presence; enforce policy at final consumer
+if (Object.hasOwn(options, key)) copyValidatedOption(key);
+applyTrustedRestrictions(finalOptions);
+```
+
+**Deep trace and decision:** Follow parser and forced/default merge separately: inherited membership can omit a trusted field or materialize an inherited falsy value into an own field that shadows trusted policy. Trace which representation supplies the trusted guard, type and precedence (including zero limits), later copies and final enforcement. A prototype-key denylist in a parser is not an own-presence test. Require a separate relevant same-realm writer before the consumer, plus actual authority over protected input and destination or operation. Own trusted restrictions or independent monotonic enforcement can block this path; gadget alone is incomplete end-to-end.
+
+See [technical detail](consumers.md#restriction-materialization-and-precedence).

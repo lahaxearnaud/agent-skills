@@ -46,3 +46,7 @@ These are concise, source-attributed pattern summaries from the separate researc
 - Deserialization without remotely controllable bytes or an executable object path remains a candidate, not proven RCE.
 - Arbitrary file write without a reachable later loader, interpreter, worker or operator trigger is not RCE.
 - A network worker with no demonstrated producer/reachability link is not a remote path.
+
+## Serialized transport configuration
+
+- **Nodemailer GHSA-7pv9-32cg-2c45:** [maintainer report](https://github.com/nodemailer/nodemailer/security/advisories/GHSA-7pv9-32cg-2c45); an untrusted connection URL can select a local process transport after options are parsed. Trace effective dispatch, executable/args and send trigger, not only shell interpolation; fixed typed SMTP configuration blocks the reported path. See [offline details](offline-sources.md#nodemailer-url-transport-dispatch).
