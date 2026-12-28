@@ -62,3 +62,7 @@ E = établi statiquement ; I = incomplet ; N = non établi pour le chemin. Les f
 - Contrôle structurel : frontmatter, liens relatifs, références dans le package, données JSON, identifiants/URL uniques, champs requis et cohérence de l'index, format TSV et résultats. Aucune exécution des cas.
 - La commande `npm_config_offline=true npx --yes skills add . --list` depuis une arborescence temporaire du package a échoué (ENOTCACHED : CLI skills non disponible dans le cache npm). Accès réseau npm non autorisé dans cet environnement ; l'installation temporaire via CLI n'a pas été effectuée. Le contrôle structurel ne remplace pas un test de découverte/install réel.
 - Aucun payload, modification réelle de prototype, navigateur, exécution de dépendance cible, requête métier, scanner ni mesure d'incident. Les exemples et avis constituent des preuves statiques ou assertions de sources, pas des observations d'exploitation.
+
+## 2026-12-28 follow-up
+
+See the [shared daily review evaluation](../daily-review-2026-12-28-evaluation.md) for frozen cases, baseline/guided outputs and checks. Both agents matched all 12 effect/path verdicts; guided also preserved the established mutation in P2, where the blocked consumer must not erase the primitive. This small synthetic comparison does not establish general detection improvement.

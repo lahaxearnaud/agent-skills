@@ -1,6 +1,6 @@
 # Corpus de prototype pollution JavaScript
 
-Snapshot au 2026-12-20 : **55 cas documentés** (40 GitHub Reviewed advisory, 15 maintainer advisory). Un enregistrement est un mécanisme/surface publié, pas nécessairement une cause racine indépendante. Avis initiaux et correctifs incomplets de lodash, object-path, Immer, minimist et Adonis sont regroupés lorsqu'ils décrivent la même famille/opération. Les identifiants sont stables et non contigus après exclusion des pistes moins précises. Les cinq gadgets sont comptés comme rapports de consommateurs, pas comme cinq primitives de pollution autonomes ; les cas d'instance, de suppression et de référence échappée ne sont pas assimilés à une pollution globale.
+Snapshot initial au 2026-12-20, mis à jour au 2026-12-28 : **57 cas documentés** (40 GitHub Reviewed advisory, 17 maintainer advisory). Un enregistrement est un mécanisme/surface publié, pas nécessairement une cause racine indépendante. Avis initiaux et correctifs incomplets de lodash, object-path, Immer, minimist et Adonis sont regroupés lorsqu'ils décrivent la même famille/opération. Les identifiants sont stables et non contigus après exclusion des pistes moins précises. Les sept gadgets sont comptés comme rapports de consommateurs, pas comme cinq primitives de pollution autonomes ; les cas d'instance, de suppression et de référence échappée ne sont pas assimilés à une pollution globale.
 
 | Famille | Cas | Fiches |
 |---|---:|---|
@@ -12,7 +12,7 @@ Snapshot au 2026-12-20 : **55 cas documentés** (40 GitHub Reviewed advisory, 15
 | dictionary | 3 | [Fiches](cases/dictionary.md) |
 | parse | 10 | [Fiches](cases/parse.md) |
 | reference | 1 | [Fiches](cases/reference.md) |
-| gadget | 5 | [Fiches](cases/gadget.md) |
+| gadget | 7 | [Fiches](cases/gadget.md) |
 
 - [Données structurées](cases.json) : identifiant, source exacte, date de publication et consultation, technologie, versions affectées/corrigées, conditions, mécanisme, portée, effet attribué, contrôle, preuve et limites.
 - [Pistes et cas voisins exclus](leads.md) : avis trop brefs, ambiguïtés de portée, préconditions de pollution antérieure.
@@ -79,3 +79,7 @@ Les rapports publics sont consultés et résumés, non reproduits. Pour chaque c
 | PP-058 | Vue I18n optimized AST consumption | [GHSA-9r9m-ffp6-9x4v](https://github.com/intlify/vue-i18n/security/advisories/GHSA-9r9m-ffp6-9x4v) | prior shared pollution consumed |
 | PP-059 | ApostropheCMS browser query parse | [GHSA-m2m5-rw3w-cwmj](https://github.com/advisories/ghsa-m2m5-rw3w-cwmj) | shared Object.prototype in victim browser realm |
 | PP-060 | Faye Node server | [GHSA-jjw8-39g8-f727](https://github.com/faye/faye/security/advisories/GHSA-jjw8-39g8-f727) | shared realm, circular references |
+| PP-061 | Nodemailer forced message restriction merge | [GHSA-cmwp-c7pw-77gh](https://github.com/nodemailer/nodemailer/security/advisories/GHSA-cmwp-c7pw-77gh) | existing shared pollution consumed; inherited value becomes own option |
+| PP-062 | Nodemailer connection URL restriction parser | [GHSA-hx48-g5f7-gf47](https://github.com/nodemailer/nodemailer/security/advisories/GHSA-hx48-g5f7-gf47) | existing shared pollution consumed at separate configuration construction stage |
+
+Les deux avis Nodemailer ajoutés le 2026-12-28 concernent deux étapes de consommation d'une pollution préalable, pas deux nouvelles primitives. Voir les [scénarios synthétiques](../../../maintenance/security/daily-review-2026-12-28-scenarios.md).

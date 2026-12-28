@@ -1,6 +1,6 @@
-# gadget — 5 public records
+# gadget — 7 public records
 
-Original summaries, source consulted 2026-12-20. The evidence is reported by the cited sources, not independently reproduced. Read package-specific version ranges in the linked source. [Index](../README.md).
+Original summaries, sources consulted 2026-12-20 and 2026-12-28. The evidence is reported by the cited sources, not independently reproduced. Read package-specific version ranges in the linked source. [Index](../README.md).
 
 ## PP-054 — Handlebars runtime partial resolution
 
@@ -61,3 +61,27 @@ Original summaries, source consulted 2026-12-20. The evidence is reported by the
 - Attributed effect: Vendor reports XSS; dependency alone insufficient, normal precompiled AST may contain own field.
 - Control: Upgrade; validate trusted AST and prevent upstream pollution.
 - Limits: Source-reported mechanism; application exposure, runtime, exact own/inherited reads and secondary effects must be established locally; no target execution.
+
+## PP-061 — Nodemailer forced message restriction merge
+
+- Source: [GHSA-cmwp-c7pw-77gh](https://github.com/nodemailer/nodemailer/security/advisories/GHSA-cmwp-c7pw-77gh) (maintainer advisory; published 2026-12-25; consulted 2026-12-28).
+- Evidence: Advisory's mechanism, version ranges and conditions read; no execution.
+- Affected: <=11.0.0. Fixed: 11.0.1.
+- Actor/input: Separate prior shared prototype write with relevant restriction value, then affected message processing.
+- Mechanism: Inherited membership triggers forced copy over message policy and suppresses defaults restoration.
+- Scope: existing shared pollution consumed; inherited value becomes own option
+- Attributed effect: Maintainer reports possible weakening of file/URL access and recipient restrictions when gated paths are reachable.
+- Control: Upgrade; own validated option presence and final trusted monotonic restriction enforcement; fix writer separately.
+- Limits: Own trusted transport restriction shadows inherited setting; direct MailComposer outside this merge. Reporter tested 10.6.8; application input, attachment read/delivery and recipient effects require local evidence.
+
+## PP-062 — Nodemailer connection URL restriction parser
+
+- Source: [GHSA-hx48-g5f7-gf47](https://github.com/nodemailer/nodemailer/security/advisories/GHSA-hx48-g5f7-gf47) (maintainer advisory; published 2026-12-26; consulted 2026-12-28).
+- Evidence: Advisory's parser, version ranges and conditions read; no execution.
+- Affected: >=3.0.0, <=11.3.0. Fixed: 11.3.1.
+- Actor/input: Separate prior pollution before transport construction; trusted restriction expressed via connection URL.
+- Mechanism: Inherited key satisfies duplicate membership check, suppressing explicit restriction despite prototype-key filtering.
+- Scope: existing shared pollution consumed at separate configuration construction stage
+- Attributed effect: Maintainer reports bypass of restriction options in URL configuration; downstream consequence depends on consumed flags and operation.
+- Control: Upgrade; own presence/safe record construction; restrict URL option schema and enforce trusted restrictions across all config forms.
+- Limits: Distinct read-side stage from PP-061, not independent writer. Report tests 11.0.0–11.3.0; earlier ranges source-reported. Own trusted typed config avoids this path; file/network/delivery or TLS consequence must be proved separately.

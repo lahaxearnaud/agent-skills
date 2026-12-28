@@ -154,3 +154,17 @@
 **Impact reported:** Arbitrary command execution under PHP/service privileges; no independent observation.
 **Fix:** Upgrade; align supported encodings, avoid untrusted shell strings and use non-shell structured process APIs where feasible. Refer to maintainer for residual platform/legacy charset limitations.
 **Evidence limits:** The advisory ties the mechanism to heterogeneous or legacy encodings rather than all PHP deployments; a matching C/UTF-8 environment excludes the documented trigger, not unrelated argument injection. No payload copied or executed. Historical CVE-2008-2051 is cited by the advisory as the origin of the affected implementation, not a separate new case counted here.
+
+### GHSA-7pv9-32cg-2c45 — Nodemailer connection URL transport dispatch
+
+**Family:** Remote configuration selecting a process-backed execution strategy
+**Product / versions:** Nodemailer >=3.0.0, <=11.3.0; fixed 11.3.1
+**Source status:** Maintainer advisory on GitHub
+**Source:** [Nodemailer maintainer advisory](https://github.com/nodemailer/nodemailer/security/advisories/GHSA-7pv9-32cg-2c45)
+**Published:** 2026-12-26
+**Consulted:** 2026-12-28 (mechanism, conditions and version ranges)
+**Remote input / path to execution:** A caller-controlled SMTP connection URL is converted into transport options that can select a local process transport; message delivery subsequently invokes a process using the selected executable and arguments.
+**Preconditions:** Application accepts attacker-influenced connection configuration as a URL string or url option and reaches a send operation; actual dispatch and process rights matter.
+**Impact reported:** Command execution under service privileges.
+**Fix:** Upgrade; vendor describes an allowlist for URL options. Keep transport/executable selection trusted and construct narrow typed connection options.
+**Evidence limits:** Library commonly embedded in network services; prove remote configuration influence and send reachability in the application. Typed SMTP-only configuration is outside this mechanism. Separate from prototype pollution gadgets; no execution or patch behavior reproduced.

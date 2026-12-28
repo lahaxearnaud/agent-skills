@@ -44,3 +44,11 @@ At least one value with a plausible remote or network-controlled origin reaches 
 - An error or return-code difference alone is not proof of arbitrary execution.
 
 Use the [report standard](report-standard.md) to name the exact parser boundary, not just the API call.
+
+## Configuration-selected executable
+
+A connection string can be a serialized configuration object, not simply a destination. Trace its scheme, query or embedded options through parser, defaults, object/URL variants, transport/strategy selection and nested process wrappers. A nominal network protocol can dispatch to a process-backed implementation if untrusted options are accepted by the factory. Check the effective executable path and argument vector independently of shell parsing. Selecting an executable is dangerous even when `shell: false`; ordinary data arguments to a fixed trusted executable need separate semantic analysis.
+
+For remote service integrations, identify who may submit or persist connection settings, whether the same values reach a send/test/job operation, the strategy chosen by the actual version, and process identity. Prefer a narrowly validated schema of allowed connection fields, construct a typed configuration without forwarding an untrusted full URL or option object, and keep strategy, executable and security policy under trusted control. Confirm there is no later arbitrary-option merge. If the code only constructs a fixed SMTP transport from typed fields, or configuration is exclusively deployment-controlled, the specific remote process path is not established. Missing dispatch/version or trigger is incomplete, not evidence of arbitrary execution.
+
+[Nodemailer maintainer report](https://github.com/nodemailer/nodemailer/security/advisories/GHSA-7pv9-32cg-2c45) (consulted 2026-12-28) illustrates a URL configuration converted into transport options prior to dispatch; see [offline source notes](offline-sources.md#nodemailer-url-transport-dispatch). This mechanism does not require prior prototype pollution.

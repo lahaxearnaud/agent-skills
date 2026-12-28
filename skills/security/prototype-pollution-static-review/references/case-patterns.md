@@ -1,6 +1,6 @@
 # Published case patterns (offline)
 
-Original summaries of consulted public reports, 2026-12-20. These are historical examples, not evidence against the target. Version ranges are for the named package; verify exact package/overload/build. No payloads or reproductions retained.
+Original summaries of consulted public reports, 2026-12-20 and 2026-12-28. These are historical examples, not evidence against the target. Version ranges are for the named package; verify exact package/overload/build. No payloads or reproductions retained.
 
 ## Lodash merge/defaultsDeep (three related fixes)
 
@@ -145,3 +145,9 @@ Nested parseQuery descends inherited objects; Vue element property enumeration c
 [GHSA-jjw8-39g8-f727](https://github.com/faye/faye/security/advisories/GHSA-jjw8-39g8-f727) — maintainer advisory; affected: 0.8.0–1.4.1; fixed: 1.4.2.
 
 Plain objects used for dynamic keys; vendor reports inherited connection reference in process. Scope: shared realm, circular references. Reported effect: In-memory engine crashes on publish; possible message theft with other engines/transport; exact trigger withheld by maintainer. Control: Upgrade, safe dictionary keys, inspect engine and containment. Application reachability and consumption require local evidence.
+
+## Nodemailer restriction materialization
+
+- [GHSA-cmwp-c7pw-77gh](https://github.com/nodemailer/nodemailer/security/advisories/GHSA-cmwp-c7pw-77gh) (maintainer advisory, 2026-12-25; consulted 2026-12-28): affected <=11.0.0, fixed 11.0.1. The described message-option merge tests inherited membership before copying forced options and before restoring defaults. Under separate prior prototype pollution an absent own setting can become an own weaker restriction, overriding message/default policy (file/URL attachment access, recipient limit). Own trusted transport restrictions shadow the inherited setting; the direct MailComposer path is not implicated by this particular merge. Reporter tested 10.6.8 and discusses related releases; do not assume all versions were dynamically tested.
+- [GHSA-hx48-g5f7-gf47](https://github.com/nodemailer/nodemailer/security/advisories/GHSA-hx48-g5f7-gf47) (maintainer advisory, 2026-12-26; consulted 2026-12-28): affected >=3.0.0 through 11.3.0, fixed 11.3.1. Report by Rizwan Bedekar describes a different earlier stage: parsing trusted connection URL options checks membership in an ordinary object even though prototype mutation keys are filtered. A pre-existing inherited property can suppress creation of its explicit trusted own value. The report tested four releases from 11.0.0 through 11.3.0 and read selected other 11.x versions; versions before 11.0.0 were not tested. Actual versions and option forms matter. Own typed configuration avoids this specific parser path.
+- These are related consumer-stage reports (forced overwrite versus omitted materialization), not two independent prototype writes. The advisories and their described code were consulted; patch behavior and reported outcomes were not executed. See [transferable review rules](consumers.md#restriction-materialization-and-precedence).

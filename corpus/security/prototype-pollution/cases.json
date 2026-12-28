@@ -1,6 +1,6 @@
 {
-  "consulted": "2026-12-20",
-  "case_count": 55,
+  "consulted": "2026-12-28",
+  "case_count": 57,
   "unit": "distinct published report/mechanism grouping; aliases and incomplete fixes grouped; gadgets counted as read-side records, not independent writers",
   "cases": [
     {
@@ -1172,6 +1172,48 @@
       "impact_attributed": "In-memory engine crashes on publish; possible message theft with other engines/transport; exact trigger withheld by maintainer.",
       "control": "Upgrade, safe dictionary keys, inspect engine and containment.",
       "limits": "Source-reported mechanism; application exposure, runtime, exact own/inherited reads and secondary effects must be established locally; no target execution."
+    },
+    {
+      "id": "PP-061",
+      "family": "gadget",
+      "technology": "Nodemailer forced message restriction merge",
+      "identifier": "GHSA-cmwp-c7pw-77gh",
+      "source_url": "https://github.com/nodemailer/nodemailer/security/advisories/GHSA-cmwp-c7pw-77gh",
+      "source_title": "Nodemailer maintainer security advisory GHSA-cmwp-c7pw-77gh",
+      "source_class": "maintainer advisory",
+      "published": "2026-12-25",
+      "consulted": "2026-12-28",
+      "evidence": "Advisory's mechanism, version ranges and conditions read; no execution.",
+      "related_sources": [],
+      "affected": "<=11.0.0",
+      "fixed": "11.0.1",
+      "actor_input": "Separate prior shared prototype write with relevant restriction value, then affected message processing.",
+      "mechanism": "Inherited membership triggers forced copy over message policy and suppresses defaults restoration.",
+      "scope": "existing shared pollution consumed; inherited value becomes own option",
+      "impact_attributed": "Maintainer reports possible weakening of file/URL access and recipient restrictions when gated paths are reachable.",
+      "control": "Upgrade; own validated option presence and final trusted monotonic restriction enforcement; fix writer separately.",
+      "limits": "Own trusted transport restriction shadows inherited setting; direct MailComposer outside this merge. Reporter tested 10.6.8; application input, attachment read/delivery and recipient effects require local evidence."
+    },
+    {
+      "id": "PP-062",
+      "family": "gadget",
+      "technology": "Nodemailer connection URL restriction parser",
+      "identifier": "GHSA-hx48-g5f7-gf47",
+      "source_url": "https://github.com/nodemailer/nodemailer/security/advisories/GHSA-hx48-g5f7-gf47",
+      "source_title": "Nodemailer maintainer security advisory GHSA-hx48-g5f7-gf47 (report: Rizwan Bedekar)",
+      "source_class": "maintainer advisory",
+      "published": "2026-12-26",
+      "consulted": "2026-12-28",
+      "evidence": "Advisory's parser, version ranges and conditions read; no execution.",
+      "related_sources": [],
+      "affected": ">=3.0.0, <=11.3.0",
+      "fixed": "11.3.1",
+      "actor_input": "Separate prior pollution before transport construction; trusted restriction expressed via connection URL.",
+      "mechanism": "Inherited key satisfies duplicate membership check, suppressing explicit restriction despite prototype-key filtering.",
+      "scope": "existing shared pollution consumed at separate configuration construction stage",
+      "impact_attributed": "Maintainer reports bypass of restriction options in URL configuration; downstream consequence depends on consumed flags and operation.",
+      "control": "Upgrade; own presence/safe record construction; restrict URL option schema and enforce trusted restrictions across all config forms.",
+      "limits": "Distinct read-side stage from PP-061, not independent writer. Report tests 11.0.0–11.3.0; earlier ranges source-reported. Own trusted typed config avoids this path; file/network/delivery or TLS consequence must be proved separately."
     }
   ]
 }

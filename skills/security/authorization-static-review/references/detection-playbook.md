@@ -344,3 +344,29 @@ return issueTokenFor(authorizedPrincipal(principal));
 **Deep trace and decision:** Separate token verification from account mapping. Trace the exact source's claims, claim mutability, property mappings, canonicalization, uniqueness, local account lookup and any fallback linking or provisioning. Follow upsert defaults, type/role mutations and final token/session permissions. A signature, unique username or trusted IdP alone does not establish identity binding. A demonstrably isolated namespace or unique source-subject mapping with independent linking proof can rule out this mechanism; missing source/mapping/control or protected consequence leaves a candidate.
 
 See [technical detail](frameworks-and-controls.md#federated-principal-binding).
+
+### delegated-api-resource-resolution
+
+**Privileged HTTP client and logical resource identity**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'rawurlencode|rawurldecode|UriResolver|resolveUri|base_uri|withPath|pathSegment|->request\(|->(get|post|put|patch|delete)\(|sprintf\(' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// identifier authorized as one logical item
+$client->request($method, $base . '/items/' . $identifier . '/details');
+```
+
+**Contrast / control to verify:**
+```text
+// fixed method/base; reject ambiguous segments and encode segment values
+$uri = authorizeAndBuildCanonicalResourceUri($actor, $identifier);
+$client->request('GET', $uri);
+```
+
+**Deep trace and decision:** Trace authorization of the nominal identifier to the final transmitted method/path/query and remote routing under the actual service credential. Check pre-decoding, reserved URI delimiters, complete dot-segment normalization (rawurlencode alone leaves dots), any multi-segment identifier contract, and routing/decoding order. A fixed host does not guarantee the same authorized resource; distinguish this from local filesystem traversal and cross-host SSRF. Establish the substituted protected operation and effective credential permission; URI assembly alone is not a bypass. Canonical segment policy, per-segment encoding, correct permission check and preserved final resource can exclude it; unknown parser/router/scope leaves candidate.
+
+See [technical detail](frameworks-and-controls.md#delegated-api-resource-resolution).
