@@ -221,3 +221,59 @@ return verifyWithSharedWorkBudget(candidatePassword, params);
 **Deep trace and decision:** Trace imported/restored encoded verifier or envelope into parser and exact KDF call, including native/high-level verification wrappers and recovery-code loops. Record actual controllable cost units, integer width and conversion, library guard/profile limits and order before derivation. Check cumulative verification count, concurrent memory/CPU, early rejection and worker failure scope. A small archive or wrong-password response does not imply bounded work; server-created fixed-cost hashes and effective pre-derivation/aggregate guards are controls. Candidate when provenance, library limits or downstream resource scope is unknown.
 
 See [technical detail](processing-and-complexity.md#declared-cryptographic-verification-cost).
+
+### peer-induced-reset-accounting
+
+**Peer-induced terminal errors and resource churn**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'RST_STREAM|localReset|resetStream|FrameLimitController|rapid.?reset|MAX_CONCURRENT_STREAMS|acceptLocalReset|H2Stream|streamReset|streamLimit|cancelStream|releaseStream|GOAWAY' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// peer-originated streams share worker capacity
+onPeerReset(stream) { chargeResetBudget(); releaseStream(stream); }
+onPeerValidationFailure(stream) { localReset(stream); releaseStream(stream); }
+```
+
+**Contrast / control to verify:**
+```text
+// account for peer-attributable failures while preserving independent local cancellation
+if (peerCausedFault && livePeerStream) chargeSharedWorkBudgetOrClose();
+localReset(stream);
+```
+
+**Deep trace and decision:** Trace stream creation, scheduling and initialization cost; enumerate peer-requested cancellation and peer-attributable local error/reset paths, including decoding errors summarized under a generic internal error. Confirm same connection budget, charge once before further progress, closure/backpressure upon exhaustion, and that resets free capacity for subsequent work. Distinguish trusted application cancellation, local concurrency refusal, closed/unrelated streams and normal long-lived completion. A concurrent-stream limit is not a cumulative request/processing limit. Prove actual repeated expensive work and missing independent admission; no claim of measured saturation.
+
+See [technical detail](jobs-shared-state-and-quotas.md#peer-induced-terminal-event-accounting).
+
+### certificate-chain-work
+
+**Cumulative certificate and key verification work**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'verifyCertificateChain|verifyCertChain|checkServerTrusted|checkClientTrusted|X509_verify_cert|certificateChain|CertificatePath|CertPathValidator|publicKey\.e|bitLength\(|nameConstraints|verifySignature|issuerCertificate' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// remote chain is not trusted yet; only per-key size checked
+for (cert of certificateChain) {
+    enforcePerKeyBounds(cert.publicKey);
+    verifySignature(cert, nextIssuer(cert));
+}
+```
+
+**Contrast / control to verify:**
+```text
+// bounds checked before expensive operations and shared admission
+reserveBoundedChainWork(certificateChain, trustedLimits);
+verifyCertificateChain(certificateChain);
+```
+
+**Deep trace and decision:** Trace peer/record-supplied chains into parsing, issuer lookup and per-certificate signature checks before trust anchor resolution. Bound bytes, count, candidate issuer paths (where relevant), parsed key parameters and aggregate verification cost, not solely modulus size or per-signature bounds. Inspect name-constraint matching counts and nested attribute lengths as separate work; bound concurrency and synchronous shared-runtime occupancy. Correct rejection after expensive validation is not a resource guard. Trusted fixed chains, effective pre-checks and aggregate budgets can block mechanism; unknown library/provider or workload reachability is incomplete.
+
+See [technical detail](processing-and-complexity.md#certificate-chain-verification-work).

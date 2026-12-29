@@ -21,3 +21,7 @@ These short original summaries are sufficient to use the cases as offline review
 | [phpseclib CVE-2026-40194](https://github.com/advisories/GHSA-r854-jrxh-36qx) (Apr 10, 2026; fixed 1.0.28/2.0.53/3.0.51) | Variable-time MAC compare, but disconnect and session-specific keys limit practical attack. Do not award high severity to all timing discrepancies; require repeated observable same-context attempts. |
 
 Advisories here are pattern exemplars; more historical cases remain in the repository-only research corpus. No external lookup is needed to apply the core review.
+
+### 2026-12-29 follow-up
+
+- [node-forge GHSA-v3vf-h8hh-9hjq](https://github.com/digitalbazaar/forge/security/advisories/GHSA-v3vf-h8hh-9hjq): resolve actual runtime conversion, including string-to-byte fallback and ignored encoding option, before attributing authenticity to approved text. [Offline details](offline-sources.md#forge-runtime-signature-encoding).

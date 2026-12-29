@@ -167,3 +167,29 @@ if (hash_equals($computedMac, $providedMac)) { accept(); }
 **Deep trace and decision:** Narrow equality hits to secret-derived data, inspect lengths, early exits, exception classes, logging and response behavior. Determine repeated queries for a stable secret and observable signal; report variable-time comparison separately from a demonstrated remotely exploitable oracle. No timing probes.
 
 See [technical detail](entropy-passwords-and-side-channels.md).
+
+### runtime-signature-encoding
+
+**Runtime-specific text-to-byte signing and verification**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'ed25519\.(sign|verify)|messageToNativeBuffer|TextEncoder|charCodeAt\(|Uint8Array|ByteBuffer|Buffer\.from|Buffer\.isBuffer|typeof\s+Buffer|encoding\s*:\s*["]?utf8|subtle\.(sign|verify)' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// text selected for approval is a string; verify actual browser conversion
+signature = ed25519.sign({message: approvedText, encoding: "utf8", privateKey});
+```
+
+**Contrast / control to verify:**
+```text
+// canonical validated text is approved and exact bytes signed and verified
+bytes = new TextEncoder().encode(approvedCanonicalText);
+signature = signExactBytes(bytes, privateKey);
+```
+
+**Deep trace and decision:** Follow visible/approved structured text to actual bytes at signing and verification, not the encoding label. Inspect branch selection (Node Buffer vs no-Buffer/browser/Flutter Web JS interop, polyfills and bundler), wrappers that ignore encoding, code-unit iteration/narrowing and normalization or lone-surrogate policy. Require a security-relevant non-injective or divergent representation in reachable input domain and actual signature reliance; distinguish integrity ambiguity from compatibility-only rejection or unknown consumer impact. Explicit strict canonical encoding and same authenticated semantics, verified ASCII-only domain or affected string branch unreachable are counterexamples for this mechanism. Do not infer private-key theft or a broken Ed25519 primitive.
+
+See [technical detail](signatures-and-keys.md#runtime-signature-encoding).

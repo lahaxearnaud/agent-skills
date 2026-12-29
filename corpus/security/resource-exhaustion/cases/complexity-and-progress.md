@@ -1,6 +1,6 @@
 # complexity and progress — reviewed public reports
 
-Consulted 2026-12-20. Source-attributed paraphrases, not reproduced. Versions are historical advisory boundaries, not a recommendation to deploy the minimum fixed version. Actor/impact depends on the consuming application.
+Initially consulted 2026-12-20; updated 2026-12-29. Source-attributed paraphrases, not reproduced. Versions are historical advisory boundaries, not a recommendation to deploy the minimum fixed version. Actor/impact depends on the consuming application.
 
 ## CVE-2026-45305 — Backtracking during preprocessing
 
@@ -217,3 +217,15 @@ Consulted 2026-12-20. Source-attributed paraphrases, not reproduced. Versions ar
 - **Control / review recommendation:** Upgrade; restrict grammar, work and candidate rows.
 - **Limits / relationships:** PostgreSQL/MySQL drivers not affected by this specific case.
 - **Evidence:** Advisory text consulted; no local reproduction.
+
+## GHSA-6jp5-wpxx-g65c — Cumulative untrusted certificate chain verification work
+
+- **Technology:** node-forge / JavaScript
+- **Source:** [Maintainer security advisory](https://github.com/digitalbazaar/forge/security/advisories/GHSA-6jp5-wpxx-g65c); published 2026-12-27; consulted 2026-12-29.
+- **Affected:** <1.5.0. **Patched:** 1.5.0.
+- **Actor / controlled input:** Peer or application caller supplying untrusted certificate chain; TLS server client validation enabled if that server path is used.
+- **Flow and mechanism:** Per-key limits do not bound number or cumulative cost of pre-trust signature checks; name-constraint pair count omitted structured directory attribute length.
+- **Documented impact:** Maintainer reports event-loop/page blockage even though certificate validation returns correct result.
+- **Control / review recommendation:** Upgrade; bound chain bytes/count, parsed key dimensions, cumulative verification and structured name-comparison work before/during expensive processing; bound shared admission.
+- **Limits / relationships:** Verify actual provider, trusted input provenance and execution context. No claim of signature bypass or measured CPU.
+- **Evidence:** Maintainer's mechanism, ranges, conditions and mitigation consulted; no reproduction.

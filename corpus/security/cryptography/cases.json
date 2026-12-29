@@ -844,5 +844,23 @@
     "impact": "Advisory describes conditional RCE if valid MAC can be computed.",
     "correction": "Use constant-time signature comparison; upgrade.",
     "limits": "Java case as transferable pattern; do not imply arbitrary timing finding yields RCE."
+  },
+  {
+    "id": "GHSA-v3vf-h8hh-9hjq",
+    "alias": null,
+    "family": "sign",
+    "product": "node-forge / Ed25519 (browser or runtime without Buffer)",
+    "source_url": "https://github.com/digitalbazaar/forge/security/advisories/GHSA-v3vf-h8hh-9hjq",
+    "source_kind": "maintainer advisory",
+    "publication_date": "2026-12-29",
+    "consulted": "2026-12-29",
+    "status": "source consulted; not reproduced",
+    "affected": ">=0.7.4,<1.6.0",
+    "fixed": "1.6.0",
+    "conditions": "Relevant runtime without global Buffer, string passed with UTF-8 encoding, actor influence over text and security-relevant signing/verification reliance.",
+    "mechanism": "String adapter ignores encoding option and narrows code units into 8-bit bytes, losing high bits.",
+    "impact": "Maintainer reports a valid signature may authenticate bytes other than the approved message; old non-ASCII browser signatures can fail after corrected encoding.",
+    "correction": "Upgrade; explicitly encode validated canonical text into bytes and bind approval and consumption to exact authenticated bytes.",
+    "limits": "Node Buffer branch, non-string inputs and digest option excluded for reported mechanism. Not a primitive break or key compromise; application effect conditional. Finder Bhabani Sankar Das."
   }
 ]
