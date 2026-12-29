@@ -1,6 +1,6 @@
 # shared resources and lifecycle — reviewed public reports
 
-Consulted 2026-12-20. Source-attributed paraphrases, not reproduced. Versions are historical advisory boundaries, not a recommendation to deploy the minimum fixed version. Actor/impact depends on the consuming application.
+Initially consulted 2026-12-20; updated 2026-12-29. Source-attributed paraphrases, not reproduced. Versions are historical advisory boundaries, not a recommendation to deploy the minimum fixed version. Actor/impact depends on the consuming application.
 
 ## CVE-2026-7768 — Unbounded header-keyed process cache
 
@@ -109,3 +109,15 @@ Consulted 2026-12-20. Source-attributed paraphrases, not reproduced. Versions ar
 - **Control / review recommendation:** Upgrade; pass dynamic messages as context and bound logging/error work.
 - **Limits / relationships:** Requires affected interpolation; leakage is separate.
 - **Evidence:** Advisory text consulted; no local reproduction.
+
+## CVE-2026-137904 — Peer-attributable local HTTP/2 reset not metered
+
+- **Technology:** Apache HttpComponents Core / Java
+- **Source:** [Vendor security notice](https://seclists.org/oss-sec/2026/q4/1367); published 2026-12-28; consulted 2026-12-29.
+- **Affected:** 5.5.0. **Patched:** 5.5.1.
+- **Actor / controlled input:** Remote unauthenticated peer, affected HTTP/2 server transport and reachable peer-attributable local resets.
+- **Flow and mechanism:** Per-connection rapid-reset guard counted explicit peer resets but omitted equivalent locally generated peer-caused resets; released streams free occupancy while work repeats.
+- **Documented impact:** Maintainer reports excessive application request processing on one connection; no local saturation measurement.
+- **Control / review recommendation:** Upgrade; consistently account peer-attributable terminal work, enforce shared admission and closure when exhausted; distinguish independent trusted cancellation.
+- **Limits / relationships:** Actual protocol/library path, worker work and independent budgets matter. Fix diff: https://github.com/apache/httpcomponents-core/commit/1dd31aad5398ec41fcfc888780216c22e8e28c94; finder Aleksandar Djordjevic.
+- **Evidence:** Apache notice and fix diff 1dd31aa consulted; no reproduction.

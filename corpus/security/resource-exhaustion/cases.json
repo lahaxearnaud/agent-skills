@@ -1,6 +1,6 @@
 {
-  "consulted": "2026-12-27",
-  "case_count": 51,
+  "consulted": "2026-12-29",
+  "case_count": 53,
   "cases": [
     {
       "id": "CVE-2026-45304",
@@ -1028,6 +1028,46 @@
         "https://github.com/PhiTux/DailyTxT/commit/f7562514d68381ad6a5c5484ce6ef5b069a3e42b",
         "https://github.com/advisories/GHSA-x669-f34v-8vxm"
       ]
+    },
+    {
+      "id": "CVE-2026-137904",
+      "ghsa": "GHSA-48gj-8vqh-mwh2",
+      "title": "Peer-attributable local HTTP/2 reset not metered",
+      "family": "shared-resources-and-lifecycle",
+      "technology": "Apache HttpComponents Core / Java",
+      "source_url": "https://seclists.org/oss-sec/2026/q4/1367",
+      "source_title": "Apache HttpComponents Core rapid-reset protection bypass, Apache maintainer announcement",
+      "source_class": "Vendor security notice",
+      "published": "2026-12-28",
+      "consulted": "2026-12-29",
+      "evidence": "Apache notice and fix diff 1dd31aa consulted; no reproduction.",
+      "affected": "5.5.0",
+      "fixed": "5.5.1",
+      "actor_input": "Remote unauthenticated peer, affected HTTP/2 server transport and reachable peer-attributable local resets.",
+      "mechanism": "Per-connection rapid-reset guard counted explicit peer resets but omitted equivalent locally generated peer-caused resets; released streams free occupancy while work repeats.",
+      "impact_attributed": "Maintainer reports excessive application request processing on one connection; no local saturation measurement.",
+      "control": "Upgrade; consistently account peer-attributable terminal work, enforce shared admission and closure when exhausted; distinguish independent trusted cancellation.",
+      "limits": "Actual protocol/library path, worker work and independent budgets matter. Fix diff: https://github.com/apache/httpcomponents-core/commit/1dd31aad5398ec41fcfc888780216c22e8e28c94; finder Aleksandar Djordjevic."
+    },
+    {
+      "id": "GHSA-6jp5-wpxx-g65c",
+      "ghsa": "GHSA-6jp5-wpxx-g65c",
+      "title": "Cumulative untrusted certificate chain verification work",
+      "family": "complexity-and-progress",
+      "technology": "node-forge / JavaScript",
+      "source_url": "https://github.com/digitalbazaar/forge/security/advisories/GHSA-6jp5-wpxx-g65c",
+      "source_title": "Node-forge maintainer advisory: Denial of service via many signature checks in certificate chain verification",
+      "source_class": "Maintainer security advisory",
+      "published": "2026-12-27",
+      "consulted": "2026-12-29",
+      "evidence": "Maintainer's mechanism, ranges, conditions and mitigation consulted; no reproduction.",
+      "affected": "<1.5.0",
+      "fixed": "1.5.0",
+      "actor_input": "Peer or application caller supplying untrusted certificate chain; TLS server client validation enabled if that server path is used.",
+      "mechanism": "Per-key limits do not bound number or cumulative cost of pre-trust signature checks; name-constraint pair count omitted structured directory attribute length.",
+      "impact_attributed": "Maintainer reports event-loop/page blockage even though certificate validation returns correct result.",
+      "control": "Upgrade; bound chain bytes/count, parsed key dimensions, cumulative verification and structured name-comparison work before/during expensive processing; bound shared admission.",
+      "limits": "Verify actual provider, trusted input provenance and execution context. No claim of signature bypass or measured CPU."
     }
   ]
 }

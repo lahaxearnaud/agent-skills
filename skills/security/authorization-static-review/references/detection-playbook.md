@@ -370,3 +370,58 @@ $client->request('GET', $uri);
 **Deep trace and decision:** Trace authorization of the nominal identifier to the final transmitted method/path/query and remote routing under the actual service credential. Check pre-decoding, reserved URI delimiters, complete dot-segment normalization (rawurlencode alone leaves dots), any multi-segment identifier contract, and routing/decoding order. A fixed host does not guarantee the same authorized resource; distinguish this from local filesystem traversal and cross-host SSRF. Establish the substituted protected operation and effective credential permission; URI assembly alone is not a bypass. Canonical segment policy, per-segment encoding, correct permission check and preserved final resource can exclude it; unknown parser/router/scope leaves candidate.
 
 See [technical detail](frameworks-and-controls.md#delegated-api-resource-resolution).
+
+### retained-handle-authority
+
+**Server-side retained statement, cursor and connection handles**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'JdbcMeta|StatementHandle|ConnectionHandle|statementId|connectionId|cursorId|sessionId|statementCache|connectionCache|cursorRegistry|closeStatement|closeCursor|getStatement|fetchRows' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+authorizeConnection(actor, request.connectionId);
+statement = statementCache.get(request.statementId);
+return fetchRows(statement);
+```
+
+**Contrast / control to verify:**
+```text
+// resolve same object and enforce origin + effective actor before use
+statement = getStatementForAuthorizedConnection(actor, request.connectionId, request.statementId);
+return fetchRows(statement);
+```
+
+**Deep trace and decision:** Inventory handle registration, namespace, ownership and subsequent lookup. An authorized supplied parent does not establish that the independently resolved child belongs to it. Trace stored immutable owner/origin, logical session and backend identity (not merely pooled physical connection), expiry, reuse/eviction and every read/execute/close/cancel/resume path. Require actor influence over a reachable foreign handle and unauthorized effect. A globally keyed map or predictable ID alone is a lead; verified per-use binding or isolated per-principal registry can block it. Missing ownership, routing, lifetime or sink evidence is a candidate.
+
+See [technical detail](frameworks-and-controls.md#retained-handle-authority).
+
+### copy-preserves-authority
+
+**Clone, duplicate and bulk copy of protected children**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'file_copy_attachments|bugnote_id|cloneIssue|copyAttachments|copyChildren|cloneRecord|duplicateRecord|copyRelation|replicate\(|copyTo\(|clone\b|copy\b|visibility|privateNote' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// parent is visible; child notes have independent ACLs
+foreach (source.attachments as attachment) {
+    copyAttachments(attachment, destination.id); // origin note relationship omitted
+}
+```
+
+**Contrast / control to verify:**
+```text
+// filter source children by explicit copy/read policy; preserve or strengthen destination ACL
+copyAuthorizedChildren(actor, source, destination, policy);
+verifyRemappedChildVisibility(destination);
+```
+
+**Deep trace and decision:** Trace selected source rows, actor read/copy permissions, inherited restrictions and every insert/association mapping. Compare original and destination read policy, including default/public fallbacks when owner, tenant, private-note or ACL link is absent. Audit files, notes, history, exports and async/bulk variants separately; a correct direct-download guard does not protect a declassified copy. Require unauthorized content or metadata actually reachable in destination. Explicit authorized declassification can be valid; a clone that excludes inaccessible children and preserves effective restrictions is not a finding for this path.
+
+See [technical detail](frameworks-and-controls.md#copy-preserves-authority).

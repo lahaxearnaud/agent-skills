@@ -93,3 +93,7 @@ See the [shared daily review scenario check](../daily-review-2026-12-27-evaluati
 ## 2026-12-28 follow-up
 
 See the [shared daily review evaluation](../daily-review-2026-12-28-evaluation.md) for frozen cases, baseline/guided outputs and checks. Both agents matched all 12 effect/path verdicts; guided also preserved the established mutation in P2, where the blocked consumer must not erase the primitive. This small synthetic comparison does not establish general detection improvement.
+
+## 2026-12-29 follow-up
+
+See the [shared daily review evaluation](../daily-review-2026-12-29-evaluation.md) for frozen cases, baseline/guided outputs and checks. Both agents matched all 15 expected verdicts across three skills; no measured classification improvement. The historical evaluation above is unchanged.

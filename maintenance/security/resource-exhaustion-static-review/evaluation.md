@@ -66,3 +66,7 @@ See the [shared daily review scenario check](../daily-review-2026-12-22-evaluati
 ## 2026-12-27 follow-up
 
 See the [shared daily review scenario check](../daily-review-2026-12-27-evaluation.md) for frozen cases covering untrusted encoded verifier cost and cumulative derivations, both agent outputs, discovery/packaging checks and limitations. Both agents matched 12/12 expected verdicts across the two skills; no measured classification improvement. The historical evaluation above is unchanged.
+
+## 2026-12-29 follow-up
+
+See the [shared daily review evaluation](../daily-review-2026-12-29-evaluation.md) for frozen cases, baseline/guided outputs and checks. Both agents matched all 15 expected verdicts across three skills; no measured classification improvement. The historical evaluation above is unchanged.

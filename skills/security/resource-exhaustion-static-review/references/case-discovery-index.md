@@ -2,7 +2,7 @@
 
 Read [detection playbook](detection-playbook.md) first. This index selects a primary mechanism search recipe for each retained case record and carries the case-specific cue from the existing repository corpus or bundled case notes. Use the recipe's regex and then search the named operation, field, helper, API or configuration in the reviewed code (and analogous project-specific names); resolve symbols/callers and inspect the deeper proof criteria and counterexample. Where a cue names no exact API, search the mechanism in the recipe rather than assuming a product-specific symbol exists.
 
-These are **historical or source-described records**, not 51 independent flaws, verified exploits or new research. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's existing notes, which may be excerpt-level or incomplete. Versions are historical as recorded, not independently revalidated in this change. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
+These are **historical or source-described records**, not 53 independent flaws, verified exploits or new research. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's existing notes, which may be excerpt-level or incomplete. Versions are historical as recorded; the December 29 additions cite newly consulted sources. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
 
 ## Decompression, parsing and allocation
 
@@ -89,3 +89,15 @@ Use [upload representations recipe](detection-playbook.md#upload-representations
 Use [imported-kdf-cost recipe](detection-playbook.md#imported-kdf-cost) (1 record).
 
 - **CVE-2026-160091 / GHSA-mrcm-c9j8-8x3q — DailyTxT / Go**. Trace encrypted backup metadata and recovery verifiers into `parseArgon2Hash` / `VerifyPassword` / `argon2.IDKey` before password rejection; require bounded parameters and cumulative derivations. Affected through 2.7.2, fixed 2.7.3. Evidence: maintainer advisory and patch consulted; reported process failure in official image not reproduced. [Source](https://github.com/PhiTux/DailyTxT/security/advisories/GHSA-mrcm-c9j8-8x3q).
+
+## Peer-induced reset accounting
+
+Use [peer-induced-reset-accounting recipe](detection-playbook.md#peer-induced-reset-accounting) (1 record).
+
+- **CVE-2026-137904 — Apache HttpComponents Core**. Trace shared per-connection budget across peer and peer-attributable local resets, live streams and admission/close. Affected 5.5.0, fixed 5.5.1. Evidence: Apache notice and fix diff consulted. [Source](https://seclists.org/oss-sec/2026/q4/1367).
+
+## Certificate chain verification work
+
+Use [certificate-chain-work recipe](detection-playbook.md#certificate-chain-work) (1 record).
+
+- **GHSA-6jp5-wpxx-g65c — node-forge**. Follow untrusted chain through pre-trust signature checks, aggregate key work and directory attribute comparisons. Affected <1.5.0, fixed 1.5.0. Evidence: maintainer advisory; no reproduction. [Source](https://github.com/digitalbazaar/forge/security/advisories/GHSA-6jp5-wpxx-g65c).

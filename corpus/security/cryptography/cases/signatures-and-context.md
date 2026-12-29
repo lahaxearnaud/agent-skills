@@ -1,6 +1,6 @@
 # Signatures, authenticated context and key selection
 
-17 distinct public records. Each source was consulted on 2026-12-20; statements about experiments/impact are attributed to the linked publication, not reproduced here.
+18 distinct public records. Sources were consulted on 2026-12-20 and 2026-12-29; statements about experiments/impact are attributed to the linked publication, not reproduced here.
 
 ## CVE-2026-149628 — Symfony HttpKernel / HttpFoundation
 
@@ -171,3 +171,13 @@
 - Reported consequence: False authenticity of returned message content.
 - Correction / review lesson: Upgrade or follow documented detached verification workaround on exact returned data.
 - Evidence limits: Detached-only verification and v4 excluded by source.
+
+## GHSA-v3vf-h8hh-9hjq — node-forge / Ed25519 (browser or runtime without Buffer)
+
+- Source: [maintainer advisory](https://github.com/digitalbazaar/forge/security/advisories/GHSA-v3vf-h8hh-9hjq), published and consulted 2026-12-29.
+- Versions: >=0.7.4,<1.6.0. Fixed: 1.6.0.
+- Conditions and input: Relevant runtime without global Buffer, string passed with UTF-8 encoding, actor influence over text and security-relevant signing/verification reliance.
+- Mechanism: String adapter ignores encoding option and narrows code units into 8-bit bytes, losing high bits.
+- Reported consequence: Maintainer reports a valid signature may authenticate bytes other than the approved message; old non-ASCII browser signatures can fail after corrected encoding.
+- Correction / review lesson: Upgrade; explicitly encode validated canonical text into bytes and bind approval and consumption to exact authenticated bytes.
+- Evidence limits: Node Buffer branch, non-string inputs and digest option excluded for reported mechanism. Not a primitive break or key compromise; application effect conditional. Finder Bhabani Sankar Das.

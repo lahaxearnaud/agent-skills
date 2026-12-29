@@ -1,6 +1,6 @@
 # Offline technical source notes
 
-Original summaries of public primary documentation/standards and maintainer guidance consulted 2026-12-20. URLs are for attribution and later verification, not dependencies. These notes describe reviewed sections and historical documentation, not current defaults for an arbitrary version. [Case patterns](case-patterns.md) contains separate attributed advisory summaries.
+Original summaries of public primary documentation/standards and maintainer guidance consulted 2026-12-20 unless noted. URLs are for attribution and later verification, not dependencies. These notes describe reviewed sections and historical documentation, not current defaults for an arbitrary version. [Case patterns](case-patterns.md) contains separate attributed advisory summaries.
 
 ## Encryption primitives and envelope
 
@@ -32,3 +32,7 @@ Original summaries of public primary documentation/standards and maintainer guid
 - [MDN SubtleCrypto.verify](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/verify): returns Promise resolving to Boolean indicating valid signature; awaiting a promise and interpreting false separately from rejection is required. Do not treat the Promise object as truthy evidence or authorization.
 
 For sources without a pinned version, the note is a snapshot of the consulted page. When reviewed code depends on a detail absent here, consult version-specific official docs or checked-out dependency source if allowed; otherwise mark the question unresolved.
+
+## Forge runtime signature encoding
+
+[node-forge GHSA-v3vf-h8hh-9hjq](https://github.com/digitalbazaar/forge/security/advisories/GHSA-v3vf-h8hh-9hjq) (maintainer davidlehn, 2026-12-29; consulted 2026-12-29; finder Bhabani Sankar Das), affected >=0.7.4,<1.6.0; fixed 1.6.0. In environments lacking global Buffer, its Ed25519 string conversion passed the UTF-8 selection into a byte-buffer helper that did not implement it; narrowing code units to bytes ignored high bits. A valid signature may therefore cover bytes different from the text seen by the signer. The advisory identifies browser/string UTF-8 use with influence over the message; Node's Buffer branch, byte inputs and digest option are not affected by this specific route. Upgraded browser encoding is consistent with Node; previously generated non-ASCII browser signatures can fail after upgrade. Maintainer suggests explicit UTF-8 bytes; operational advice is to validate the canonical domain and bind approval/consumer to exactly those bytes. The affected implementation's description and ranges were read; no signature tests or patch execution, no application/key-compromise claim.

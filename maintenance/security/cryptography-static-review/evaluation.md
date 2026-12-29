@@ -54,3 +54,7 @@ The baseline already recognized the major mechanisms, safe counterexamples, evid
 - Tried the repository's recommended skills CLI listing via `npm_config_offline=true npx --yes skills add . --list` on the staged package. npm returned ENOTCACHED (skills CLI not cached; registry access unavailable in this environment). Actual CLI installation/discovery remains unverified. No dynamic application testing was attempted.
 - Flutter-specific public case coverage is thinner than PHP/JS: one directly Dart-specific documented case; local Dart/Flutter API/platform notes and multiple synthetic flows supplement, not replace, additional real-world evidence.
 - Future updates should preserve the frozen IDs, add independent holdout scenarios, repeat evaluation across models, and check new references/installation when the tooling is available. Do not equate exact rubric agreement with measured precision/recall.
+
+## 2026-12-29 follow-up
+
+See the [shared daily review evaluation](../daily-review-2026-12-29-evaluation.md) for frozen cases, baseline/guided outputs and checks. Both agents matched all 15 expected verdicts across three skills; no measured classification improvement. The historical evaluation above is unchanged.
