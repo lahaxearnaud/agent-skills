@@ -181,3 +181,13 @@
 - Reported consequence: Maintainer reports a valid signature may authenticate bytes other than the approved message; old non-ASCII browser signatures can fail after corrected encoding.
 - Correction / review lesson: Upgrade; explicitly encode validated canonical text into bytes and bind approval and consumption to exact authenticated bytes.
 - Evidence limits: Node Buffer branch, non-string inputs and digest option excluded for reported mechanism. Not a primitive break or key compromise; application effect conditional. Finder Bhabani Sankar Das.
+
+## CVE-2026-160917 — Net::SAML2
+
+- Source: [CPAN Security Group announcement](https://www.openwall.com/lists/oss-security/2026/12/29/2), dated 2026-12-28, archived December 29; consulted 2026-12-30. Finders musicurgy and Dylan Tirandaz of Thoughtful Lab.
+- Versions: >=0.86,<0.91. Fixed: 0.91.
+- Conditions: Encrypted response path with configured decryption key and actor access to an IdP-signed element; consumer relies on selected assertion identity.
+- Mechanism: ID-reference selection and actual valid-signature coverage can concern different nodes in the accepted structure.
+- Reported consequence: SAML authentication bypass.
+- Correction/review lesson: verify the exact expected structural node or allowed authenticated ancestor and consume only authenticated data after decryption/selection.
+- Evidence limits: Calls without `key_file` are excluded for this path; the notice was read but linked patch/changelog not independently inspected; no payload or reproduction.

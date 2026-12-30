@@ -425,3 +425,55 @@ verifyRemappedChildVisibility(destination);
 **Deep trace and decision:** Trace selected source rows, actor read/copy permissions, inherited restrictions and every insert/association mapping. Compare original and destination read policy, including default/public fallbacks when owner, tenant, private-note or ACL link is absent. Audit files, notes, history, exports and async/bulk variants separately; a correct direct-download guard does not protect a declassified copy. Require unauthorized content or metadata actually reachable in destination. Explicit authorized declassification can be valid; a clone that excludes inaccessible children and preserves effective restrictions is not a finding for this path.
 
 See [technical detail](frameworks-and-controls.md#copy-preserves-authority).
+
+### credential-exchange-authority
+
+**Credential origin and policy across exchange, refresh and session issuance**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'TransientToken|AccessToken|TokenGuard|authenticateViaCookie|ApiTokenCookieFactory|RejectPatIfNotAllowed|allowPatWhileSsoOnly|token/refresh|token.exchange|refreshToken|issueSession|mintCookie|credentialKind|credentialOrigin' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// restricted credential authenticated by alternate exchange route
+return issueSession(credential.subject); // later policy sees session kind, not origin
+```
+
+**Contrast / control to verify:**
+```text
+requireEligibleOrigin(credential, policy, verifiedWebSession);
+return issueSession(verifiedWebSession.subject);
+```
+
+**Deep trace and decision:** Inventory framework-registered routes, token/session issuers, refresh/exchange adapters, middleware groups and guards; follow accepted credential kinds to the new credential, its preserved or lost origin, and the final policy/operation. Compare the policy at issuance and use, including pre-existing tokens, revocation and configuration changes. Require a disallowed input credential, reachable conversion without the required grant, acceptance of the output and a protected effect. A valid signature, CSRF check, expiration or same subject does not by itself prove the required authentication origin. An independent verified first-party session or enforced authorization on both paths can close the gap; a legitimate permitted refresh is not a finding. Missing framework route or consumer evidence is a candidate.
+
+See [technical detail](frameworks-and-controls.md#credential-exchange-authority).
+
+### delegated-tool-authority
+
+**Tool registry, delegated child tasks and effective caller authority**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'TaskTool|_set_up_task|enable_message|_allow_llm_use|toolNames|allowedTools|allowedHandlers|childPolicy|registerTool|dispatchTool|tool.origin|tool.policy|handle\s*=\s*(True|False)|use\s*=\s*(True|False)' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// chat user can delegate; registry contains tools restricted to trusted callers
+child.enable(request.toolNames); // child handler grant not derived from actor
+child.dispatch(request.arguments);
+```
+
+**Contrast / control to verify:**
+```text
+childPolicy = intersect(trustedActorGrant, parentEffectivePolicy, requestedTools);
+child.registerOnly(childPolicy.allowedHandlers);
+child.dispatchWithAuthorization(verifiedOrigin, childPolicy, arguments);
+```
+
+**Deep trace and decision:** Start from user-visible chat/API/task entry points, origin attribution, task argument schema and task factory; trace caller choice into registry resolution, tool advertising/use flags versus handler permission, inherited policies, child dispatch and nested delegation. Determine whether a trusted workflow may intentionally delegate a distinct grant and who can initiate it; model instructions or model-selected names are not independently authenticated authority. Require a restricted actor reaching an actual prohibited handler or operation and check downstream authorization; excess advertised tools alone do not prove an unauthorized effect. Default-deny effective grants, independently verified origin, immutable attenuation across user-origin tasks, and per-handler actor authorization can block the path. Do not equate every tool call with RCE or every child-only tool with a vulnerability.
+
+See [technical detail](frameworks-and-controls.md#delegated-tool-authority).

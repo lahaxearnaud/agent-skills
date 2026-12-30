@@ -2,7 +2,7 @@
 
 Read [detection playbook](detection-playbook.md) first. This index selects a primary mechanism search recipe for each retained case record and carries the case-specific cue from the existing repository corpus or bundled case notes. Use the recipe's regex and then search the named operation, field, helper, API or configuration in the reviewed code (and analogous project-specific names); resolve symbols/callers and inspect the deeper proof criteria and counterexample. Where a cue names no exact API, search the mechanism in the recipe rather than assuming a product-specific symbol exists.
 
-These are **historical or source-described records**, not 48 independent flaws, verified exploits or new research. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's existing notes, which may be excerpt-level or incomplete. Versions are historical as recorded; the December 29 addition cites a newly consulted maintainer notice. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
+These are **historical or source-described records**, not 49 independent flaws, verified exploits or new research. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's existing notes, which may be excerpt-level or incomplete. Versions are historical as recorded; the December 29 and 30 additions cite newly consulted maintainer/security-group notices. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
 
 ## Unauthenticated encryption / envelope integrity
 
@@ -86,3 +86,9 @@ Use [timing recipe](detection-playbook.md#timing) (6 records).
 Use [runtime-signature-encoding recipe](detection-playbook.md#runtime-signature-encoding) (1 record).
 
 - **GHSA-v3vf-h8hh-9hjq — node-forge Ed25519**. Trace no-Buffer branch, ignored UTF-8 encoding, code-unit narrowing and approved-versus-authenticated bytes. Affected >=0.7.4,<1.6.0, fixed 1.6.0; byte inputs/Node branch excluded by source. Evidence: maintainer advisory. [Source](https://github.com/digitalbazaar/forge/security/advisories/GHSA-v3vf-h8hh-9hjq).
+
+## Structured signature binding
+
+Use [structured-signature-binding recipe](detection-playbook.md#structured-signature-binding) (1 record).
+
+- **CVE-2026-160917 — Net::SAML2**. Trace `new_from_xml`, reference ID resolution versus actual verifier-selected signature, nested nodes, encrypted response handling with `key_file` and the selected assertion subject. Affected >=0.86,<0.91, fixed 0.91. Evidence: CPAN Security Group notice; no reproduction. [Source](https://www.openwall.com/lists/oss-security/2026/12/29/2).

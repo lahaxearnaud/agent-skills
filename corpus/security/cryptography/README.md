@@ -1,17 +1,17 @@
 # Cryptographic misuse case corpus
 
-Research snapshot dated 2026-12-20, updated 2026-12-29. The unit of analysis is a published flaw in a confidentiality, integrity, authenticity, password-resistance or unpredictability guarantee, not a primitive name or a score.
+Research snapshot dated 2026-12-20, updated 2026-12-30. The unit of analysis is a published flaw in a confidentiality, integrity, authenticity, password-resistance or unpredictability guarantee, not a primitive name or a score.
 
-**48 distinct public records** were opened and reviewed: 28 GitHub Reviewed advisories, 11 maintainer-published advisories, 8 vendor notices and one firsthand researcher report. All are paraphrased; source status refers to the source actually consulted. No code, exploit, target request, timing measurement or reproduction was executed.
+**49 distinct public records** were opened and reviewed: 28 GitHub Reviewed advisories, 12 maintainer-published advisories, 8 vendor notices and one firsthand researcher report. All are paraphrased; source status refers to the source actually consulted. No code, exploit, target request, timing measurement or reproduction was executed.
 
 | Family | Count | Case notes |
 | --- | ---: | --- |
-| Signatures, authenticated context and key selection | 18 | [Cases](cases/signatures-and-context.md) |
+| Signatures, authenticated context and key selection | 19 | [Cases](cases/signatures-and-context.md) |
 | Encryption, tag integrity and nonce use | 7 | [Cases](cases/encryption-and-nonces.md) |
 | Randomness, entropy and key material | 8 | [Cases](cases/entropy-and-keys.md) |
 | Password hashing and key derivation | 9 | [Cases](cases/passwords-and-kdf.md) |
 | Verification side channels | 6 | [Cases](cases/side-channels.md) |
-| Total | 48 | [Structured records](cases.json) |
+| Total | 49 | [Structured records](cases.json) |
 
 ## Method and coverage
 
@@ -24,3 +24,5 @@ One can derive common review checks from these cases: authenticated bytes must m
 Updated through the [maintenance prompt](../../../maintenance/security/cryptography-static-review/update-prompt.md). Installed skills use their [own documentation](../../../skills/security/cryptography-static-review/SKILL.md) instead of this repository-only corpus; external source URLs are provenance, not runtime requirements.
 
 The 2026-12-29 update adds GHSA-v3vf-h8hh-9hjq, runtime-specific loss of text encoding before signing. See [synthetic scenarios](../../../maintenance/security/daily-review-2026-12-29-scenarios.md). No signature or payload executed.
+
+The 2026-12-30 update adds CVE-2026-160917 (Net::SAML2, CPAN Security Group announcement dated December 28): actual signature coverage versus selected assertion after decryption, with structural and consumer proof requirements. See [synthetic scenarios](../../../maintenance/security/daily-review-2026-12-30-scenarios.md). No signature or payload executed.
