@@ -862,5 +862,23 @@
     "impact": "Maintainer reports a valid signature may authenticate bytes other than the approved message; old non-ASCII browser signatures can fail after corrected encoding.",
     "correction": "Upgrade; explicitly encode validated canonical text into bytes and bind approval and consumption to exact authenticated bytes.",
     "limits": "Node Buffer branch, non-string inputs and digest option excluded for reported mechanism. Not a primitive break or key compromise; application effect conditional. Finder Bhabani Sankar Das."
+  },
+  {
+    "id": "CVE-2026-160917",
+    "alias": "GHSA-757c-wq7j-8whx",
+    "family": "sign",
+    "product": "Net::SAML2 (Perl)",
+    "source_url": "https://www.openwall.com/lists/oss-security/2026/12/29/2",
+    "source_kind": "maintainer advisory",
+    "publication_date": "2026-12-28",
+    "consulted": "2026-12-30",
+    "status": "CPAN Security Group announcement consulted; not reproduced",
+    "affected": ">=0.86,<0.91",
+    "fixed": "0.91",
+    "conditions": "Affected encrypted-response branch requires key_file; actor has an IdP-signed element; relying party trusts the selected assertion identity.",
+    "mechanism": "Element trust selection uses a signature reference to its ID, but verification may succeed on a different signed descendant rather than authenticating the selected element.",
+    "impact": "Security group reports SAML authentication bypass via unauthenticated assertion identity.",
+    "correction": "Upgrade to 0.91; bind actual verified reference/coverage to exact protocol node and consumed claims, including post-decryption structure.",
+    "limits": "Calls without key_file excluded for this specific path. No primitive break or key compromise; application impact depends on relying consumer. Finders musicurgy and Dylan Tirandaz of Thoughtful Lab."
   }
 ]

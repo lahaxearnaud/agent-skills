@@ -25,3 +25,7 @@ Advisories here are pattern exemplars; more historical cases remain in the repos
 ### 2026-12-29 follow-up
 
 - [node-forge GHSA-v3vf-h8hh-9hjq](https://github.com/digitalbazaar/forge/security/advisories/GHSA-v3vf-h8hh-9hjq): resolve actual runtime conversion, including string-to-byte fallback and ignored encoding option, before attributing authenticity to approved text. [Offline details](offline-sources.md#forge-runtime-signature-encoding).
+
+### 2026-12-30 follow-up
+
+- [Net::SAML2 CVE-2026-160917](https://www.openwall.com/lists/oss-security/2026/12/29/2): distinguish a successful signature anywhere inside a document subtree from proof of the precise assertion's authenticated coverage and structural role after decryption. [Offline details](offline-sources.md#net-saml2-structured-signature-binding).

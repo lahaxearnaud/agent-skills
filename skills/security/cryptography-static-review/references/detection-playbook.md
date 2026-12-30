@@ -193,3 +193,31 @@ signature = signExactBytes(bytes, privateKey);
 **Deep trace and decision:** Follow visible/approved structured text to actual bytes at signing and verification, not the encoding label. Inspect branch selection (Node Buffer vs no-Buffer/browser/Flutter Web JS interop, polyfills and bundler), wrappers that ignore encoding, code-unit iteration/narrowing and normalization or lone-surrogate policy. Require a security-relevant non-injective or divergent representation in reachable input domain and actual signature reliance; distinguish integrity ambiguity from compatibility-only rejection or unknown consumer impact. Explicit strict canonical encoding and same authenticated semantics, verified ASCII-only domain or affected string branch unreachable are counterexamples for this mechanism. Do not infer private-key theft or a broken Ed25519 primitive.
 
 See [technical detail](signatures-and-keys.md#runtime-signature-encoding).
+
+### structured-signature-binding
+
+**Structured XML signature: reference, authenticated node and consuming protocol role**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'SAMLResponse|EncryptedAssertion|EncryptedData|XMLSignature|XMLSecurityDSig|SignatureReference|Reference\s+URI|verifyAnySignature|verifySignature|verifyExpectedReference|verifyDocument|new_from_xml|selectAssertion|selectTopLevelAssertion|signedNode|verifiedNode|xmlsec|canonicaliz' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+assertion = selectTopLevelAssertion(decryptSections(response));
+if hasReference(assertion.id) && verifyAnySignatureInSubtree(assertion, trustedKey):
+    return login(assertion.subject);
+```
+
+**Contrast / control to verify:**
+```text
+assertion = selectOnlyExpectedProtocolNode(decryptedResponse);
+verifiedNode = verifyExpectedReferenceAndReturnAuthenticatedNode(assertion, trustedKey);
+require uniqueIDsAndAllowedStructure() && sameNode(verifiedNode, assertion);
+return login(verifiedNode.subject);
+```
+
+**Deep trace and decision:** Identify the protocol's required signed object or allowed signed ancestor and structural position. Trace schema checks, unique ID resolution, signature/reference selection, canonicalization/transforms, actual cryptographic result, decrypt/parse/reselect branches and exact claims consumed. Require proof that a valid verification result can authenticate a different node or coverage than the one the application trusts, with attacker control and a relying effect. A valid signature elsewhere, an ID reference, or encryption alone does not prove authenticity of the selected assertion. A correctly authenticated response covering the exact selected assertion may be valid even without a separate assertion signature. Enforce the binding after transformations; verify library contract rather than assuming every Boolean verifier is unsafe. Missing reference resolution, encryption configuration or consumer is a candidate; report library weakness separately from unknown application login impact.
+
+See [technical detail](signatures-and-keys.md#structured-signature-binding).
