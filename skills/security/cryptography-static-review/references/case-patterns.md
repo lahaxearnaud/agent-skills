@@ -29,3 +29,8 @@ Advisories here are pattern exemplars; more historical cases remain in the repos
 ### 2026-12-30 follow-up
 
 - [Net::SAML2 CVE-2026-160917](https://www.openwall.com/lists/oss-security/2026/12/29/2): distinguish a successful signature anywhere inside a document subtree from proof of the precise assertion's authenticated coverage and structural role after decryption. [Offline details](offline-sources.md#net-saml2-structured-signature-binding).
+
+### 2026-12-31 follow-up
+
+- [Needle CVE-2026-162148](https://github.com/tomas/needle/security/advisories/GHSA-v84f-5gh4-4x6q) and [Mojolicious CVE-2026-160289](https://openwall.com/lists/oss-security/2026/12/30/4): distinct library paths in a shared trust-state mechanism; trace request-local flags into actual reused agent options and later handshakes, including client-authentication scope. [Offline details](offline-sources.md#needle-and-mojolicious-tls-policy-isolation).
+- [CPython CVE-2026-159501](https://mail.python.org/archives/list/security-announce%40python.org/thread/WUBVHC65VBB33ZEPHN5FZKN6Y64POSSZ/): trace pre-upgrade buffered input through the TLS handover to the relying post-upgrade reader; handshake success does not authenticate stale application buffers. [Offline details](offline-sources.md#cpython-tls-upgrade-buffer-provenance).

@@ -1,6 +1,6 @@
 {
-  "consulted": "2026-12-29",
-  "case_count": 53,
+  "consulted": "2026-12-31",
+  "case_count": 54,
   "cases": [
     {
       "id": "CVE-2026-45304",
@@ -1068,6 +1068,26 @@
       "impact_attributed": "Maintainer reports event-loop/page blockage even though certificate validation returns correct result.",
       "control": "Upgrade; bound chain bytes/count, parsed key dimensions, cumulative verification and structured name-comparison work before/during expensive processing; bound shared admission.",
       "limits": "Verify actual provider, trusted input provenance and execution context. No claim of signature bypass or measured CPU."
+    },
+    {
+      "id": "CVE-2026-162461",
+      "ghsa": "GHSA-mccc-mm6f-2449",
+      "title": "Unbounded numeric path index drives dense reconstruction before schema validation",
+      "family": "expansion-and-allocation",
+      "technology": "Pangolin / TypeScript",
+      "source_url": "https://github.com/fosrl/pangolin/security/advisories/GHSA-mccc-mm6f-2449",
+      "source_title": "Pangolin maintainer advisory: Uncapped array index in Newt Docker-label parsing can crash the server",
+      "source_class": "Maintainer security advisory",
+      "published": "2026-12-29",
+      "consulted": "2026-12-31",
+      "evidence": "Maintainer report, CNA range and linked fix diff inspected; no stress or application execution.",
+      "affected": ">=1.10.0,<1.29.0 (CNA; maintainer lists <1.29.0)",
+      "fixed": "1.29.0",
+      "actor_input": "Authenticated Newt site sender; numeric Docker label path segment.",
+      "mechanism": "Dot notation reconstruction pads arrays to caller-controlled index before blueprint validation; per-entry size is not proportional to resulting capacity/work.",
+      "impact_attributed": "Maintainer reports single event-loop blockage and heap exhaustion affecting shared service.",
+      "control": "Upgrade; validate index and segment grammar before building, cap cumulative allocated slots and work/depth across entries; verify actual shared resource.",
+      "limits": "Dense padding distinct from sparse storage and later range traversal; not prototype pollution. Fix https://github.com/fosrl/pangolin/commit/c23b6ff20ba64decbe7d405d3ccafba54791eaad; reporter ScreaMy7. Product limit not universal; no measured workload."
     }
   ]
 }

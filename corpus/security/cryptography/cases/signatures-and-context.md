@@ -191,3 +191,33 @@
 - Reported consequence: SAML authentication bypass.
 - Correction/review lesson: verify the exact expected structural node or allowed authenticated ancestor and consume only authenticated data after decryption/selection.
 - Evidence limits: Calls without `key_file` are excluded for this path; the notice was read but linked patch/changelog not independently inspected; no payload or reproduction.
+
+## CVE-2026-162148 — Needle (Node.js HTTPS transport)
+
+- Source: [maintainer notice, CNA and fix diff](https://github.com/tomas/needle/security/advisories/GHSA-v84f-5gh4-4x6q), published 2026-12-28, consulted 2026-12-31.
+- Versions: >=3.1.0,<3.5.3; >=4.0.0,<4.0.1. Fixed: 3.5.3; 4.0.1.
+- Conditions: Same caller-supplied agent used for requests with different destination or trust/client authentication requirements; one request sets TLS options, later request uses inherited state.
+- Mechanism: Request-local TLS settings written into caller agent options persist into subsequent requests.
+- Reported consequence: Maintainer reports unintended disabled verification or client certificate use on later connections; CNA describes conditional on-path interception.
+- Correction / review lesson: Upgrade; keep request options separate from shared agent and effective connections; verify custom-agent precedence and segregate by trust/identity policy.
+- Evidence limits: No affected 2.x range inferred from no-patch statement; no private key export claim. Fix https://github.com/tomas/needle/commit/0c06ef374dd2a75d0a2f82e8a8201b5e14859698. Credits in advisory.
+
+## CVE-2026-160289 — Mojolicious / Mojo::UserAgent (Perl)
+
+- Source: [CPAN Security Group notice and linked fix diff](https://openwall.com/lists/oss-security/2026/12/30/4), published 2026-12-30, consulted 2026-12-31.
+- Versions: >=9.31,<9.56. Fixed: 9.56.
+- Conditions: User agent reused across an insecure request and a later request intended to verify the peer; later connection consumes stored options.
+- Mechanism: Stored TLS options hash aliased rather than copied, retaining disabled verification setting even after insecure flag cleared.
+- Reported consequence: Security group reports subsequent connections accept untrusted certificates; application data impact conditional.
+- Correction / review lesson: Upgrade; copy options before per-call overrides and segregate connections by required policy.
+- Evidence limits: Separate implementation from Needle, same transferable mutable state mechanism. Fix https://github.com/mojolicious/mojo/commit/3ccf436d2ac46b989e414ea388e5e9a0eefe0a71. Not an assertion of all TLS reuse defects.
+
+## CVE-2026-159501 — CPython asyncio client-side streams
+
+- Source: [Python security announcement, CNA version metadata and upstream main fix](https://mail.python.org/archives/list/security-announce%40python.org/thread/WUBVHC65VBB33ZEPHN5FZKN6Y64POSSZ/), published 2026-12-28, consulted 2026-12-31.
+- Versions: CNA: <3.14.12; >=3.15.0,<3.15.4; >=3.16.0a1,<3.16.0a4; API-present client upgrade required. Fixed: CNA range endpoints 3.14.12, 3.15.4, 3.16.0a4; older branch release versions not independently established.
+- Conditions: Client upgrades same connection from plaintext to TLS; unread plaintext can be influenced by on-path actor; post-upgrade reader trusts returned data.
+- Mechanism: Pre-upgrade buffered input survives transition as application plaintext consumed after handshake.
+- Reported consequence: Python security team reports data can be treated as from authenticated server when it was not authenticated.
+- Correction / review lesson: Upgrade; enforce authenticated-byte provenance across upgrade; hand over pending data to authenticated protocol correctly or reject unexpected plaintext before trusted consumption.
+- Evidence limits: Only client-side asyncio streams path described; do not generalize to server/all STARTTLS. Main fix https://github.com/python/cpython/commit/6be1383b865500c0bb854b20cffa2848e3d806db; backports noted in PR 164496. Application effect depends on consuming protocol.

@@ -277,3 +277,30 @@ verifyCertificateChain(certificateChain);
 **Deep trace and decision:** Trace peer/record-supplied chains into parsing, issuer lookup and per-certificate signature checks before trust anchor resolution. Bound bytes, count, candidate issuer paths (where relevant), parsed key parameters and aggregate verification cost, not solely modulus size or per-signature bounds. Inspect name-constraint matching counts and nested attribute lengths as separate work; bound concurrency and synchronous shared-runtime occupancy. Correct rejection after expensive validation is not a resource guard. Trusted fixed chains, effective pre-checks and aggregate budgets can block mechanism; unknown library/provider or workload reachability is incomplete.
 
 See [technical detail](processing-and-complexity.md#certificate-chain-verification-work).
+
+### numeric-path-expansion
+
+**Numeric path segments driving dense allocation or sparse-range work before validation**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'setNestedProperty|parseDotNotation|parsePath|arrayIndex|MAX_ARRAY_INDEX|maxIndex|new Array\(|\.length\s*=|while\s*\([^)]*\.length\s*<=|\.fill\(|\[\s*index\s*\]\s*=|List\.filled|array_fill' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// untrusted labels parsed into a tree before schema validation
+for (const [path, value] of entries) setNestedProperty(tree, parsePath(path), value);
+while (array.length <= index) array.push(null);
+validateBlueprint(tree);
+```
+
+**Contrast / control to verify:**
+```text
+const segments = validateAndBoundEverySegment(path, schema, sharedBudget);
+setNestedPropertyBounded(tree, segments, value, sharedBudget);
+```
+
+**Deep trace and decision:** Trace numeric keys/indices/declared positions from small encoded input through parsing, integer conversion (sign, representability, overflow), normalization, type selection, array padding/assignment and subsequent traversal/serialization. Establish whether allocation or iteration follows numeric span versus actual populated entries. Dense padding can immediately consume CPU/memory, sparse assignment alone may not; inspect later materializers and range loops before claiming an effect. Schema validation after constructing the tree and caps on request bytes or entry count do not bound an index-driven loop. Check per-segment bounds, depth, cumulative allocated slots and work across entries/requests, and actual shared resource. Apply checks before materialization, reject invalid segments rather than silently accepting expensive reconstruction. A bounded builder or sparse map with consumers that enumerate only actual entries and independent aggregate limits is a counterexample. Unknown parser/consumer/limits are candidates; not automatically prototype pollution or server-wide failure.
+
+See [technical detail](processing-and-complexity.md#numeric-path-expansion).
