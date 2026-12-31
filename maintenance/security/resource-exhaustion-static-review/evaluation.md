@@ -70,3 +70,7 @@ See the [shared daily review scenario check](../daily-review-2026-12-27-evaluati
 ## 2026-12-29 follow-up
 
 See the [shared daily review evaluation](../daily-review-2026-12-29-evaluation.md) for frozen cases, baseline/guided outputs and checks. Both agents matched all 15 expected verdicts across three skills; no measured classification improvement. The historical evaluation above is unchanged.
+
+## 2026-12-31 follow-up
+
+See the [shared daily review evaluation](../daily-review-2026-12-31-evaluation.md) for frozen cases, baseline/guided outputs and checks. Both agents matched all 9 expected verdicts across the two skills; no measured classification improvement. The historical evaluation above is unchanged.

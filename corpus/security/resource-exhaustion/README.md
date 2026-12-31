@@ -1,16 +1,16 @@
 # Application resource exhaustion corpus
 
-Research snapshot: 2026-12-20, updated 2026-12-29. **53 distinct source-consulted public vulnerability reports**. Scope: application-level CPU, memory, disk, connection, worker, query, queue, shared-state and service-cost abuse. Priority PHP/Symfony, Node/JS/Vue, Flutter native/Web where evidence exists. Research by family via public maintainer notices, GitHub Reviewed advisory pages and vendor notices; read version, description, impact and correction (not titles alone). No target requests, code execution, stress tests, copied payloads or local exploit reproduction.
+Research snapshot: 2026-12-20, updated 2026-12-31. **54 distinct source-consulted public vulnerability reports**. Scope: application-level CPU, memory, disk, connection, worker, query, queue, shared-state and service-cost abuse. Priority PHP/Symfony, Node/JS/Vue, Flutter native/Web where evidence exists. Research by family via public maintainer notices, GitHub Reviewed advisory pages and vendor notices; read version, description, impact and correction (not titles alone). No target requests, code execution, stress tests, copied payloads or local exploit reproduction.
 
 | Family | Cases | Notes |
 |---|---:|---|
-| expansion and allocation | 13 | [Case notes](cases/expansion-and-allocation.md) |
+| expansion and allocation | 14 | [Case notes](cases/expansion-and-allocation.md) |
 | complexity and progress | 19 | [Case notes](cases/complexity-and-progress.md) |
 | query and batch | 8 | [Case notes](cases/query-and-batch.md) |
 | shared resources and lifecycle | 10 | [Case notes](cases/shared-resources-and-lifecycle.md) |
 | quotas and paid effects | 3 | [Case notes](cases/quotas-and-paid-effects.md) |
 
-**Evidence classes:** 34 GitHub Reviewed advisory; 15 Maintainer security advisory; 4 Vendor security notice. See [structured index](cases.json) for exact source URLs, dates, affected/fixed ranges, actor/controlled dimension, flow/sink, mechanism, attributed impact, controls and limits. Source date is the advisory publication date where shown, not necessarily CVE assignment. Fix versions are per inspected advisory, not a current upgrade floor across all defects. Use newest supported patched line in a reviewed application; verify local dependency/API/configuration and actual path.
+**Evidence classes:** 34 GitHub Reviewed advisory; 16 Maintainer security advisory; 4 Vendor security notice. See [structured index](cases.json) for exact source URLs, dates, affected/fixed ranges, actor/controlled dimension, flow/sink, mechanism, attributed impact, controls and limits. Source date is the advisory publication date where shown, not necessarily CVE assignment. Fix versions are per inspected advisory, not a current upgrade floor across all defects. Use newest supported patched line in a reviewed application; verify local dependency/API/configuration and actual path.
 
 ## Synthesis (reviewer inference)
 
@@ -29,3 +29,5 @@ Direct public evidence for Dart/Flutter-specific application DoS, Symfony Messen
 The December 27 follow-up adds CVE-2026-160091 (DailyTxT), published December 26 with a December 15 maintainer notice and a consulted patch. The resource cost comes from untrusted verifier metadata, not compressed file size; checking an incorrect password only after derivation is too late. One advisory and its CVE/GHSA aliases count once. See [case note](cases/expansion-and-allocation.md#cve-2026-160091--imported-verifier-parameters-control-kdf-cost) and [synthetic scenarios](../../../maintenance/security/daily-review-2026-12-27-scenarios.md).
 
 The 2026-12-29 update adds CVE-2026-137904 (peer-attributable local reset accounting) and GHSA-6jp5-wpxx-g65c (cumulative untrusted certificate verification and name-constraint work). See [synthetic scenarios](../../../maintenance/security/daily-review-2026-12-29-scenarios.md). No workload reproduced.
+
+The 2026-12-31 update adds CVE-2026-162461 (Pangolin): compact numeric path metadata drives dense array padding before blueprint validation; distinct from later sparse-range traversal already in the corpus. Maintainer and CNA descriptions and linked fix diff were read; no workload reproduced. See [synthetic scenarios](../../../maintenance/security/daily-review-2026-12-31-scenarios.md).

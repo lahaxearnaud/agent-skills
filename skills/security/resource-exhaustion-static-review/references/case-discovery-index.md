@@ -2,7 +2,7 @@
 
 Read [detection playbook](detection-playbook.md) first. This index selects a primary mechanism search recipe for each retained case record and carries the case-specific cue from the existing repository corpus or bundled case notes. Use the recipe's regex and then search the named operation, field, helper, API or configuration in the reviewed code (and analogous project-specific names); resolve symbols/callers and inspect the deeper proof criteria and counterexample. Where a cue names no exact API, search the mechanism in the recipe rather than assuming a product-specific symbol exists.
 
-These are **historical or source-described records**, not 53 independent flaws, verified exploits or new research. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's existing notes, which may be excerpt-level or incomplete. Versions are historical as recorded; the December 29 additions cite newly consulted sources. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
+These are **historical or source-described records**, not 54 independent flaws, verified exploits or new research. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's existing notes, which may be excerpt-level or incomplete. Versions are historical as recorded; the December 29 and 31 additions cite newly consulted sources. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
 
 ## Decompression, parsing and allocation
 
@@ -101,3 +101,9 @@ Use [peer-induced-reset-accounting recipe](detection-playbook.md#peer-induced-re
 Use [certificate-chain-work recipe](detection-playbook.md#certificate-chain-work) (1 record).
 
 - **GHSA-6jp5-wpxx-g65c — node-forge**. Follow untrusted chain through pre-trust signature checks, aggregate key work and directory attribute comparisons. Affected <1.5.0, fixed 1.5.0. Evidence: maintainer advisory; no reproduction. [Source](https://github.com/digitalbazaar/forge/security/advisories/GHSA-6jp5-wpxx-g65c).
+
+## Numeric path expansion
+
+Use [numeric-path-expansion recipe](detection-playbook.md#numeric-path-expansion) (1 record).
+
+- **CVE-2026-162461 / GHSA-mccc-mm6f-2449 — Pangolin**. Trace Newt label inputs, dot/bracket path parser, `setNestedProperty`, index-driven dense array padding and post-build schema validation. CNA affected >=1.10.0,<1.29.0, fixed 1.29.0. Evidence: maintainer, CNA and fix diff; no reproduction. [Source](https://github.com/fosrl/pangolin/security/advisories/GHSA-mccc-mm6f-2449).

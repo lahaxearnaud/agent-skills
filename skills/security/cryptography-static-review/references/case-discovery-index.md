@@ -2,7 +2,7 @@
 
 Read [detection playbook](detection-playbook.md) first. This index selects a primary mechanism search recipe for each retained case record and carries the case-specific cue from the existing repository corpus or bundled case notes. Use the recipe's regex and then search the named operation, field, helper, API or configuration in the reviewed code (and analogous project-specific names); resolve symbols/callers and inspect the deeper proof criteria and counterexample. Where a cue names no exact API, search the mechanism in the recipe rather than assuming a product-specific symbol exists.
 
-These are **historical or source-described records**, not 49 independent flaws, verified exploits or new research. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's existing notes, which may be excerpt-level or incomplete. Versions are historical as recorded; the December 29 and 30 additions cite newly consulted maintainer/security-group notices. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
+These are **historical or source-described records**, not 52 independent flaws, verified exploits or new research. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's existing notes, which may be excerpt-level or incomplete. Versions are historical as recorded; the December 29, 30 and 31 additions cite newly consulted maintainer/security-group notices. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
 
 ## Unauthenticated encryption / envelope integrity
 
@@ -92,3 +92,16 @@ Use [runtime-signature-encoding recipe](detection-playbook.md#runtime-signature-
 Use [structured-signature-binding recipe](detection-playbook.md#structured-signature-binding) (1 record).
 
 - **CVE-2026-160917 — Net::SAML2**. Trace `new_from_xml`, reference ID resolution versus actual verifier-selected signature, nested nodes, encrypted response handling with `key_file` and the selected assertion subject. Affected >=0.86,<0.91, fixed 0.91. Evidence: CPAN Security Group notice; no reproduction. [Source](https://www.openwall.com/lists/oss-security/2026/12/29/2).
+
+## TLS policy isolation
+
+Use [tls-policy-isolation recipe](detection-playbook.md#tls-policy-isolation) (2 records).
+
+- **CVE-2026-162148 / GHSA-v84f-5gh4-4x6q — Needle**. Trace request TLS options, `Needle.prototype.setup`, supplied `agent.options`, cross-request destination and client credential/verification policy. Affected >=3.1.0,<3.5.3; >=4.0.0,<4.0.1. Fixed 3.5.3/4.0.1. Evidence: maintainer advisory, CNA and fix diff. [Source](https://github.com/tomas/needle/security/advisories/GHSA-v84f-5gh4-4x6q).
+- **CVE-2026-160289 — Mojo::UserAgent**. Trace `insecure`, aliased `tls_options`, persisted `SSL_verify_mode`, later connection and consumer requiring verification. Affected >=9.31,<9.56; fixed 9.56. Evidence: CPAN Security Group and fix diff. [Source](https://openwall.com/lists/oss-security/2026/12/30/4).
+
+## TLS upgrade buffer provenance
+
+Use [tls-upgrade-buffer-provenance recipe](detection-playbook.md#tls-upgrade-buffer-provenance) (1 record).
+
+- **CVE-2026-159501 — CPython asyncio**. Trace client `StreamWriter.start_tls`, unread `StreamReader` data, transport handover to TLS protocol and post-handshake consumer. CNA range details in local notes; API reachability required; fix/backports identified. Evidence: Python security announcement and main fix diff. [Source](https://mail.python.org/archives/list/security-announce%40python.org/thread/WUBVHC65VBB33ZEPHN5FZKN6Y64POSSZ/).

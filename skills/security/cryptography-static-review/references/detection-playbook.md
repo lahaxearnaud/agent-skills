@@ -221,3 +221,60 @@ return login(verifiedNode.subject);
 **Deep trace and decision:** Identify the protocol's required signed object or allowed signed ancestor and structural position. Trace schema checks, unique ID resolution, signature/reference selection, canonicalization/transforms, actual cryptographic result, decrypt/parse/reselect branches and exact claims consumed. Require proof that a valid verification result can authenticate a different node or coverage than the one the application trusts, with attacker control and a relying effect. A valid signature elsewhere, an ID reference, or encryption alone does not prove authenticity of the selected assertion. A correctly authenticated response covering the exact selected assertion may be valid even without a separate assertion signature. Enforce the binding after transformations; verify library contract rather than assuming every Boolean verifier is unsafe. Missing reference resolution, encryption configuration or consumer is a candidate; report library weakness separately from unknown application login impact.
 
 See [technical detail](signatures-and-keys.md#structured-signature-binding).
+
+### tls-policy-isolation
+
+**TLS trust and client credential isolation across reused transport objects**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'rejectUnauthorized|checkServerIdentity|SSL_verify_mode|tls_options|verify_peer|verify_host|CURLOPT_SSL_VERIFY|badCertificateCallback|https\.Agent|sslContext|SSLContext|createSecureContext|agent\.options|verifyPeer|insecure\s*[:=(]|verify\s*=\s*False' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+sharedAgent.options.verifyPeer = diagnosticOptions.verifyPeer;
+connect(diagnosticHost, sharedAgent);
+// later account request requires authenticated TLS; same object retains option
+connect(accountHost, sharedAgent);
+```
+
+**Contrast / control to verify:**
+```text
+diagnosticAgent = isolatedAgent(diagnosticPolicy);
+accountAgent = isolatedAgent(requiredAccountTrustPolicy);
+connect(accountHost, accountAgent);
+```
+
+**Deep trace and decision:** Locate request-scoped TLS options, mutable client/default objects, transport and pool/session construction, then trace at least two calls with different expected policy or target. Resolve actual aliases/copies, option precedence and which attributes are used at handshake, hostname checking, reuse/resumption and credential selection. Identify persistence across later requests, stale state when a flag is reset, and concurrency if shared objects can be mutated together. A secure-looking later flag or an HTTPS URL does not establish effective trust. Require an effective weaker verification policy or unintended client-auth credential, a reachable request requiring stronger guarantees, and distinguish faulty library contract from conditional interception/exposure. Isolated objects and connections scoped to trust policy and destination, with explicit fail-closed verification and no shared mutable options, can close this path. An intentional isolated test exception or private trust anchor alone is not a finding; client authentication does not imply export of a private key.
+
+See [technical detail](signatures-and-keys.md#tls-policy-isolation).
+
+### tls-upgrade-buffer-provenance
+
+**Protocol upgrade: pre-authentication buffers versus verified TLS records**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'start_tls|startTLS|STARTTLS|upgradeToTLS|upgradeToTls|StreamReader|StreamWriter|bufferedReader|setTransport|switchTransport|upgradeWithBoundaryGuard|tls\.connect|SSLProtocol' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+reader = bufferedReader(plainTransport);
+readUpgradeResponse(reader); // unread plaintext may remain
+await writer.start_tls(trustedContext);
+reader.setTransport(writer.transport); // retains prior data
+consumeAuthenticatedRecord(reader.readRecord());
+```
+
+**Contrast / control to verify:**
+```text
+readUpgradeResponse(reader);
+await upgradeWithBoundaryGuard(reader, writer, trustedContext); // reject residual plaintext and enforce transition
+consumeAuthenticatedRecord(reader.readRecord());
+```
+
+**Deep trace and decision:** Map actual bytes accepted before and after the security transition. Inspect buffered writers/readers, parser read-ahead, protocol callbacks, paused/restarted reading, outstanding reads, transport replacement and error paths. A valid TLS handshake authenticates new protected records, not arbitrary bytes already in application buffers. Verify exact API/version semantics for client/server paths and what happens to residual input, including bytes arriving during the transition. A guard must prevent pre-upgrade data from reaching a post-upgrade trusted consumer; reject ambiguous pending plaintext and abort on failed handshake, or use protocol-correct handover into the authenticated record layer. Require actor influence over pre-authentication bytes, retained unauthenticated data and a relying consumer; separate library integrity failure and actual application effects. A connection established entirely over TLS or a correctly isolated verified-data stream is a counterexample. Do not equate every STARTTLS protocol with a vulnerability or assume that simply clearing a buffer is race-safe.
+
+See [technical detail](signatures-and-keys.md#tls-upgrade-buffer-provenance).
