@@ -2,7 +2,7 @@
 
 Read [detection playbook](detection-playbook.md) first. This index selects a primary mechanism search recipe for each retained case record and carries the case-specific cue from the existing repository corpus or bundled case notes. Use the recipe's regex and then search the named operation, field, helper, API or configuration in the reviewed code (and analogous project-specific names); resolve symbols/callers and inspect the deeper proof criteria and counterexample. Where a cue names no exact API, search the mechanism in the recipe rather than assuming a product-specific symbol exists.
 
-These are **historical or source-described records**, not 55 independent flaws or verified exploits. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's existing notes, which may be excerpt-level or incomplete. Versions are as recorded; the December follow-ups carry source consultation dates and applicability limits. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
+These are **historical or source-described records**, not 57 independent flaws or verified exploits. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's existing notes, which may be excerpt-level or incomplete. Versions are as recorded; the December and January follow-ups carry source consultation dates and applicability limits. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
 
 ## Logs, traces and exception serialization
 
@@ -99,3 +99,15 @@ Use [mobile recipe](detection-playbook.md#mobile) (2 records).
 
 - **SDE-045 — Wire iOS**. Invalid URL passed to OS canOpenURL causes system log to contain text. Conditions: Physical access to unlocked device per advisory; exported app logs unaffected. Affected as recorded: 3.111.1–before 3.124.1 (description). Fixed as recorded: 3.124.1. Limits: Source advisory only; no independent reproduction or target observation. Deployment and credential validity must be established separately. Evidence: maintainer advisory. [Source](https://github.com/wireapp/wire-ios/security/advisories/GHSA-pj5p-96xx-hc7m).
 - **SDE-046 — react-native-mmkv**. Android native JS bridge logs supplied encryption key. Conditions: Android encryption and ADB access; not iOS. Affected as recorded: <2.11.0. Fixed as recorded: 2.11.0. Limits: Source advisory only; no independent reproduction or target observation. Deployment and credential validity must be established separately. Evidence: maintainer advisory. [Source](https://github.com/margelo/react-native-mmkv/security/advisories/GHSA-4jh3-6jhv-2mgp).
+
+## Persisted credential recipient binding
+
+Use [persisted-credential-recipient-binding recipe](detection-playbook.md#persisted-credential-recipient-binding) (1 record).
+
+- **SDE-056 — ARTEX (CVE-2026-162830)**. Compare legacy `setLLM`, profile preparation, `SaveProfile` omitted-key retention and the active profile's next outbound request. Affected <=0.7.2, fixed 0.7.3; v0.7.2 consumer is normal chat/task, not the then-main test behavior. [Source](https://github.com/BaaRai/ARTEX/security/advisories/GHSA-vcmh-866g-f4x2); maintainer advisory and patch consulted 2027-01-01.
+
+## Redaction representation
+
+Use [redaction-representation recipe](detection-playbook.md#redaction-representation) (1 record).
+
+- **SDE-057 — ARTEX (CVE-2026-162821)**. Trace approval args containing serialized JSON, SafeText escaping assumptions, share-text mode and final external chat excerpt. Maintainer <=0.7.2, CNA >=0.7.1,<0.7.3, fixed 0.7.3. [Source](https://github.com/BaaRai/ARTEX/security/advisories/GHSA-hx8x-gv73-7wxh); maintainer advisory and patch consulted 2027-01-01.

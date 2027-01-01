@@ -258,3 +258,65 @@ debugPrint('session established');
 **Deep trace and decision:** Trace native log, share/clipboard, crash SDK and WebView recipients; determine runtime build and permissions. Review persisted copies through mobile-storage skill; here establish actual outbound/display recipient and classification. A developer-only fixture need not ship.
 
 See [technical detail](frameworks.md).
+
+### persisted-credential-recipient-binding
+
+**Retained credential across provider, endpoint or proxy edits**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'SaveProfile|setLLM|api.?key|base.?url|provider.?type|proxy.?url|keep.?existing|retain.?secret|mergeProfile|updateProfile' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// edit operator cannot read existing key; destination is editable
+profile.baseURL = update.baseURL;
+if (update.apiKey != null) profile.apiKey = update.apiKey;
+SaveProfile(profile);
+...
+send(profile.baseURL, credential: profile.apiKey);
+```
+
+**Contrast / control to verify:**
+```text
+transaction:
+  old = loadCurrentProfile();
+  next = resolveEffectiveRoute(old, update);
+  if (!sameApprovedCredentialScope(old, next)):
+      next.credential = explicitReplacementOrClear(update);
+  save(next);
+...
+sendOnlyWithCredentialBoundToEffectiveRecipient(next);
+```
+
+**Deep trace and decision:** Trace settings permissions independently from credential visibility; compare old and new effective provider, endpoint, proxy, authentication scheme and allowed credential recipient. Follow all legacy and current edit APIs into merge/upsert/patch semantics for omitted, null, empty, reused and explicit-clear keys, then activation and real request construction (test, jobs and normal traffic). An independently authorized replacement key or unchanged approved scope, or atomic invalidation plus final recipient enforcement, closes the examined path. Model/display-only edits need not clear credentials if the effective scope is unchanged. Require stored sensitive material, actor-controlled change outside its approved destination, retention, actual delivery and unintended recipient. A settings endpoint or key hint alone is not leakage.
+
+See [technical detail](transport-and-cache.md#persisted-credential-recipient-binding).
+
+### redaction-representation
+
+**Redaction across nested serialization and outbound notifications**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'maskSecrets|SafeText|redact|approvalMessage|share.?text|json\.Marshal|JSON\.stringify|escapeHTML|sendNotification' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// args contains nested serialized data; recipient may see only safe summary
+rendered = JSON.stringify(args);
+rendered = maskSecrets(rendered); // recognizes ordinary keys/literal values only
+sendNotification(rendered);
+```
+
+**Contrast / control to verify:**
+```text
+summary = safeApprovalDTO(validatedToolId, fixedStatus);
+sendNotification(JSON.stringify(summary));
+```
+
+**Deep trace and decision:** Trace confidential fields and known values through nested serialized strings, stringify/marshal options, quoting/escaping, formatters and interpolation into the exact delivered excerpt. Verify matchers' input representation and whether every occurrence is removed; follow copy, truncation, fallback and additional rendering paths to configured chat/notification receivers. A mask on one representation does not prove redaction in another. Prefer typed safe-field projection, or bounded structured parsing and redaction before final rendering with fail-closed omission of ambiguous arbitrary text. Do not construct real secret examples, assume sharing enabled, or report a proven sanitized excerpt. Unknown representation, mask implementation, sharing mode or audience stays incomplete.
+
+See [technical detail](serialization-and-artifacts.md#redaction-representation).

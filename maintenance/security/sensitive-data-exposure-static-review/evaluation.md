@@ -58,3 +58,7 @@ Both identify all 12 established paths, reject all 12 negative paths and preserv
 ## December 2026 follow-up
 
 [Static follow-up scenarios](../2026-12-21-shell-and-redirect-review-scenarios.md) cover five credential reconstruction and representation cases. The follow-up compares two independent agents; both match all nine combined classifications, with no measured improvement. It does not alter the original 32-case comparative results.
+
+## 2027-01-01 follow-up
+
+See the [shared daily review evaluation](../daily-review-2027-01-01-evaluation.md) for frozen cases, baseline/guided outputs and checks. Both agents matched all 9 expected verdicts across the two skills; no measured classification improvement. The historical evaluation above is unchanged.

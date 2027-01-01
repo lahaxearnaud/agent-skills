@@ -2,9 +2,9 @@
 
 Read [detection playbook](detection-playbook.md) first. This index selects a primary mechanism search recipe for each retained case record and carries the case-specific cue from the existing repository corpus or bundled case notes. Use the recipe's regex and then search the named operation, field, helper, API or configuration in the reviewed code (and analogous project-specific names); resolve symbols/callers and inspect the deeper proof criteria and counterexample. Where a cue names no exact API, search the mechanism in the recipe rather than assuming a product-specific symbol exists.
 
-These are **historical or source-described records**, not 87 independent flaws or verified exploits. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's retained notes, which may be excerpt-level or incomplete. Versions are as recorded; the December 24, 25, 27, 28, 29 and 30 additions have explicitly attributed newly consulted sources. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
+These are **historical or source-described records**, not 89 independent flaws or verified exploits. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's retained notes, which may be excerpt-level or incomplete. Versions are as recorded; the December 24, 25, 27, 28, 29 and 30 additions and January 1 follow-up have explicitly attributed newly consulted sources. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
 
-The initial 15 discovery entries include both verified and unverified records; the 72 source-checked records (including later paraphrased additions) are mapped independently. Incomplete/duplicate entries are leads only, irrespective of matching keywords. The additional provisional leads file is not promoted.
+The initial 15 discovery entries include both verified and unverified records; the 74 source-checked records (including later paraphrased additions) are mapped independently. Incomplete/duplicate entries are leads only, irrespective of matching keywords. The additional provisional leads file is not promoted.
 
 ## Entry points and alternate methods
 
@@ -177,3 +177,10 @@ Use [credential-exchange-authority recipe](detection-playbook.md#credential-exch
 Use [delegated-tool-authority recipe](detection-playbook.md#delegated-tool-authority) (1 record).
 
 - **CVE-2026-161362 / GHSA-78x2-mgm6-3qgc — Langroid**. Trace `TaskTool._set_up_task`, request-selected registry entries, per-tool use/handle flags, origin and actual child dispatch. Affected 0.65.7–0.70.5, fixed 0.70.6. Requires user-accessible delegation and registered restricted tool; handler effect depends on application. Evidence: maintainer advisory and later CNA record. [Source](https://github.com/langroid/langroid/security/advisories/GHSA-78x2-mgm6-3qgc).
+
+## Shared integration callback authority
+
+Use [shared-integration-callback-authority recipe](detection-playbook.md#shared-integration-callback-authority) (2 records).
+
+- **CVE-2026-163473 / GHSA-jm56-phmm-663q — Stormkit**. Trace signed state from login issuance into GitHub manifest callback and instance integration persistence; verify action and initiating administrator authority. Affected <2026.09.29.1, fixed 2026.09.29.1. Maintainer notice consulted; linked patch not independently retrieved. [Source](https://github.com/stormkit-io/stormkit-io/security/advisories/GHSA-jm56-phmm-663q).
+- **CVE-2026-162874 / GHSA-w92m-289h-vxph — TimeTracker**. Trace `connect_integration` absent/existing branch, shared QuickBooks callback and later sync. Maintainer affected 5.8.3–5.25.2, fixed >=5.26.0; CNA <5.26.0. Maintainer notice and correction consulted. [Source](https://github.com/DRYTRIX/TimeTracker/security/advisories/GHSA-w92m-289h-vxph).

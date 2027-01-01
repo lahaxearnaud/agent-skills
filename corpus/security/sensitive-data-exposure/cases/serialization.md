@@ -1,6 +1,6 @@
-# serialization (3 cases)
+# serialization (4 cases)
 
-Consulted 2026-12-20. Original summaries of public advisories; no reproduction. Versions are source-reported ranges, not independently tested. See [index](../README.md).
+Initially consulted 2026-12-20; January follow-up carries its own consultation date. Original summaries of public advisories; no reproduction. Versions are source-reported ranges, not independently tested. See [index](../README.md).
 
 ## SDE-014 — File Browser
 
@@ -34,3 +34,14 @@ Consulted 2026-12-20. Original summaries of public advisories; no reproduction. 
 - Reported impact: Unneeded credential and path disclosure.
 - Correction: Use explicit DTO allowlists.
 - Limit: Source advisory only; no independent reproduction or target observation. Deployment and credential validity must be established separately.
+
+## SDE-057 — ARTEX chat bridge approval excerpts
+
+- Source: [CVE-2026-162821](https://github.com/BaaRai/ARTEX/security/advisories/GHSA-hx8x-gv73-7wxh), published Dec 30, 2026; maintainer advisory, consulted 2027-01-01. [Correction](https://github.com/BaaRai/ARTEX/commit/cd420f6f73d5f4529c4e904b41bada23dbc91b2f) consulted.
+- Affected: Maintainer <=0.7.2; CNA >=0.7.1,<0.7.3. Fixed: 0.7.3.
+- Sensitive material: Secret values in tool arguments.
+- Flow and control defect: Render arguments with nested serialized JSON; SafeText matchers miss escaped representations; send excerpt to chat recipient.
+- Actors/conditions: Share text enabled; sensitive value in nested serialized form; matcher mismatch; configured unintended chat recipient.
+- Reported impact: Sensitive value exposed in approval excerpt; further effects depend on data and audience.
+- Correction: Prefer allowlisted safe excerpts or structured format-aware redaction before serialization; verify emitted representation. Linked patch extends escaped representation matching.
+- Limit: Does not establish every format affected or universal parsing in patch; configured receiver and remaining sensitivity must be proven. No secret or execution.
