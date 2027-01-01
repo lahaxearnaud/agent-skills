@@ -1,6 +1,6 @@
-# transport (16 cases)
+# transport (17 cases)
 
-Initial records consulted 2026-12-20; the December follow-ups include their own dates. Original summaries of public advisories; no reproduction. Versions are source-reported ranges, not independently tested. See [index](../README.md).
+Initial records consulted 2026-12-20; later follow-ups include their own dates. Original summaries of public advisories; no reproduction. Versions are source-reported ranges, not independently tested. See [index](../README.md).
 
 ## SDE-017 — canto-saas-api PHP
 
@@ -177,3 +177,14 @@ Initial records consulted 2026-12-20; the December follow-ups include their own 
 - Reported impact: User/password representation delivered to redirected server; exact further access depends on credential scope.
 - Correction: Upgrade; use origin-scoped authentication rather than userinfo; constrain output headers across adapter and redirect boundary.
 - Limit: Advisory affected range includes 8.x while description says the HttpCache-backed implementation changed from 8.0; preserve that inconsistency rather than infer the described path there. No independent reproduction.
+
+## SDE-056 — ARTEX legacy LLM settings
+
+- Source: [CVE-2026-162830](https://github.com/BaaRai/ARTEX/security/advisories/GHSA-vcmh-866g-f4x2), published Dec 30, 2026; maintainer advisory, consulted 2027-01-01. [Correction](https://github.com/BaaRai/ARTEX/commit/b9eff992c37f768f28336bd7851a4d42a8ac21a5) consulted.
+- Affected: <=0.7.2. Fixed: 0.7.3.
+- Sensitive material: Stored provider API credential.
+- Flow and control defect: Legacy setLLM format-dependent guard permits route change; profile merge retains omitted key; active profile sends key to new effective endpoint.
+- Actors/conditions: Authenticated operator allowed configuration but not reading stored key; existing credential; change to unapproved destination; actual active profile consumer.
+- Reported impact: Credential delivered to unintended provider endpoint; prompt disclosure and further access depend on actual requests/key scope.
+- Correction: Enforce credential recipient scope on persistent route changes and use; clear or require explicit replacement when incompatible.
+- Limit: v0.7.2 normal chat/task path, test endpoint behavior described on then-main only. Reporter 0xluk3. No reproduction.

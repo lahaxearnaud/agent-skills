@@ -477,3 +477,36 @@ child.dispatchWithAuthorization(verifiedOrigin, childPolicy, arguments);
 **Deep trace and decision:** Start from user-visible chat/API/task entry points, origin attribution, task argument schema and task factory; trace caller choice into registry resolution, tool advertising/use flags versus handler permission, inherited policies, child dispatch and nested delegation. Determine whether a trusted workflow may intentionally delegate a distinct grant and who can initiate it; model instructions or model-selected names are not independently authenticated authority. Require a restricted actor reaching an actual prohibited handler or operation and check downstream authorization; excess advertised tools alone do not prove an unauthorized effect. Default-deny effective grants, independently verified origin, immutable attenuation across user-origin tasks, and per-handler actor authorization can block the path. Do not equate every tool call with RCE or every child-only tool with a vulnerability.
 
 See [technical detail](frameworks-and-controls.md#delegated-tool-authority).
+
+### shared-integration-callback-authority
+
+**Integration creation, reconnect and asynchronous callback authority**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'oauth.?callback|manifest.?callback|connect_integration|reconnect|integration_id|realmId|verifyState|statePurpose|sharedIntegration|saveIntegration' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// policy: only administrators may configure instance integrations
+if (!sharedIntegration.exists) requireAdmin(actor);
+state = issueState(actor, sharedIntegration.id);
+...
+verifyState(state);
+saveIntegration(sharedIntegration.id, providerConnection);
+```
+
+**Contrast / control to verify:**
+```text
+requireAdminForCreateOrReconnect(actor, sharedIntegration);
+state = issueSingleUseGrant(actor, sharedIntegration.id, "replace");
+...
+grant = consumeScopedGrant(state, "replace");
+requireCurrentAdminGrant(grant.actor, grant.target);
+saveIntegration(grant.target, verifiedProviderConnection);
+```
+
+**Deep trace and decision:** Trace every state issuer (including login, link and manifest flows), route/middleware, signed or stored claims, provider callback, resource lookup and shared configuration write. Establish authority for the same initiator, action and target at initiation and completion; a signature, state/session equality or valid provider code is not a grant. Compare absent/existing/reconnect paths and personal versus tenant/instance connectors; inspect downstream sync separately. A public callback can be intentional when an unforgeable, short-lived, single-use, operation- and target-bound server capability was issued only to eligible actors and current authority is enforced; do not require a cookie indiscriminately. Missing issuer/policy/ownership evidence stays incomplete.
+
+See [technical detail](frameworks-and-controls.md#shared-integration-callback-authority).

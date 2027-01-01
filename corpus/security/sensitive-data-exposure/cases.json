@@ -1,7 +1,7 @@
 {
   "consulted": "2026-12-20",
-  "last_updated": "2026-12-21",
-  "case_count": 55,
+  "last_updated": "2027-01-01",
+  "case_count": 57,
   "cases": [
     {
       "id": "SDE-001",
@@ -1275,6 +1275,56 @@
       "source_owner": "Symfony (Fabien Potencier)",
       "verification_status": "maintainer advisory text checked; paraphrase; no reproduction",
       "evidence_sections": "Affected versions, Description, Resolution; linked patch identified"
+    },
+    {
+      "id": "SDE-056",
+      "family": "transport",
+      "component": "ARTEX legacy LLM settings",
+      "identifier": "CVE-2026-162830",
+      "source": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-vcmh-866g-f4x2",
+      "related_sources": [
+        "https://github.com/BaaRai/ARTEX/commit/b9eff992c37f768f28336bd7851a4d42a8ac21a5"
+      ],
+      "published": "Dec 30, 2026",
+      "consulted": "2027-01-01",
+      "evidence": "maintainer advisory",
+      "affected": "<=0.7.2",
+      "fixed": "0.7.3",
+      "data": "Stored provider API credential",
+      "flow": "Legacy setLLM format-dependent guard permits route change; profile merge retains omitted key; active profile sends key to new effective endpoint.",
+      "conditions": "Authenticated operator allowed configuration but not reading stored key; existing credential; change to unapproved destination; actual active profile consumer.",
+      "impact": "Credential delivered to unintended provider endpoint; prompt disclosure and further access depend on actual requests/key scope.",
+      "remediation": "Enforce credential recipient scope on persistent route changes and use; clear or require explicit replacement when incompatible.",
+      "limitations": "v0.7.2 normal chat/task path, test endpoint behavior described on then-main only. Reporter 0xluk3. No reproduction.",
+      "source_title": "Legacy LLM endpoint retains key on provider/route change",
+      "source_owner": "BaaRai / ARTEX",
+      "verification_status": "maintainer advisory and linked correction checked; paraphrase; no reproduction",
+      "evidence_sections": "Affected versions, Description, fix SaveProfile omitted-key route handling"
+    },
+    {
+      "id": "SDE-057",
+      "family": "serialization",
+      "component": "ARTEX chat bridge approval excerpts",
+      "identifier": "CVE-2026-162821",
+      "source": "https://github.com/BaaRai/ARTEX/security/advisories/GHSA-hx8x-gv73-7wxh",
+      "related_sources": [
+        "https://github.com/BaaRai/ARTEX/commit/cd420f6f73d5f4529c4e904b41bada23dbc91b2f"
+      ],
+      "published": "Dec 30, 2026",
+      "consulted": "2027-01-01",
+      "evidence": "maintainer advisory",
+      "affected": "Maintainer <=0.7.2; CNA >=0.7.1,<0.7.3",
+      "fixed": "0.7.3",
+      "data": "Secret values in tool arguments",
+      "flow": "Render arguments with nested serialized JSON; SafeText matchers miss escaped representations; send excerpt to chat recipient.",
+      "conditions": "Share text enabled; sensitive value in nested serialized form; matcher mismatch; configured unintended chat recipient.",
+      "impact": "Sensitive value exposed in approval excerpt; further effects depend on data and audience.",
+      "remediation": "Prefer allowlisted safe excerpts or structured format-aware redaction before serialization; verify emitted representation. Linked patch extends escaped representation matching.",
+      "limitations": "Does not establish every format affected or universal parsing in patch; configured receiver and remaining sensitivity must be proven. No secret or execution.",
+      "source_title": "Credentials inside JSON tool input escape SafeText masking in approval excerpts",
+      "source_owner": "BaaRai / ARTEX",
+      "verification_status": "maintainer advisory and linked correction checked; paraphrase; no reproduction",
+      "evidence_sections": "Affected versions, Description, fix escaped secret variants"
     }
   ]
 }
