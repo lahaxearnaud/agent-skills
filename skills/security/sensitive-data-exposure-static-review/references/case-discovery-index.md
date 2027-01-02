@@ -2,7 +2,7 @@
 
 Read [detection playbook](detection-playbook.md) first. This index selects a primary mechanism search recipe for each retained case record and carries the case-specific cue from the existing repository corpus or bundled case notes. Use the recipe's regex and then search the named operation, field, helper, API or configuration in the reviewed code (and analogous project-specific names); resolve symbols/callers and inspect the deeper proof criteria and counterexample. Where a cue names no exact API, search the mechanism in the recipe rather than assuming a product-specific symbol exists.
 
-These are **historical or source-described records**, not 57 independent flaws or verified exploits. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's existing notes, which may be excerpt-level or incomplete. Versions are as recorded; the December and January follow-ups carry source consultation dates and applicability limits. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
+These are **historical or source-described records**, not 58 independent flaws or verified exploits. Repeated advisories, follow-up fixes, overlaps and incomplete/contested reports remain separate and may refer to the same mechanism. The status/conditions below reflect the repository's existing notes, which may be excerpt-level or incomplete. Versions are as recorded; the December and January follow-ups carry source consultation dates and applicability limits. A missing version or condition is unknown; never infer reachability or exploitability. Use the local technical references for behavior and controls; public links are attribution and optional focused verification. When offline or when a source is incomplete, preserve the uncertainty. Do not execute any sample or go online with reviewed private code.
 
 ## Logs, traces and exception serialization
 
@@ -111,3 +111,9 @@ Use [persisted-credential-recipient-binding recipe](detection-playbook.md#persis
 Use [redaction-representation recipe](detection-playbook.md#redaction-representation) (1 record).
 
 - **SDE-057 — ARTEX (CVE-2026-162821)**. Trace approval args containing serialized JSON, SafeText escaping assumptions, share-text mode and final external chat excerpt. Maintainer <=0.7.2, CNA >=0.7.1,<0.7.3, fixed 0.7.3. [Source](https://github.com/BaaRai/ARTEX/security/advisories/GHSA-hx8x-gv73-7wxh); maintainer advisory and patch consulted 2027-01-01.
+
+## Cookie jar domain boundary
+
+Use [cookie-jar-domain-boundary recipe](detection-playbook.md#cookie-jar-domain-boundary) (1 record).
+
+- **SDE-058 — php-http/message (CVE-2026-163755)**. Trace `Cookie::matchDomain`, CookiePlugin, exact/dot-delimited matching versus word boundary and final target/attachment using the same jar. Maintainer <=1.16.2, fix listed 1.16.3; CNA <1.17.0, release 1.17.0 confirms correction, 1.16.3 release not independently verified. [Source](https://github.com/php-http/message/security/advisories/GHSA-3586-q26c-8wh6); maintainer advisory, CNA, correction and release consulted 2027-01-02.

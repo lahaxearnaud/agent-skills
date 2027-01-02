@@ -510,3 +510,30 @@ saveIntegration(grant.target, verifiedProviderConnection);
 **Deep trace and decision:** Trace every state issuer (including login, link and manifest flows), route/middleware, signed or stored claims, provider callback, resource lookup and shared configuration write. Establish authority for the same initiator, action and target at initiation and completion; a signature, state/session equality or valid provider code is not a grant. Compare absent/existing/reconnect paths and personal versus tenant/instance connectors; inspect downstream sync separately. A public callback can be intentional when an unforgeable, short-lived, single-use, operation- and target-bound server capability was issued only to eligible actors and current authority is enforced; do not require a cookie indiscriminately. Missing issuer/policy/ownership evidence stays incomplete.
 
 See [technical detail](frameworks-and-controls.md#shared-integration-callback-authority).
+
+### loopback-listener-authority
+
+**Loopback listener and alternate local HTTP server authority**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'SimpleHTTPRequestHandler|HTTPServer|ThreadingHTTPServer|listen\(|127\.0\.0\.1|localhost|loopback|http_origin_guard|HostHeader|Sec-Fetch-Site|OriginGuard|trusted.?host|allowed.?origin|visualize.?server' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// primary API uses an origin guard; separate local UI exposes private artifacts
+HTTPServer(loopbackAddress, SimpleHTTPRequestHandler(privateArtifactDirectory));
+```
+
+**Contrast / control to verify:**
+```text
+server = localHTTPServer(loopbackAddress);
+server.beforeEveryHandler(requireExpectedAuthorityAndBrowserContext);
+server.serveOnly(explicitSafeAssets);
+server.requireIndependentCallerGrantForPrivilegedActions();
+```
+
+**Deep trace and decision:** Inventory every HTTP listener, CLI mode, health/debug endpoint, embedded visualizer, alternate static handler and forwarding proxy. Separate socket bind address/peer network location from browser request authority and caller identity; a browser on the local machine can be driven by a remote page, and DNS rebinding can preserve a foreign request Host. Verify canonical Host/:authority against allowed listener names and permitted port policy; reject disallowed supplied Origin, handle missing Origin (common for GET/non-browser clients) and browser metadata without treating either as authentication. Check whether a proxy can rewrite Host before validation and whether its original ingress is independently trusted. Trace the guarded request to the actual sensitive file/API, and verify explicit served asset allowlists, methods and separate grants for privileged actions. A loopback-only bind, CORS policy or a guard on a sibling listener is not proof. Browser/user interaction, local listener enablement and reachability may be incomplete; do not infer a live exploit, arbitrary file read or command execution. A strictly scoped local/private IPC path or an independently authorized endpoint is not automatically a bypass.
+
+See [technical detail](frameworks-and-controls.md#loopback-listener-authority).

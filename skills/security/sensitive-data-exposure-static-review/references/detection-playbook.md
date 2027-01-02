@@ -320,3 +320,31 @@ sendNotification(JSON.stringify(summary));
 **Deep trace and decision:** Trace confidential fields and known values through nested serialized strings, stringify/marshal options, quoting/escaping, formatters and interpolation into the exact delivered excerpt. Verify matchers' input representation and whether every occurrence is removed; follow copy, truncation, fallback and additional rendering paths to configured chat/notification receivers. A mask on one representation does not prove redaction in another. Prefer typed safe-field projection, or bounded structured parsing and redaction before final rendering with fail-closed omission of ambiguous arbitrary text. Do not construct real secret examples, assume sharing enabled, or report a proven sanitized excerpt. Unknown representation, mask implementation, sharing mode or audience stays incomplete.
 
 See [technical detail](serialization-and-artifacts.md#redaction-representation).
+
+### cookie-jar-domain-boundary
+
+**Server-side cookie jar selection by DNS-label scope**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'CookiePlugin|matchDomain|domainMatches|domainMatch|cookie.?jar|CookieStore|host.?only|Set-Cookie|preg_match|endsWith\(' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// client reuses a populated jar for caller-influenced destinations
+domainMatches = wordBoundarySuffixRegex(cookie.domain).test(request.hostname);
+if (domainMatches && otherCookieChecks(cookie, request)) attachCookie(cookie);
+```
+
+**Contrast / control to verify:**
+```text
+target = canonicalParsedHost(request);
+allowed = cookie.hostOnly ? exactHost(target, cookie.domain)
+    : exactHostOrDnsLabelSuffix(target, cookie.domain);
+if (allowed && otherCookieChecks(cookie, request)) attachCookie(cookie);
+```
+
+**Deep trace and decision:** Trace Set-Cookie/explicit jar construction, stored domain and host-only semantics, path/scheme/expiry, per-tenant/client jar reuse and actual request/redirect target; identify where the cookie is selected and attached or rematerialized. For domain cookies match canonical DNS host equality or suffix at a dot-delimited label boundary; generic word boundary, substring or bare suffix is insufficient; IP literals are exact-only. Host-only cookies require exact match. Check effective hostname after URI parsing, IDNA/case and library-specific domain normalization; verify path, Secure and expiry independently, plus any stricter application origin or tenant boundary. A separate Authorization-header stripping guard does not protect later jar selection. Do not conflate ordinary authorized subdomain cookies with leakage, client cookie policy with browser defaults, or exact domain matching with full origin matching. Require a live sensitive cookie, reachable unauthorized receiver, actual attachment and absent effective scope guard; if jar contents/matcher/recipient unknown, retain a candidate and never print cookie values.
+
+See [technical detail](transport-and-cache.md#cookie-jar-domain-boundary).

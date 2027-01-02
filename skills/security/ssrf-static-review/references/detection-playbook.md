@@ -141,3 +141,31 @@ $client->request('GET', $tenantConfig->url, ['auth_bearer' => $serviceToken]);
 **Deep trace and decision:** Find who can change saved host/proxy settings and which account owns the secret. Trace credential injection and redirect forwarding to exact destination; distinguish public arbitrary egress from credential disclosure or internal privileged service use. Do not echo real tokens.
 
 See [technical detail](reporting-and-scenarios.md).
+
+### proxy-exemption-destination
+
+**Proxy bypass list applied to the wrong URL component**
+
+**Find:**
+```bash
+rg -l -i --hidden -g '!.git/**' -g '!vendor/**' -g '!node_modules/**' -g '!dist/**' 'NO_PROXY|HTTPS?_PROXY|should_proxy_to|use_proxy_from_env_var|proxyFromEnv|getProxyForUrl|proxyBypass|bypassProxy|noProxy|ProxySelector|config\.proxy|delete\s+.*proxy' .
+```
+
+**Suspicious fragment (candidate):**
+```text
+// imports must use inspection proxy except approved service hosts
+if (noProxyPattern.test(request.url)) delete config.proxy;
+return dispatch(request, config);
+```
+
+**Contrast / control to verify:**
+```text
+target = parseEffectiveDestination(request);
+route = matchesStructuredExemption(target.host, target.port, policy)
+    ? approvedDirectRoute(target) : requiredProxyOrReject();
+return dispatchWithEnforcedRoute(target, route);
+```
+
+**Deep trace and decision:** Trace client configuration from explicit options, defaults, environment variables (including case variants), agents/adapters and redirect/override/fallback paths to the actual connector. Identify policy-approved exemptions, wildcard, port, address and DNS-label semantics for the installed implementation; match only the intended parsed authority (never path, query, userinfo or incidental string matches), and verify every hop. Check who controls the target and whether skipping the proxy violates a stated policy; configuration may intentionally allow direct requests. Separate proven bypass of the client routing control from reachable direct connection, internal network access, returned data and further impact; independent mandatory egress may deny the direct request. A proxy variable alone is not proof of enforcement, and a matcher defect alone is not a confirmed internal SSRF.
+
+See [technical detail](frameworks-and-defenses.md#proxy-exemption-destination).
