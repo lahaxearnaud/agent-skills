@@ -1,4 +1,4 @@
-# transport (17 cases)
+# transport (18 cases)
 
 Initial records consulted 2026-12-20; later follow-ups include their own dates. Original summaries of public advisories; no reproduction. Versions are source-reported ranges, not independently tested. See [index](../README.md).
 
@@ -188,3 +188,14 @@ Initial records consulted 2026-12-20; later follow-ups include their own dates. 
 - Reported impact: Credential delivered to unintended provider endpoint; prompt disclosure and further access depend on actual requests/key scope.
 - Correction: Enforce credential recipient scope on persistent route changes and use; clear or require explicit replacement when incompatible.
 - Limit: v0.7.2 normal chat/task path, test endpoint behavior described on then-main only. Reporter 0xluk3. No reproduction.
+
+## SDE-058 — php-http/message CookiePlugin integration
+
+- Source: [CVE-2026-163755 / GHSA-3586-q26c-8wh6](https://github.com/php-http/message/security/advisories/GHSA-3586-q26c-8wh6), published Dec 28, 2026; maintainer advisory, consulted 2027-01-02 (CVE January 1). [Correction](https://github.com/php-http/message/commit/c504ec151dc50d32f9f86af18caa37bd4b3b5bf4) and [release](https://github.com/php-http/message/releases/tag/1.17.0) consulted.
+- Affected: Maintainer <=1.16.2; CNA <1.17.0. Fixed: Maintainer lists 1.16.3, CNA 1.17.0; release 1.17.0 confirms fix; 1.16.3 release not independently verified.
+- Sensitive material: Stored session or other sensitive cookies.
+- Flow and control defect: Cookie domain matcher accepts textual suffix at word boundary rather than dot-delimited DNS-label boundary; selecting cookies for a different host can rematerialize Cookie header.
+- Actors/conditions: Affected client uses CookiePlugin or matchDomain to choose cookies; populated same jar, matching path/scheme/lifetime, request/redirect to unintended host; no independent recipient restriction.
+- Reported impact: Sensitive cookie sent to unintended host; further effect depends on cookie contents, scope and validity.
+- Correction: Upgrade verified fixed code; enforce canonical exact or eligible DNS-label suffix domain matching, host-only and other cookie constraints at actual per-hop attachment; isolate jar where appropriate.
+- Limit: Reporter Zachariah Mithani; remediation David Buchmann. Maintainer/CNA version mismatch retained. No actual cookie values or requests; no browser-wide claim.

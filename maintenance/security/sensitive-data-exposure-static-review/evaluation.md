@@ -62,3 +62,7 @@ Both identify all 12 established paths, reject all 12 negative paths and preserv
 ## 2027-01-01 follow-up
 
 See the [shared daily review evaluation](../daily-review-2027-01-01-evaluation.md) for frozen cases, baseline/guided outputs and checks. Both agents matched all 9 expected verdicts across the two skills; no measured classification improvement. The historical evaluation above is unchanged.
+
+## 2027-01-02 follow-up
+
+See the [shared daily review evaluation](../daily-review-2027-01-02-evaluation.md) for frozen cases, baseline/guided outputs and checks. Both agents matched all 9 expected verdicts across the three skills; no measured classification improvement. The historical evaluation above is unchanged.

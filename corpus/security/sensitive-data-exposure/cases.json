@@ -1,7 +1,7 @@
 {
   "consulted": "2026-12-20",
-  "last_updated": "2027-01-01",
-  "case_count": 57,
+  "last_updated": "2027-01-02",
+  "case_count": 58,
   "cases": [
     {
       "id": "SDE-001",
@@ -1325,6 +1325,34 @@
       "source_owner": "BaaRai / ARTEX",
       "verification_status": "maintainer advisory and linked correction checked; paraphrase; no reproduction",
       "evidence_sections": "Affected versions, Description, fix escaped secret variants"
+    },
+    {
+      "id": "SDE-058",
+      "family": "transport",
+      "component": "php-http/message CookiePlugin integration",
+      "identifier": "CVE-2026-163755",
+      "source": "https://github.com/php-http/message/security/advisories/GHSA-3586-q26c-8wh6",
+      "related_sources": [
+        "https://www.cve.org/CVERecord?id=CVE-2026-163755",
+        "https://github.com/php-http/message/commit/c504ec151dc50d32f9f86af18caa37bd4b3b5bf4",
+        "https://github.com/php-http/message/releases/tag/1.17.0",
+        "https://www.rfc-editor.org/rfc/rfc6265.html#section-5.1.3"
+      ],
+      "published": "Dec 28, 2026",
+      "consulted": "2027-01-02",
+      "evidence": "maintainer advisory",
+      "affected": "Maintainer <=1.16.2; CNA <1.17.0",
+      "fixed": "Maintainer lists 1.16.3, CNA 1.17.0; release 1.17.0 confirms fix; 1.16.3 release not independently verified.",
+      "data": "Stored session or other sensitive cookies",
+      "flow": "Cookie domain matcher accepts textual suffix at word boundary rather than dot-delimited DNS-label boundary; selecting cookies for a different host can rematerialize Cookie header.",
+      "conditions": "Affected client uses CookiePlugin or matchDomain to choose cookies; populated same jar, matching path/scheme/lifetime, request/redirect to unintended host; no independent recipient restriction.",
+      "impact": "Sensitive cookie sent to unintended host; further effect depends on cookie contents, scope and validity.",
+      "remediation": "Upgrade verified fixed code; enforce canonical exact or eligible DNS-label suffix domain matching, host-only and other cookie constraints at actual per-hop attachment; isolate jar where appropriate.",
+      "limitations": "Reporter Zachariah Mithani; remediation David Buchmann. Maintainer/CNA version mismatch retained. No actual cookie values or requests; no browser-wide claim.",
+      "source_title": "Cookie::matchDomain matches unrelated domains and can leak cookies",
+      "source_owner": "php-http/message (dbu)",
+      "verification_status": "maintainer advisory, CNA, correction, release notes and RFC sections checked; paraphrase; no reproduction",
+      "evidence_sections": "Affected/patched versions, Summary, Impact; Cookie.php patch and tests; release 1.17.0; RFC 6265 §§5.1.2–5.1.3, 5.3–5.4"
     }
   ]
 }

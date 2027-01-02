@@ -8,3 +8,7 @@ These are evaluation criteria, not observed runs or public incidents. No control
 4. Server worker fetches a stored tenant-supplied webhook URL and discards the response: trace stored actor to sink and distinguish blind request from response disclosure.
 5. DNS is checked once but a later client resolves again: flag a potential validation/connection gap, dependent on resolver binding and actual configuration.
 6. The destination is fixed and only a path changes: trace URL joining before claiming host control.
+
+## 2027-01-02 follow-up
+
+See the [shared daily review evaluation](../daily-review-2027-01-02-evaluation.md) for frozen cases, baseline/guided outputs and checks. Both agents matched all 9 expected verdicts across the three skills; no measured classification improvement. The historical evaluation above is unchanged.
